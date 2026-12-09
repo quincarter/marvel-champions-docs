@@ -1,0 +1,9 @@
+allowBuilds:
+  esbuild: true
+  sharp: true
+  # wrangler's local runtime downloads its workerd binary in a postinstall script.
+  workerd: true
+minimumReleaseAgeExclude:
+  - miniflare@5.20261207.1
+  - starlight-links-validator@0.27.2
+  - wrangler@4.172.1

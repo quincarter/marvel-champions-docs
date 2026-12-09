@@ -1,0 +1,72 @@
+/* The house style of the game and its landing page: deep warm black, comic red, gold, Bangers for display type and
+   Public Sans for text. */
+:root {
+  --sl-font: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mc-display: "Bangers", Impact, "Arial Black", sans-serif;
+  --mc-red: #c8102e;
+  --mc-gold: #f0b42a;
+}
+
+:root[data-theme="dark"] {
+  --sl-color-accent-low: #3d0e15;
+  --sl-color-accent: #e0303f;
+  --sl-color-accent-high: #ffc9c9;
+  --sl-color-white: #f2ede1;
+  --sl-color-gray-1: #e6dfd0;
+  --sl-color-gray-2: #c4bba8;
+  --sl-color-gray-3: #968c7a;
+  --sl-color-gray-4: #5c5447;
+  --sl-color-gray-5: #3a332a;
+  --sl-color-gray-6: #241e18;
+  --sl-color-black: #15110e;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #fbd3d6;
+  --sl-color-accent: #b00d27;
+  --sl-color-accent-high: #5a0614;
+  --sl-color-white: #15110e;
+  --sl-color-gray-1: #241e18;
+  --sl-color-gray-2: #3a332a;
+  --sl-color-gray-3: #5c5447;
+  --sl-color-gray-4: #968c7a;
+  --sl-color-gray-5: #d8d0bf;
+  --sl-color-gray-6: #efe9dc;
+  --sl-color-gray-7: #f7f3ea;
+  --sl-color-black: #fffdf8;
+}
+
+header.header {
+  border-bottom: 2px solid var(--mc-red);
+}
+
+.site-title {
+  font-family: var(--mc-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.hero h1,
+main h1#_top {
+  font-family: var(--mc-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.hero .tagline {
+  max-width: 40rem;
+}
+
+.report-mistake {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--sl-color-gray-3);
+  text-decoration: none;
+}
+
+.report-mistake:hover {
+  color: var(--sl-color-white);
+}
