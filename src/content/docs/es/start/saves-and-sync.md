@@ -1,0 +1,58 @@
+---
+title: Partidas guardadas y sincronización
+description: Dónde guarda el juego tus datos, cómo hacer una copia, llevarlos a otro dispositivo y mantener tus dispositivos sincronizados.
+sidebar:
+  order: 3
+---
+
+El juego lo guarda todo en tu dispositivo, en su propio almacenamiento de navegador integrado (IndexedDB y
+`localStorage`), igual en el navegador que en cada app. No hay un archivo de partida aparte en el disco, y el modo en
+solitario nunca necesita internet.
+
+## Qué se guarda
+
+- Las partidas guardadas, con sus repeticiones (tus estadísticas salen de ellas)
+- Los mazos importados y los que construyes
+- Las campañas
+- Desbloqueos, puntos, logros y preferencias de la guía
+- Las opciones (ventana, resolución, energía, volumen)
+- Los paquetes instalados de la Tienda de mods (aparte: no se exportan ni se sincronizan, así que vuelve a instalarlos
+  en un dispositivo nuevo)
+
+## Hacer una copia
+
+Todo está en **Datos guardados**, en la pantalla de título.
+
+- **Exportar** escribe todo (salvo los paquetes instalados) en un archivo que puedes guardar. **Importar** en otro
+  dispositivo reemplaza lo que haya, después de que lo confirmes.
+- **Enviar a otro dispositivo** y **Recibir de otro dispositivo** hacen lo mismo por la red, con un código o un código
+  QR. La transferencia está cifrada de extremo a extremo: el servidor intermedio nunca ve tus datos.
+- **Sincronizar entre dispositivos** mantiene tus dispositivos al día con un **código de recuperación** y sin iniciar
+  sesión. Los registros se comprimen y se sellan con AES-256-GCM con una clave derivada de tu código de recuperación, y
+  sus nombres se ocultan con un HMAC, así que el servidor de sincronización no puede leerlos. Se sincronizan partidas, mazos,
+  campañas, desbloqueos y preferencias, pero no las opciones propias de un dispositivo (como el tamaño de la ventana).
+
+:::caution
+Sin una exportación ni sincronización, la única copia es la de tu dispositivo. Desinstalar la app, borrar su
+almacenamiento o borrar los datos del sitio en el navegador puede eliminarlo todo.
+:::
+
+## Dónde los guarda cada app
+
+| Plataforma | Carpeta |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\com.quincarter.marvelchampions\EBWebView\Default\` |
+| Linux | `~/.local/share/com.quincarter.marvelchampions/` |
+| macOS | `~/Library/WebKit/com.quincarter.marvelchampions/WebsiteData/` |
+| Android | El almacenamiento privado de la app (no accesible sin root) |
+| iPhone y iPad | El espacio aislado de la app (no accesible desde el dispositivo) |
+| Web | Los datos del sitio del juego en el navegador |
+
+Estas carpetas son una base de datos, no archivos para copiar a mano: copiarlas entre equipos o versiones puede
+corromperlas. Usa Exportar o la sincronización.
+
+## Cuentas (previsto)
+
+Está previsto añadir cuentas opcionales (Google, Discord, correo electrónico o llaves de acceso) junto a la
+sincronización con código de recuperación, para que puedas iniciar sesión en vez de guardar un código. Consulta
+[Lo que viene en línea](/es/online/roadmap/).

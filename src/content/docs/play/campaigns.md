@@ -12,7 +12,7 @@ S.H.I.E.L.D._, _Fear No Evil_ and _Shadowland_.
 - **The campaign log** carries between scenarios: upgrades, obligations, choices and whatever each box tracks, with its
   own between-game steps.
 - **Expert campaigns** follow each box's expert campaign rules.
-- **Story beats** show the box's story between scenarios, and some are unlocked in **Extras**.
+- **Story beats** show the box's story between scenarios.
 - **Heroic and Skirmish** can be set for each scenario of a campaign (see [Game modes](/play/modes/)).
 - **Custom heroes and decks** from the Mod Store can join a campaign.
 
