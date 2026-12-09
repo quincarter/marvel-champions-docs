@@ -35,6 +35,8 @@ fase espera a las cuentas y a que tu asiento te siga.
 
 ## Partidas en red local
 
+El plan para tu propio servidor y las partidas en red local está en [Servidor propio y partidas en red local](/es/online/self-hosting/).
+
 Una sala en red local es un servidor de salas que se ejecuta en un ordenador de la misma red. En la primera versión,
 las apps de Windows, macOS y Linux alojan y encuentran partidas en red local, Android las encuentra y se une, y las
 versiones web e iOS se unen escribiendo la dirección donde la plataforma lo permite.

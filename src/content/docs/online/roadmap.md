@@ -34,6 +34,8 @@ following you.
 
 ## LAN games
 
+The plan for running your own server and LAN games is on [Self-hosting and LAN games](/online/self-hosting/).
+
 A LAN room is a room server running on a computer on the same network. In the first version the Windows, macOS and
 Linux apps host and find LAN games, Android finds and joins them, and the web and iOS versions join by address where
 the platform allows.
