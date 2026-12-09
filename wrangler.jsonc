@@ -1,0 +1,20 @@
+// The docs site as an assets-only Worker on Cloudflare's free plan, like the landing page's `mc-landing`: static
+// assets are served free and spend none of the Worker request allowance, because there is no script.
+//
+// This Worker has its own name and its own custom domain, and lists only that domain. A Workers custom domain belongs
+// to whichever Worker last deployed it, and Cloudflare creates and deletes its DNS record with it, so this file must
+// never name the landing page's or the game's domains (champions-digital-game.com, www., marvel.), or another
+// Worker's name. The API token needs Zone > Workers Routes > Edit and Zone > Zone > Read on champions-digital-game.com.
+{
+  "name": "mc-docs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+  },
+  "routes": [{ "pattern": "docs.champions-digital-game.com", "custom_domain": true }],
+  // An address to check a deploy on, beside the custom domain.
+  "workers_dev": true,
+  "preview_urls": false,
+}

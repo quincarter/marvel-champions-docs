@@ -6,7 +6,10 @@ import starlightLlmsTxt from "starlight-llms-txt";
 
 const REPO = "https://github.com/quincarter/marvel-champions-docs";
 
-/** A sidebar group in both languages, listing one folder of pages. */
+/**
+ * A sidebar group in both languages, listing one folder of pages.
+ * @param {string} label @param {string} es @param {string} directory
+ */
 const group = (label, es, directory) => ({ label, translations: { es }, items: [{ autogenerate: { directory } }] });
 
 export default defineConfig({

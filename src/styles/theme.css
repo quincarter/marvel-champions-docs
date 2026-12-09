@@ -70,3 +70,37 @@ main h1#_top {
 .report-mistake:hover {
   color: var(--sl-color-white);
 }
+
+.site-title {
+  color: var(--sl-color-white);
+}
+
+/* On a phone the bar keeps the logo, search and menu; the name is the page's own heading. */
+@media (max-width: 50rem) {
+  .site-title span {
+    display: none;
+  }
+}
+
+.sl-link-button.primary {
+  background: var(--mc-red);
+  border-color: var(--mc-red);
+  color: #fff;
+}
+
+.hero > img,
+.hero > picture img {
+  width: min(12rem, 40vw);
+  border-radius: 12px;
+  box-shadow: 0 0 0 3px var(--mc-gold);
+}
+
+a.site-title span {
+  color: var(--sl-color-white);
+}
+
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover {
+  background-color: var(--mc-red);
+  color: #fff;
+}
