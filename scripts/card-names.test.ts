@@ -5,44 +5,52 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { cardNames, exactCardNames, type CardName } from "./card-names.ts";
+import { cardNames, exactCardNames, SAFE_FILE, type CardName } from "./card-names.ts";
 
 const kind = (type: string, lang: "en" | "es") => (lang === "en" ? type : `${type}-es`);
+const names = (list: CardName[]) => list.map((e) => e.n);
 
-test("cards that share a name share one entry, with each kind once and every other-language name", () => {
-  const names = cardNames(
+test("cards that share a name share one entry, each card once, with every other-language name", () => {
+  const built = cardNames(
     [
-      { n: "Suit Up", ne: "Ponerse los trajes", ty: "event" },
-      { n: "Suit Up", ne: "Ponerse la armadura", ty: "resource" },
-      { n: "Suit Up", ne: "Ponerse los trajes", ty: "event" },
-      { n: "Backflip", ty: "event" },
+      { n: "Suit Up", ne: "Ponerse los trajes", ty: "event", i: "/bundles/cards/45017.png" },
+      { n: "Suit Up", ne: "Ponerse la armadura", ty: "resource", i: "/bundles/cards/56132.png" },
+      { n: "Suit Up", ne: "Ponerse los trajes", ty: "event", i: "/bundles/cards/45017.png" },
+      { n: "Backflip", ty: "event", i: "../../evil.png" },
     ],
     kind,
   );
-  assert.deepEqual(names.en, [
-    ["Suit Up", "event, resource", "Ponerse los trajes", "Ponerse la armadura"],
-    ["Backflip", "event"],
+  assert.deepEqual(built.en, [
+    {
+      n: "Suit Up",
+      c: [
+        { k: "event", i: "45017.png" },
+        { k: "resource", i: "56132.png" },
+      ],
+      o: ["Ponerse los trajes", "Ponerse la armadura"],
+    },
+    { n: "Backflip", c: [{ k: "event" }] },
   ]);
-  assert.deepEqual(names.es, [
-    ["Ponerse los trajes", "event-es", "Suit Up"],
-    ["Ponerse la armadura", "resource-es", "Suit Up"],
-    ["Backflip", "event-es"],
+  assert.deepEqual(built.es, [
+    { n: "Ponerse los trajes", c: [{ k: "event-es", i: "45017.png" }], o: ["Suit Up"] },
+    { n: "Ponerse la armadura", c: [{ k: "resource-es", i: "56132.png" }], o: ["Suit Up"] },
+    { n: "Backflip", c: [{ k: "event-es" }] },
   ]);
 });
 
 test("only a card's whole name matches, in either language, ignoring case, accents and punctuation", () => {
-  const names: CardName[] = [
-    ["Suit Up", "Event"],
-    ["Spider-Man", "Hero", "Spider-Man"],
-    ["Ponerse la armadura", "Recurso", "Suit Up"],
-    ["Cañón sónico", "Mejora", "Sonic Cannon"],
+  const list: CardName[] = [
+    { n: "Suit Up", c: [{ k: "Event" }] },
+    { n: "Spider-Man", c: [{ k: "Hero" }] },
+    { n: "Ponerse la armadura", c: [{ k: "Recurso" }], o: ["Suit Up"] },
+    { n: "Cañón sónico", c: [{ k: "Mejora" }], o: ["Sonic Cannon"] },
   ];
-  assert.deepEqual(exactCardNames(names, "suit up").map(([n]) => n), ["Suit Up", "Ponerse la armadura"]);
-  assert.deepEqual(exactCardNames(names, "  SPIDER MAN ").map(([n]) => n), ["Spider-Man"]);
-  assert.deepEqual(exactCardNames(names, "canon sonico").map(([n]) => n), ["Cañón sónico"]);
-  assert.deepEqual(exactCardNames(names, "sonic cannon").map(([n]) => n), ["Cañón sónico"]);
-  assert.deepEqual(exactCardNames(names, "suit"), []);
-  assert.deepEqual(exactCardNames(names, ""), []);
+  assert.deepEqual(names(exactCardNames(list, "suit up")), ["Suit Up", "Ponerse la armadura"]);
+  assert.deepEqual(names(exactCardNames(list, "  SPIDER MAN ")), ["Spider-Man"]);
+  assert.deepEqual(names(exactCardNames(list, "canon sonico")), ["Cañón sónico"]);
+  assert.deepEqual(names(exactCardNames(list, "sonic cannon")), ["Cañón sónico"]);
+  assert.deepEqual(exactCardNames(list, "suit"), []);
+  assert.deepEqual(exactCardNames(list, ""), []);
 });
 
 // The generated files, when `pnpm game-pages` has run (CI always runs it before the tests).
@@ -50,13 +58,18 @@ const file = (lang: string) => `public/data/card-names-${lang}.json`;
 const generated = fs.existsSync(file("en")) && fs.existsSync(file("es"));
 const read = (lang: string): CardName[] => JSON.parse(fs.readFileSync(file(lang), "utf8"));
 
-test("a search for \"suit up\" finds both Suit Up cards, in English and in Spanish", { skip: !generated }, () => {
+test("a search for \"suit up\" finds both Suit Up cards, with their pictures, in English and in Spanish", { skip: !generated }, () => {
   const [en] = exactCardNames(read("en"), "suit up");
-  assert.equal(en[0], "Suit Up");
-  assert.deepEqual(en[1].split(", ").sort(), ["Event", "Resource"]);
-  const es = exactCardNames(read("es"), "suit up").map(([n]) => n).sort();
-  assert.deepEqual(es, ["Ponerse la armadura", "Ponerse los trajes"]);
-  assert.equal(exactCardNames(read("es"), "ponerse la armadura")[0][1], "Recurso");
+  assert.equal(en.n, "Suit Up");
+  assert.deepEqual(en.c.map((c) => c.k).sort(), ["Event", "Resource"]);
+  for (const c of en.c) assert.match(c.i ?? "", SAFE_FILE);
+  const es = exactCardNames(read("es"), "suit up");
+  assert.deepEqual(names(es).sort(), ["Ponerse la armadura", "Ponerse los trajes"]);
+  assert.equal(exactCardNames(read("es"), "ponerse la armadura")[0].c[0].k, "Recurso");
+});
+
+test("every picture path is one the card art serves", { skip: !generated }, () => {
+  for (const lang of ["en", "es"]) for (const e of read(lang)) for (const c of e.c) if (c.i) assert.match(c.i, SAFE_FILE, e.n);
 });
 
 test("rules words that are not a card's whole name add no card above the rules pages", { skip: !generated }, () => {

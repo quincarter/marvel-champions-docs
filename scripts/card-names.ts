@@ -4,15 +4,28 @@
  * Cards have no pages of their own (they live in the card search, /cards/), and Pagefind ranks whole pages, so a
  * search for "suit up" listed every page that says "suit" and "up" and never the card. The search box
  * (src/components/Search.astro) looks the search up in this list and, when it is a card's whole name, shows that card
- * above Pagefind's results, linking to the card search. Only a whole name counts, so "guard" or "damage" still finds
- * the rules pages first.
+ * above Pagefind's results, with its picture, linking to the card search. Only a whole name counts, so "guard" or
+ * "damage" still finds the rules pages first.
  */
 
 /**
- * A card's name in one language, what kinds of card carry it ("Event, Resource"), then its names in the other language
- * where they differ (the card search finds a card by either, so the search box does too).
+ * One card that carries a name: what kind of card it is ("Event") and its picture's file name under the card art's
+ * /bundles/cards/ (the card search's path without that prefix, to keep the file small), if it has one.
  */
-export type CardName = [name: string, kinds: string, ...others: string[]];
+export interface NamedCard {
+  k: string;
+  i?: string;
+}
+
+/**
+ * A card name in one language, the cards that carry it, and the name in the other language where it differs (the
+ * card search finds a card by either, so the search box does too).
+ */
+export interface CardName {
+  n: string;
+  c: NamedCard[];
+  o?: string[];
+}
 
 export interface CardNames {
   en: CardName[];
@@ -24,7 +37,13 @@ interface Entry {
   n: string;
   ne?: string;
   ty: string;
+  i?: string;
 }
+
+/** A card picture's path under the game's card art, as the card search accepts it. */
+export const SAFE_IMAGE = /^\/bundles\/cards\/([A-Za-z0-9_-]+\.(png|jpg|webp))$/;
+/** A picture's file name, as the list keeps it. */
+export const SAFE_FILE = /^[A-Za-z0-9_-]+\.(png|jpg|webp)$/;
 
 /** Folds a name or a search the way the card search does: no accents or case, words split on anything else. */
 export const fold = (s: string) =>
@@ -37,23 +56,26 @@ export const fold = (s: string) =>
 
 /**
  * One entry per name and language, in the order the cards come. Cards that share a name (two cards are called
- * "Suit Up") share an entry, with each kind once.
+ * "Suit Up") share an entry, each card once.
  */
 export function cardNames(entries: Entry[], kind: (type: string, lang: "en" | "es") => string): CardNames {
   const build = (lang: "en" | "es") => {
-    const byName = new Map<string, { name: string; kinds: string[]; others: string[] }>();
+    const byName = new Map<string, Required<CardName>>();
     for (const e of entries) {
       const es = e.ne ?? e.n;
       const [name, other] = lang === "es" ? [es, e.n] : [e.n, es];
       const key = fold(name);
       if (!key) continue;
-      const k = kind(e.ty, lang);
-      const found = byName.get(key) ?? { name, kinds: [], others: [] };
+      const found = byName.get(key) ?? { n: name, c: [], o: [] };
       byName.set(key, found);
-      if (!found.kinds.includes(k)) found.kinds.push(k);
-      if (fold(other) !== key && !found.others.includes(other)) found.others.push(other);
+      const card: NamedCard = { k: kind(e.ty, lang) };
+      const file = e.i ? SAFE_IMAGE.exec(e.i)?.[1] : undefined;
+      if (file) card.i = file;
+      // A card's other copies with the same kind and picture add nothing.
+      if (!found.c.some((c) => c.k === card.k && c.i === card.i)) found.c.push(card);
+      if (fold(other) !== key && !found.o.includes(other)) found.o.push(other);
     }
-    return [...byName.values()].map((v): CardName => [v.name, v.kinds.join(", "), ...v.others]);
+    return [...byName.values()].map(({ n, c, o }): CardName => (o.length ? { n, c, o } : { n, c }));
   };
   return { en: build("en"), es: build("es") };
 }
@@ -61,5 +83,5 @@ export function cardNames(entries: Entry[], kind: (type: string, lang: "en" | "e
 /** The cards whose whole name, in either language, is the search, ignoring case, accents and punctuation. */
 export function exactCardNames(names: CardName[], search: string): CardName[] {
   const q = fold(search);
-  return q ? names.filter(([name, , ...others]) => [name, ...others].some((n) => fold(n) === q)) : [];
+  return q ? names.filter((e) => [e.n, ...(e.o ?? [])].some((n) => fold(n) === q)) : [];
 }
