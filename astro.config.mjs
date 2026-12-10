@@ -71,7 +71,16 @@ export default defineConfig({
         },
       ],
       plugins: [
-        starlightLinksValidator({ errorOnLocalLinks: true, exclude: ["/llms.txt", "/llms-full.txt", "/llms-small.txt"] }),
+        starlightLinksValidator({ errorOnLocalLinks: true, exclude: [
+            "/llms.txt",
+            "/llms-full.txt",
+            "/llms-small.txt",
+            // The card pages are built from src/pages, which the validator can't see; scripts/card-pages.test.ts
+            // checks every link to one instead.
+            "/cards/*/",
+            "/es/cards/*/",
+          ],
+        }),
         starlightLlmsTxt({
           projectName: "Marvel Champions: Digital Edition",
           description:

@@ -1,0 +1,8 @@
+---
+import CardPage from "../../components/CardPage.astro";
+import { cardPagePaths } from "../../lib/card-pages.ts";
+
+export const getStaticPaths = () => cardPagePaths("en");
+---
+
+<CardPage {...Astro.props} />
