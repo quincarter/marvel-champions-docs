@@ -70,3 +70,15 @@ Use Export or sync instead.
 
 Optional accounts (Google, Discord, email or passkeys) are planned to sit beside recovery-code sync, so you can sign in
 instead of keeping a code. See [What's next online](/online/roadmap/).
+
+An account is never required: the game opens, plays and saves without one, and single player works with no connection
+at all. Signing in is something a device does once (it then keeps its own session), not on every launch.
+
+To keep the sync server safe from scripts, accounts will have these limits:
+
+- **30 sign-ins a day from one network address.** A household never comes close, but players who share one public
+  address (a campus, a convention, some mobile carriers) could. If a sign-in is refused, the Account page says so and
+  you can try again the next day; games, saves and recovery-code sync keep working in the meantime.
+- **120 device-list views an hour from one network address** (the Account page's list of your devices). Past that,
+  the list says to try again later.
+- **20 devices per account.** To add another, sign out an old device from the Account page.

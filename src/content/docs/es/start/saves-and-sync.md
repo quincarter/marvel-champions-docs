@@ -74,3 +74,16 @@ corromperlas. Usa Exportar o la sincronización.
 Está previsto añadir cuentas opcionales (Google, Discord, correo electrónico o llaves de acceso) junto a la
 sincronización con código de recuperación, para que puedas iniciar sesión en vez de guardar un código. Consulta
 [Lo que viene en línea](/es/online/roadmap/).
+
+Nunca hará falta una cuenta: el juego se abre, se juega y guarda sin ella, y el modo de un jugador funciona sin ninguna
+conexión. Iniciar sesión es algo que un dispositivo hace una vez (después conserva su propia sesión), no en cada inicio.
+
+Para proteger el servidor de sincronización de los scripts, las cuentas tendrán estos límites:
+
+- **30 inicios de sesión al día desde una misma dirección de red.** Un hogar nunca se acerca, pero quienes comparten una
+  dirección pública (un campus, una convención, algunas operadoras móviles) podrían llegar. Si se rechaza un inicio de
+  sesión, la página Cuenta lo indica y puedes volver a intentarlo al día siguiente; mientras tanto, las partidas, los
+  guardados y la sincronización con código de recuperación siguen funcionando.
+- **120 consultas por hora de la lista de dispositivos desde una misma dirección de red** (la lista de tus dispositivos
+  en la página Cuenta). Si se superan, la lista indica que lo intentes más tarde.
+- **20 dispositivos por cuenta.** Para añadir otro, cierra la sesión de un dispositivo antiguo desde la página Cuenta.
