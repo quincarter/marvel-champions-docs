@@ -2,7 +2,7 @@
 title: Saves and sync
 description: Where the game keeps your saves, how to back them up, move them to another device, and keep devices in sync.
 sidebar:
-  order: 3
+  order: 4
 ---
 
 The game keeps everything on your device, in its own built-in browser storage (IndexedDB and `localStorage`), the same
