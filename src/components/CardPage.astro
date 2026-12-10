@@ -1,0 +1,203 @@
+---
+/**
+ * One card's page (/cards/<code>/ and /es/cards/<code>/): every side or lettered copy printed under that code, each
+ * with its scan, stats, traits, text and errata, where it comes from, and links to its hero's dossier and to the
+ * other cards of the same name. Built from the card search data (public/data/cards.json), so it matches the game's
+ * latest release. Pagefind leaves these pages out: the site search's card hits (Search.astro) link here instead, so
+ * a word like "guard" still finds the rules first.
+ */
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { errataWords } from "../../scripts/errata.ts";
+import {
+  ART,
+  SAFE_IMAGE,
+  SAFE_SLUG,
+  WORDS,
+  metaBits,
+  statsIn,
+  textLines,
+  type Data,
+  type Entry,
+  type Lang,
+} from "../lib/cards.ts";
+
+interface Props {
+  lang: Lang;
+  faces: Entry[];
+  data: Data;
+}
+const { lang, faces, data } = Astro.props;
+const es = lang === "es";
+const w = WORDS[lang];
+const prefix = es ? "/es" : "";
+const nameOf = (c: Entry) => (es && c.ne) || c.n;
+/** The page's name: the first face's, without a main scheme side's "(A)" or "(B)". */
+const title = nameOf(faces[0]).replace(/ \((A|B)\)$/, "");
+const first = faces[0];
+const description = es
+  ? `${title}: ${metaBits(first, data, lang).join(" · ")}. Imagen, texto, fe de erratas y dónde viene.`
+  : `${title}: ${metaBits(first, data, lang).join(" · ")}. Scan, text, errata and where it comes from.`;
+const packOf = (c: Entry) => {
+  const pack = data.packs.find((p) => p.code === c.p);
+  return pack ? (es ? pack.ne : pack.n) : c.p;
+};
+const picture = (c: Entry) => {
+  if (!c.i || !SAFE_IMAGE.test(c.i)) return undefined;
+  const en = `${ART}/card-art${c.i}`;
+  return { src: es ? `${ART}/card-art-es${c.i}` : en, en };
+};
+const dossierOf = (c: Entry) => {
+  const slug = c.h ? data.heroes[c.h] : undefined;
+  return slug && SAFE_SLUG.test(slug) ? `${prefix}/heroes/${slug}/` : undefined;
+};
+const dossier = faces.map(dossierOf).find(Boolean);
+const searchHref = `${prefix}/cards/?q=${encodeURIComponent(title)}`;
+---
+
+<StarlightPage
+  frontmatter={{ title, description, pagefind: false, prev: false, next: false, tableOfContents: false, editUrl: false }}
+>
+  {
+    faces.map((c) => {
+      const img = picture(c);
+      const text = (es && c.te) || c.t || "";
+      const traits = (es && c.tre) || c.tr || "";
+      const sets = (es && c.ee) || c.e;
+      const er = c.er ? errataWords(c.er, lang) : undefined;
+      const errataText = c.er && er ? (er.show === "printed" ? c.er.p : c.er.f.includes("text") ? c.t : undefined) : undefined;
+      return (
+        <section class="card-face">
+          {img && (
+            <img
+              src={img.src}
+              data-en={es ? img.en : undefined}
+              alt={nameOf(c)}
+              width="300"
+              height="419"
+              decoding="async"
+            />
+          )}
+          <div>
+            {faces.length > 1 && <h2>{nameOf(c)}</h2>}
+            {c.s && <p class="sub">({c.s})</p>}
+            <p class="meta">{metaBits(c, data, lang).join(" · ")}</p>
+            {c.st?.length ? <p class="stats">{statsIn(c.st, lang)}</p> : null}
+            {traits && (
+              <p>
+                <em>{traits}</em>
+              </p>
+            )}
+            {text && (
+              <p>
+                {textLines(text, lang).map((line, i) => (
+                  <>
+                    {i > 0 && <br />}
+                    {line.map((part) => (part.icon ? <strong>{part.s}</strong> : part.s))}
+                  </>
+                ))}
+              </p>
+            )}
+            {er && (
+              <div class="errata">
+                <p>
+                  <strong>{er.heading}:</strong> {er.line} <a href={er.appendixHref}>{er.appendix}</a>
+                </p>
+                {errataText && (
+                  <>
+                    <p class="meta">{er.textLabel}</p>
+                    <p>
+                      {textLines(errataText, lang).map((line, i) => (
+                        <>
+                          {i > 0 && <br />}
+                          {line.map((part) => (part.icon ? <strong>{part.s}</strong> : part.s))}
+                        </>
+                      ))}
+                    </p>
+                  </>
+                )}
+              </div>
+            )}
+            <p class="meta">
+              {w.from}: {packOf(c)}
+              {sets && ` · ${w.set}: ${sets}`} · {c.id}
+            </p>
+          </div>
+        </section>
+      );
+    })
+  }
+  <p class="links">
+    {dossier && (
+      <>
+        <a href={dossier}>{w.dossier}</a> ·{" "}
+      </>
+    )}
+    <a href={searchHref}>{w.sameName(title)}</a>
+  </p>
+</StarlightPage>
+
+<script>
+  // No Spanish scan: fall back once to the English one.
+  for (const img of document.querySelectorAll<HTMLImageElement>(".card-face img[data-en]")) {
+    const fallback = () => {
+      if (img.dataset.en) img.src = img.dataset.en;
+      delete img.dataset.en;
+    };
+    if (img.complete && img.naturalWidth === 0) fallback();
+    else img.addEventListener("error", fallback, { once: true });
+  }
+</script>
+
+<style>
+  .card-face {
+    display: grid;
+    grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .card-face + .card-face {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+  }
+  .card-face img {
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+  }
+  .card-face h2 {
+    margin-top: 0;
+  }
+  .card-face p {
+    margin: 0 0 0.75rem;
+  }
+  .meta,
+  .sub {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .stats {
+    font-weight: 600;
+  }
+  .errata {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border-inline-start: 3px solid var(--sl-color-accent);
+    background: var(--sl-color-gray-6);
+    border-radius: 0.25rem;
+  }
+  .errata p:last-child {
+    margin-bottom: 0;
+  }
+  .links {
+    margin-top: 2rem;
+  }
+  @media (max-width: 40rem) {
+    .card-face {
+      grid-template-columns: 1fr;
+    }
+    .card-face img {
+      max-width: 18rem;
+    }
+  }
+</style>

@@ -1,7 +1,7 @@
 ---
 // Starlight's search box, with one addition: when the search is a card's whole name, that card shows first, above
-// Pagefind's results, with its picture, linking to the card search. Cards have no pages of their own, so Pagefind
-// alone never lists them (scripts/card-names.ts says why). The names come from public/data/card-names-<lang>.json, which `pnpm game-pages`
+// Pagefind's results, with its picture, linking to its card page. Pagefind leaves the card pages out of its index
+// (scripts/card-names.ts says why), so this is how the site search finds a card. The names come from public/data/card-names-<lang>.json, which `pnpm game-pages`
 // writes; the box loads its language's file on the first search.
 import Default from "@astrojs/starlight/components/Search.astro";
 
@@ -58,21 +58,21 @@ const es = lang === "es";
     list.replaceChildren(
       ...hits.map(({ n: name, c: cards }) => {
         // Pagefind's own result markup, so Starlight's search styles apply: the card's name, then the card search as
-        // its one sub-result, with each card's picture and kind. A picture opens its own card in the card search; the
-        // name opens the card when it is the only one with that name, else the list of them.
-        const href = (open?: string) =>
-          `${lang === "es" ? "/es" : ""}/cards/?q=${encodeURIComponent(name)}${open ? `&open=${encodeURIComponent(open)}` : ""}`;
-        const only = cards.length === 1 ? cards[0].f : undefined;
-        const link = (className: string, open?: string) => {
+        // its one sub-result, with each card's picture and kind. A picture opens its card's page; the name opens the
+        // card's page when it is the only one with that name, else the card search's list of them.
+        const prefix = lang === "es" ? "/es" : "";
+        const list = `${prefix}/cards/?q=${encodeURIComponent(name)}`;
+        const page = (code: string) => (/^[A-Za-z0-9_-]+$/.test(code) ? `${prefix}/cards/${code}/` : list);
+        const link = (className: string, href: string) => {
           const a = document.createElement("a");
           a.className = className;
-          a.href = href(open);
+          a.href = href;
           return a;
         };
-        const title = (text: string) => {
+        const title = (text: string, href: string) => {
           const p = document.createElement("p");
           p.className = "pagefind-ui__result-title";
-          const a = link("pagefind-ui__result-link", only);
+          const a = link("pagefind-ui__result-link", href);
           a.textContent = text;
           p.append(a);
           return p;
@@ -80,7 +80,7 @@ const es = lang === "es";
         const row = document.createElement("div");
         row.className = "card-hit-cards";
         for (const card of cards.slice(0, MAX_CARDS)) {
-          const figure = link("card-hit-card", card.f);
+          const figure = link("card-hit-card", page(card.f));
           if (card.i) figure.append(picture(card.i, name));
           const caption = document.createElement("span");
           caption.className = "pagefind-ui__result-excerpt";
@@ -90,10 +90,10 @@ const es = lang === "es";
         }
         const nested = document.createElement("div");
         nested.className = "pagefind-ui__result-nested";
-        nested.append(title(words.dataset.page!), row);
+        nested.append(title(words.dataset.page!, list), row);
         const inner = document.createElement("div");
         inner.className = "pagefind-ui__result-inner";
-        inner.append(title(name), nested);
+        inner.append(title(name, cards.length === 1 ? page(cards[0].f) : list), nested);
         const item = document.createElement("li");
         item.className = "pagefind-ui__result";
         item.append(inner);

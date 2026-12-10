@@ -6,17 +6,24 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { cardNames, exactCardNames, SAFE_FILE, type CardName } from "./card-names.ts";
+import { pageCode } from "../src/lib/cards.ts";
 
 const kind = (type: string, lang: "en" | "es") => (lang === "en" ? type : `${type}-es`);
 const names = (list: CardName[]) => list.map((e) => e.n);
 
+test("pageCode puts a card's sides and lettered copies on one page", () => {
+  assert.equal(pageCode("01001a"), "01001");
+  assert.equal(pageCode("01001b"), "01001");
+  assert.equal(pageCode("45017"), "45017");
+});
+
 test("cards that share a name share one entry, each card once, with every other-language name", () => {
   const built = cardNames(
     [
-      { k: "45017", n: "Suit Up", ne: "Ponerse los trajes", ty: "event", i: "/bundles/cards/45017.png" },
-      { k: "56132", n: "Suit Up", ne: "Ponerse la armadura", ty: "resource", i: "/bundles/cards/56132.png" },
-      { k: "45017b", n: "Suit Up", ne: "Ponerse los trajes", ty: "event", i: "/bundles/cards/45017.png" },
-      { k: "01003", n: "Backflip", ty: "event", i: "../../evil.png" },
+      { id: "45017", n: "Suit Up", ne: "Ponerse los trajes", ty: "event", i: "/bundles/cards/45017.png" },
+      { id: "56132", n: "Suit Up", ne: "Ponerse la armadura", ty: "resource", i: "/bundles/cards/56132.png" },
+      { id: "45017b", n: "Suit Up", ne: "Ponerse los trajes", ty: "event", i: "/bundles/cards/45017.png" },
+      { id: "01003", n: "Backflip", ty: "event", i: "../../evil.png" },
     ],
     kind,
   );
@@ -72,9 +79,11 @@ test("every picture path is one the card art serves", { skip: !generated }, () =
   for (const lang of ["en", "es"]) for (const e of read(lang)) for (const c of e.c) if (c.i) assert.match(c.i, SAFE_FILE, e.n);
 });
 
-test("every card's key is one the card search has, so clicking it opens that card", { skip: !generated }, () => {
-  const keys = new Set(JSON.parse(fs.readFileSync("public/data/cards.json", "utf8")).cards.map((c: { k: string }) => c.k));
-  for (const lang of ["en", "es"]) for (const e of read(lang)) for (const c of e.c) assert.ok(keys.has(c.f), `${e.n}: ${c.f}`);
+test("every card links to a card page that is built, so clicking it opens that card", { skip: !generated }, () => {
+  const cards: { id: string }[] = JSON.parse(fs.readFileSync("public/data/cards.json", "utf8")).cards;
+  const pages = new Set(cards.map((c) => pageCode(c.id)));
+  for (const c of cards) assert.match(c.id, /^[A-Za-z0-9_-]+$/, "a card code is safe in an address");
+  for (const lang of ["en", "es"]) for (const e of read(lang)) for (const c of e.c) assert.ok(pages.has(c.f), `${e.n}: ${c.f}`);
   const [suitUp] = exactCardNames(read("en"), "suit up");
   assert.deepEqual(suitUp.c.map((c) => c.f).sort(), ["45017", "56132"]);
 });

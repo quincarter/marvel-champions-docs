@@ -1,15 +1,15 @@
 /**
  * Card names for the site's global search, so a search for a card's exact name puts that card first.
  *
- * Cards have no pages of their own (they live in the card search, /cards/), and Pagefind ranks whole pages, so a
- * search for "suit up" listed every page that says "suit" and "up" and never the card. The search box
- * (src/components/Search.astro) looks the search up in this list and, when it is a card's whole name, shows that card
- * above Pagefind's results, with its picture, linking to the card search. Only a whole name counts, so "guard" or
+ * Pagefind leaves the card pages (/cards/<code>/) out of its index, because a card's short page outranked the rules
+ * pages for any word on it ("guard" listed Guard minions above the glossary). The search box
+ * (src/components/Search.astro) looks the search up in this list instead and, when it is a card's whole name, shows
+ * that card above Pagefind's results, with its picture, linking to its page. Only a whole name counts, so "guard" or
  * "damage" still finds the rules pages first.
  */
 
 /**
- * One card that carries a name: its key in the card search (which opens it there), what kind of card it is ("Event")
+ * One card that carries a name: its card page's code (src/lib/cards.ts `pageCode`), what kind of card it is ("Event")
  * and its picture's file name under the card art's /bundles/cards/ (the card search's path without that prefix, to
  * keep the file small), if it has one.
  */
@@ -36,12 +36,14 @@ export interface CardNames {
 
 /** The fields of a card search entry (public/data/cards.json) that the list needs. */
 interface Entry {
-  k: string;
+  id: string;
   n: string;
   ne?: string;
   ty: string;
   i?: string;
 }
+
+import { pageCode } from "../src/lib/cards.ts";
 
 /** A card picture's path under the game's card art, as the card search accepts it. */
 export const SAFE_IMAGE = /^\/bundles\/cards\/([A-Za-z0-9_-]+\.(png|jpg|webp))$/;
@@ -71,11 +73,11 @@ export function cardNames(entries: Entry[], kind: (type: string, lang: "en" | "e
       if (!key) continue;
       const found = byName.get(key) ?? { n: name, c: [], o: [] };
       byName.set(key, found);
-      const card: NamedCard = { f: e.k, k: kind(e.ty, lang) };
+      const card: NamedCard = { f: pageCode(e.id), k: kind(e.ty, lang) };
       const file = e.i ? SAFE_IMAGE.exec(e.i)?.[1] : undefined;
       if (file) card.i = file;
-      // A card's other copies with the same kind and picture add nothing.
-      if (!found.c.some((c) => c.k === card.k && c.i === card.i)) found.c.push(card);
+      // A card's other copies with the same kind and picture, or another side of the same card, add nothing.
+      if (!found.c.some((c) => (c.k === card.k && c.i === card.i) || c.f === card.f)) found.c.push(card);
       if (fold(other) !== key && !found.o.includes(other)) found.o.push(other);
     }
     return [...byName.values()].map(({ n, c, o }): CardName => (o.length ? { n, c, o } : { n, c }));

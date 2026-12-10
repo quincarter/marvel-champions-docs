@@ -17,6 +17,7 @@ import { execFileSync } from "node:child_process";
 import { convertRules } from "./rules.ts";
 import { cardNames } from "./card-names.ts";
 import { errataOf, errataWords, type Errata } from "./errata.ts";
+import { cardHref } from "../src/lib/cards.ts";
 import { allFaces, heroKits, identityFaces, kitCards, kitFaces, type Card, type Face, type HeroKit } from "./faces.ts";
 
 const gameDir = path.resolve(process.env.MC_GAME_DIR ?? "game");
@@ -264,6 +265,8 @@ function cardBlock(c: Card, lang: Lang, qty?: number): string {
     body,
     "",
     ...errataNote(c, lang),
+    `[${lang === "es" ? "Página de la carta" : "Card page"}](${cardHref(c.id, lang)})`,
+    "",
     `</details>`,
   ].join("\n");
 }
