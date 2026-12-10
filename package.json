@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "check": "astro check && astro build",
     "deploy": "astro build && wrangler deploy",
-    "heroes": "tsx scripts/generate-heroes.ts",
+    "game-pages": "tsx scripts/generate-game-pages.ts",
     "test": "tsx --test scripts/*.test.ts"
   },
   "dependencies": {

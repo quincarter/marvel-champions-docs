@@ -1,7 +1,8 @@
 /**
- * Generates the hero dossier pages (src/content/docs/heroes/ and es/heroes/) from the game's card data.
+ * Generates the pages built from the game's card data: the hero dossiers (src/content/docs/heroes/ and es/heroes/)
+ * and the card search's data (public/data/cards.json).
  *
- *   MC_GAME_DIR=../marvel-champions-digital-game pnpm heroes
+ *   MC_GAME_DIR=../marvel-champions-digital-game pnpm game-pages
  *
  * MC_GAME_DIR is a checkout of quincarter/marvel-champions-digital-game; CI checks out its latest release tag, so the
  * dossiers always match the newest release. The generated pages are not committed (see .gitignore).
@@ -13,7 +14,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
-import { heroKits, identityFaces, kitCards, kitFaces, type Card, type Face, type HeroKit } from "./faces.ts";
+import { convertRules } from "./rules.ts";
+import { allFaces, heroKits, identityFaces, kitCards, kitFaces, type Card, type Face, type HeroKit } from "./faces.ts";
 
 const gameDir = path.resolve(process.env.MC_GAME_DIR ?? "game");
 if (!fs.existsSync(path.join(gameDir, "packages/content/src/index.ts"))) {
@@ -23,7 +25,7 @@ if (!fs.existsSync(path.join(gameDir, "packages/content/src/index.ts"))) {
 const load = (rel: string) => import(pathToFileURL(path.join(gameDir, rel)).href);
 const content = await load("packages/content/src/index.ts");
 const { CARD_TEXT_ES } = await load("packages/client/src/content/card-text-es.ts");
-const { PACK_NAMES_ES } = await load("packages/client/src/content/set-names-es.ts");
+const { PACK_NAMES_ES, SET_NAMES_ES } = await load("packages/client/src/content/set-names-es.ts");
 
 const ART = "https://marvel.champions-digital-game.com";
 
@@ -51,7 +53,9 @@ const cards: Card[] = content.PLAYABLE_CARDS;
 const byId = new Map<string, Card>(cards.map((c) => [c.id, c]));
 const packs = new Map<string, { code: string; name: string; releaseDate?: string }>();
 const decks: any[] = [];
+const encounterSets = new Map<string, string>();
 for (const [key, value] of Object.entries(content)) {
+  if (key.endsWith("_ENCOUNTER_SETS") && Array.isArray(value)) for (const e of value) if (e?.id) encounterSets.set(e.id, e.name ?? e.id);
   if (key.endsWith("_PACK") && value && typeof value === "object" && "code" in value) packs.set((value as any).code, value as any);
   if (key.endsWith("_STARTER_DECKS") && Array.isArray(value)) decks.push(...value);
 }
@@ -442,3 +446,110 @@ for (const lang of ["en", "es"] as const) {
   for (const k of kits) fs.writeFileSync(path.join(dir, `${k.slug}.md`), dossier(k, lang));
 }
 console.log(`Wrote ${kits.length} hero dossiers in English and Spanish, from ${SOURCE.label}.`);
+
+// ---------- card search data ----------
+/** Which dossier a card belongs to: an identity's own faces and its hero cards, by any version's id. */
+const kitOf = new Map<string, HeroKit>();
+for (const k of kits) for (const v of k.versions) kitOf.set(v.id, k);
+interface Entry {
+  /** Unique key (`Face.key`). */
+  k: string;
+  /** Printed code. */
+  id: string;
+  n: string;
+  ne?: string;
+  s?: string;
+  ty: string;
+  a?: string;
+  /** The dossier's lead identity, for a hero's own card or face. */
+  h?: string;
+  tr?: string;
+  tre?: string;
+  c?: string;
+  /** Stats as [name, value] pairs, in English; the page words them in Spanish. */
+  st?: [string, string | number][];
+  t?: string;
+  te?: string;
+  p: string;
+  e?: string;
+  ee?: string;
+  g?: string;
+  i?: string;
+}
+const entries: Entry[] = [];
+const ROLE_SUFFIX: Record<string, [string, string]> = {
+  main_scheme_a: [" (A)", " (A)"],
+  main_scheme_b: [" (B)", " (B)"],
+};
+const faces = allFaces(cards);
+/** A main scheme stage's Spanish name, from whichever of its two sides the Spanish text has. */
+const stageNameEs = new Map<string, string>();
+for (const f of faces) if (f.stage && CARD_TEXT_ES[f.code]?.n) stageNameEs.set(`${f.cardId}|${f.stage}`, CARD_TEXT_ES[f.code].n);
+for (const f of faces) {
+  const c = byId.get(f.cardId);
+  const es = { ...CARD_TEXT_ES[f.code] };
+  if (!es.n && f.stage) es.n = stageNameEs.get(`${f.cardId}|${f.stage}`);
+  const stage = f.stage && f.type === "main_scheme" ? ` ${f.stage}` : "";
+  const suffix = `${stage}${ROLE_SUFFIX[f.role]?.[0] ?? ""}`;
+  const entry: Entry = { k: f.key, id: f.code, n: f.name + suffix, ty: f.role === "alter_ego" ? "alter_ego" : f.type, p: c.setCode };
+  if (es?.n && es.n !== f.name) entry.ne = es.n + suffix;
+  if (f.subtitle) entry.s = f.subtitle;
+  if (f.version) entry.g = String(f.version);
+  const owner = f.identityId ?? (typeof c.aspect === "string" && c.aspect.startsWith("hero:") ? c.aspect.slice(5) : undefined);
+  const kit = owner ? kitOf.get(owner) : undefined;
+  if (kit) entry.h = kit.lead.id;
+  if (f.identityId || (typeof c.aspect === "string" && c.aspect.startsWith("hero:"))) entry.a = "hero";
+  else if (c.aspect && c.aspect !== "none") entry.a = c.aspect;
+  const tr = traitList("", f.traits, "en");
+  if (tr) entry.tr = tr;
+  if (traitsEs.has(f.code)) entry.tre = traitsEs.get(f.code);
+  if (f.role === "card") {
+    const cost = costOf(c);
+    if (cost !== "") entry.c = cost;
+  }
+  const st = Object.entries(f.stats).filter(([, v]) => v !== undefined && v !== "");
+  if (st.length) entry.st = st as [string, string | number][];
+  if (f.text) entry.t = f.text;
+  if (es?.t && es.t !== f.text) entry.te = es.t;
+  const sets = (c.encounterSetIds ?? []).map((id: string) => encounterSets.get(id) ?? id);
+  if (sets.length) {
+    entry.e = sets.join(", ");
+    const setsEs = sets.map((n: string) => SET_NAMES_ES[n] ?? n).join(", ");
+    if (setsEs !== entry.e) entry.ee = setsEs;
+  }
+  if (f.image) entry.i = f.image;
+  entries.push(entry);
+}
+const packList = [...packs.values()]
+  .filter((p) => entries.some((e) => e.p === p.code))
+  .sort((a, b) => (a.releaseDate ?? "").localeCompare(b.releaseDate ?? ""))
+  .map((p) => ({ code: p.code, n: p.name, ne: PACK_NAMES_ES[p.name] ?? p.name }));
+const heroNames: Record<string, [string, string]> = {};
+const heroSlugs: Record<string, string> = {};
+for (const k of kits) {
+  const h = identityFaces(k.lead)[0];
+  heroNames[k.lead.id] = [h.name, CARD_TEXT_ES[h.code]?.n ?? h.name];
+  heroSlugs[k.lead.id] = k.slug;
+}
+fs.mkdirSync(path.resolve("public/data"), { recursive: true });
+fs.writeFileSync(
+  path.resolve("public/data/cards.json"),
+  JSON.stringify({ source: SOURCE, packs: packList, heroes: heroSlugs, heroNames, cards: entries }),
+);
+console.log(`Wrote ${entries.length} card faces for the card search.`);
+
+// ---------- Rules Reference ----------
+// FFG's Rules Reference v1.8 from the game repository's Markdown copy (docs/rules/). English only: the Spanish site
+// falls back to these pages. scripts/rules.ts throws on anything it does not recognize, which stops the build.
+const RRG = path.join(gameDir, "docs/rules/mc_rulesreference_v18_compressed.md");
+if (!fs.existsSync(RRG)) throw new Error(`No Rules Reference at ${RRG}. Not publishing the rules pages.`);
+const rulesPages = convertRules({
+  markdown: fs.readFileSync(RRG, "utf8"),
+  pdfUrl: `https://github.com/quincarter/marvel-champions-digital-game/raw/${SOURCE.commit || "main"}/docs/rules/mc_rulesreference_v18_compressed.pdf`,
+  sourceLine: T.en.source(SOURCE),
+});
+const rulesDir = path.join(docsDir, "rules");
+fs.rmSync(rulesDir, { recursive: true, force: true });
+fs.mkdirSync(rulesDir, { recursive: true });
+for (const [file, text] of Object.entries(rulesPages.files)) fs.writeFileSync(path.join(rulesDir, file), text);
+console.log(`Wrote the Rules Reference: ${rulesPages.entries} glossary entries on ${rulesPages.letters} pages.`);

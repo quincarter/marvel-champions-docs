@@ -45,13 +45,21 @@ and Marvel and are not licensed here.
 
 ## Generated pages: hero dossiers
 
-The pages under `heroes/` (and `es/heroes/`) are not written by hand. `scripts/generate-heroes.ts` builds them from the
+The pages under `heroes/` (and `es/heroes/`) are not written by hand. `scripts/generate-game-pages.ts` builds them from the
 game's own card data, and CI runs it against the game repository's latest release, so they always match it. They are
 not committed. To see them locally, check out the game repository and run:
 
 ```sh
-MC_GAME_DIR=../marvel-champions-digital-game pnpm heroes
+MC_GAME_DIR=../marvel-champions-digital-game pnpm game-pages
 ```
 
 A mistake on a hero page is a mistake in the game's data: report it with **Report a mistake**, and the fix goes into
-the game repository. A change to how the pages look goes into `scripts/generate-heroes.ts`.
+the game repository. A change to how the pages look goes into `scripts/generate-game-pages.ts`.
+
+## Generated pages: the Rules Reference
+
+The pages under `rules/` come from the game repository's Markdown copy of FFG's Rules Reference v1.8
+(`docs/rules/mc_rulesreference_v18_compressed.md`), split by the same script into an overview, a glossary page per
+letter and a page per appendix. They are English only (the Spanish site shows the English pages), and FFG's PDF is
+the authority over the conversion. A conversion mistake is fixed in that Markdown file in the game repository, or in
+`scripts/generate-game-pages.ts` when it's a splitting or formatting problem.

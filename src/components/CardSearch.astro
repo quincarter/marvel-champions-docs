@@ -1,0 +1,459 @@
+---
+/**
+ * The card search: every card in the game, searchable by name, text and traits, filtered by type, aspect and pack.
+ * Reads /data/cards.json, which scripts/generate-game-pages.ts writes from the game's latest release.
+ */
+interface Props {
+  lang: "en" | "es";
+}
+const { lang } = Astro.props;
+const L = {
+  en: {
+    search: "Search cards",
+    placeholder: "Name, text or trait, for example: guard minion",
+    type: "Type",
+    aspect: "Aspect",
+    pack: "Pack",
+    any: "Any",
+    loading: "Loading the cards…",
+    failed: "The card list didn't load. Reload the page to try again.",
+  },
+  es: {
+    search: "Buscar cartas",
+    placeholder: "Nombre, texto o rasgo, por ejemplo: guardia esbirro",
+    type: "Tipo",
+    aspect: "Aspecto",
+    pack: "Caja",
+    any: "Cualquiera",
+    loading: "Cargando las cartas…",
+    failed: "La lista de cartas no se ha cargado. Recarga la página para volver a intentarlo.",
+  },
+}[lang];
+---
+
+<mc-card-search data-lang={lang}>
+  <form class="filters" role="search" onsubmit="return false">
+    <label class="query">
+      <span>{L.search}</span>
+      <input type="search" name="q" placeholder={L.placeholder} autocomplete="off" spellcheck="false" />
+    </label>
+    <label><span>{L.type}</span><select name="type"><option value="">{L.any}</option></select></label>
+    <label><span>{L.aspect}</span><select name="aspect"><option value="">{L.any}</option></select></label>
+    <label><span>{L.pack}</span><select name="pack"><option value="">{L.any}</option></select></label>
+  </form>
+  <p class="count" aria-live="polite">{L.loading}</p>
+  <ul class="results"></ul>
+  <button type="button" class="more" hidden></button>
+  <p class="failed" hidden>{L.failed}</p>
+</mc-card-search>
+
+<script>
+  type Lang = "en" | "es";
+  interface Entry {
+    k: string;
+    id: string;
+    n: string;
+    ne?: string;
+    s?: string;
+    ty: string;
+    a?: string;
+    h?: string;
+    tr?: string;
+    tre?: string;
+    c?: string;
+    st?: [string, string | number][];
+    t?: string;
+    te?: string;
+    p: string;
+    e?: string;
+    ee?: string;
+    g?: string;
+    i?: string;
+  }
+  interface Data {
+    packs: { code: string; n: string; ne: string }[];
+    heroes: Record<string, string>;
+    heroNames: Record<string, [string, string]>;
+    cards: Entry[];
+  }
+
+  const ART = "https://marvel.champions-digital-game.com";
+  const PAGE = 40;
+  const TYPES: Record<string, [string, string]> = {
+    hero: ["Hero", "Héroe"],
+    alter_ego: ["Alter-ego", "Álter ego"],
+    ally: ["Ally", "Aliado"],
+    event: ["Event", "Evento"],
+    support: ["Support", "Apoyo"],
+    upgrade: ["Upgrade", "Mejora"],
+    resource: ["Resource", "Recurso"],
+    player_side_scheme: ["Player side scheme", "Plan secundario de jugador"],
+    obligation: ["Obligation", "Obligación"],
+    villain: ["Villain", "Villano"],
+    main_scheme: ["Main scheme", "Plan principal"],
+    minion: ["Minion", "Esbirro"],
+    treachery: ["Treachery", "Perfidia"],
+    attachment: ["Attachment", "Accesorio"],
+    side_scheme: ["Side scheme", "Plan secundario"],
+    environment: ["Environment", "Entorno"],
+    evidence: ["Evidence", "Prueba"],
+  };
+  const ASPECTS: Record<string, [string, string]> = {
+    aggression: ["Aggression", "Agresividad"],
+    justice: ["Justice", "Justicia"],
+    leadership: ["Leadership", "Liderazgo"],
+    protection: ["Protection", "Protección"],
+    pool: ["'Pool", "'Pool"],
+    basic: ["Basic", "Básicas"],
+    hero: ["Hero cards", "Cartas de héroe"],
+  };
+  const ICONS: Record<string, [string, string]> = {
+    mental: ["Mental", "Mental"],
+    energy: ["Energy", "Energía"],
+    physical: ["Physical", "Físico"],
+    wild: ["Wild", "Universal"],
+    star: ["★", "★"],
+    boost: ["Boost", "Aumento"],
+    per_hero: ["per player", "por jugador"],
+    per_player: ["per player", "por jugador"],
+    crisis: ["Crisis", "Crisis"],
+    hazard: ["Hazard", "Peligro"],
+    acceleration: ["Acceleration", "Aceleración"],
+    amplify: ["Amplify", "Amplificación"],
+  };
+  const WORDS = {
+    en: { count: (n: number) => `${n.toLocaleString("en")} cards`, more: "Show more", dossier: "Hero dossier", from: "From", set: "Set" },
+    es: { count: (n: number) => `${n.toLocaleString("es")} cartas`, more: "Mostrar más", dossier: "Dosier del héroe", from: "Viene en", set: "Conjunto" },
+  };
+
+  /** The stat line's words, in Spanish as the game's Spanish screens print them (es.ts: scenario.stageStats, seats). */
+  const STATS_ES: Record<string, string> = {
+    ATK: "ATQ",
+    THW: "INT",
+    SCH: "PLA",
+    DEF: "DEF",
+    REC: "REC",
+    HP: "Vida",
+    Boost: "Aumento",
+    Hand: "Mano",
+    "Starting threat": "Amenaza inicial",
+    "Target threat": "Amenaza objetivo",
+    Acceleration: "Aceleración",
+  };
+  const statsIn = (st: [string, string | number][], lang: Lang) =>
+    st
+      .map(([k, v]) => {
+        const value = String(v);
+        return lang === "es" ? `${STATS_ES[k] ?? k} ${value.replace(/per player/g, "por jugador")}` : `${k} ${value}`;
+      })
+      .join(" · ");
+  /** A scan path the data may carry: only the game's own card pictures, nothing that could leave the folder. */
+  const SAFE_IMAGE = /^\/bundles\/cards\/[A-Za-z0-9_-]+\.(png|jpg|webp)$/;
+  const SAFE_SLUG = /^[a-z0-9-]+$/;
+
+  /** Lower case, no accents, punctuation as spaces: "Spider-Man's" and "spiderman" both meet "spider man". */
+  const fold = (s: string) =>
+    s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9★]+/g, " ").trim();
+  /** Makes an element with text content only: card data never becomes markup. */
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
+
+  /** True when every letter of `needle` appears in `hay` in order: the fallback for a misspelt name. */
+  function subsequence(needle: string, hay: string): boolean {
+    let i = 0;
+    for (const ch of hay) if (ch === needle[i] && ++i === needle.length) return true;
+    return needle.length === 0;
+  }
+
+  class CardSearch extends HTMLElement {
+    lang: Lang = "en";
+    data?: Data;
+    hay: string[] = [];
+    names: string[] = [];
+    found: Entry[] = [];
+    shown = 0;
+
+    async connectedCallback() {
+      this.lang = this.dataset.lang === "es" ? "es" : "en";
+      const form = this.querySelector("form")!;
+      const params = new URLSearchParams(location.search);
+      try {
+        const res = await fetch("/data/cards.json");
+        if (!res.ok) throw new Error(String(res.status));
+        this.data = (await res.json()) as Data;
+      } catch {
+        this.querySelector<HTMLElement>(".failed")!.hidden = false;
+        this.querySelector<HTMLElement>(".count")!.hidden = true;
+        return;
+      }
+      const l = this.lang === "en" ? 0 : 1;
+      const fill = (name: string, options: [string, string][]) => {
+        const select = form.elements.namedItem(name) as HTMLSelectElement;
+        for (const [value, label] of options) select.add(new Option(label, value));
+        select.value = params.get(name) ?? "";
+      };
+      const types = new Set(this.data.cards.map((c) => c.ty));
+      fill("type", Object.entries(TYPES).filter(([k]) => types.has(k)).map(([k, v]) => [k, v[l]]));
+      fill("aspect", Object.entries(ASPECTS).map(([k, v]) => [k, v[l]]));
+      fill("pack", this.data.packs.map((p) => [p.code, this.lang === "en" ? p.n : p.ne]));
+      const input = form.elements.namedItem("q") as HTMLInputElement;
+      input.value = params.get("q") ?? "";
+
+      const packNames = new Map(this.data.packs.map((p) => [p.code, `${p.n} ${p.ne}`]));
+      for (const c of this.data.cards) {
+        const heroName = c.h ? (this.data.heroNames[c.h] ?? []).join(" ") : "";
+        this.names.push(fold(`${c.n} ${c.ne ?? ""} ${c.s ?? ""}`));
+        const aspect = c.a ? ASPECTS[c.a]?.join(" ") : "";
+        this.hay.push(
+          fold(
+            [c.n, c.ne, c.s, c.tr, c.tre, c.t, c.te, c.e, c.ee, heroName, aspect, TYPES[c.ty]?.join(" "), packNames.get(c.p), c.id]
+              .filter(Boolean)
+              .join(" "),
+          ),
+        );
+      }
+      form.addEventListener("input", () => this.run());
+      this.querySelector<HTMLButtonElement>(".more")!.addEventListener("click", () => this.render(true));
+      this.querySelector<HTMLButtonElement>(".more")!.textContent = WORDS[this.lang].more;
+      this.run();
+    }
+
+    run() {
+      const form = this.querySelector("form")!;
+      const get = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement).value;
+      const q = fold(get("q"));
+      const type = get("type");
+      const aspect = get("aspect");
+      const pack = get("pack");
+      const tokens = q.split(" ").filter(Boolean);
+      const cards = this.data!.cards;
+      const keep = (c: Entry) => (!type || c.ty === type) && (!aspect || c.a === aspect) && (!pack || c.p === pack);
+      let matches: Entry[] = [];
+      for (let i = 0; i < cards.length; i++) {
+        if (keep(cards[i]) && tokens.every((t) => this.hay[i].includes(t))) matches.push(cards[i]);
+      }
+      if (!matches.length && q.length > 2) {
+        const needle = q.replace(/ /g, "");
+        matches = cards.filter((c, i) => keep(c) && subsequence(needle, this.names[i].replace(/ /g, "")));
+      }
+      // A card whose code or whole name is the search comes first, then names that contain every word, then the rest.
+      if (tokens.length) {
+        const rank = (c: Entry) => {
+          const n = fold(c.n);
+          const ne = fold(c.ne ?? "");
+          if (fold(c.id) === q || n === q || ne === q) return 0;
+          if (n.startsWith(q) || ne.startsWith(q)) return 1;
+          return tokens.every((t) => `${n} ${ne}`.includes(t)) ? 2 : 3;
+        };
+        const ranks = new Map(matches.map((c) => [c, rank(c)]));
+        matches.sort((a, b) => ranks.get(a)! - ranks.get(b)!);
+      }
+      this.found = matches;
+      const url = new URL(location.href);
+      for (const [k, v] of [["q", get("q")], ["type", type], ["aspect", aspect], ["pack", pack]]) {
+        if (v) url.searchParams.set(k, v);
+        else url.searchParams.delete(k);
+      }
+      history.replaceState(null, "", url);
+      this.render(false);
+    }
+
+    render(more: boolean) {
+      const list = this.querySelector("ul")!;
+      if (!more) {
+        list.replaceChildren();
+        this.shown = 0;
+      }
+      const next = this.found.slice(this.shown, this.shown + PAGE);
+      this.shown += next.length;
+      list.append(...next.map((c) => this.item(c)));
+      this.querySelector<HTMLElement>(".count")!.textContent = WORDS[this.lang].count(this.found.length);
+      this.querySelector<HTMLButtonElement>(".more")!.hidden = this.shown >= this.found.length;
+    }
+
+    /** A card's text, with its [icon] words in bold and its line breaks kept, built as text nodes. */
+    body(text: string): HTMLParagraphElement {
+      const l = this.lang === "es" ? 1 : 0;
+      const p = el("p");
+      text.split("\n").forEach((line, i) => {
+        if (i) p.append(el("br"));
+        let last = 0;
+        for (const m of line.matchAll(/\[([a-z_]+)\]/g)) {
+          const icon = ICONS[m[1]];
+          if (!icon) continue;
+          p.append(line.slice(last, m.index));
+          p.append(el("strong", `[${icon[l]}]`));
+          last = m.index! + m[0].length;
+        }
+        p.append(line.slice(last));
+      });
+      return p;
+    }
+
+    item(c: Entry): HTMLLIElement {
+      const es = this.lang === "es";
+      const l = es ? 1 : 0;
+      const w = WORDS[this.lang];
+      const name = (es && c.ne) || c.n;
+      const text = (es && c.te) || c.t || "";
+      const traits = (es && c.tre) || c.tr || "";
+      const pack = this.data!.packs.find((p) => p.code === c.p);
+      const bits = [TYPES[c.ty]?.[l] ?? c.ty];
+      if (c.a && c.a !== "hero") bits.push(ASPECTS[c.a]?.[l] ?? c.a);
+      if (c.h) bits.push(this.data!.heroNames[c.h]?.[l] ?? "");
+      if (c.g) bits.push(`${es ? "Versión" : "Version"} ${c.g}`);
+      if (c.c !== undefined) bits.push(`${es ? "Coste" : "Cost"} ${c.c}`);
+
+      const li = el("li");
+      const details = el("details");
+      const summary = el("summary");
+      summary.append(el("strong", name));
+      if (c.s) summary.append(" ", el("span", `(${c.s})`, "sub"));
+      summary.append(" ", el("span", bits.filter(Boolean).join(" · "), "meta"));
+      details.append(summary);
+
+      const card = el("div", undefined, "card");
+      if (c.i && SAFE_IMAGE.test(c.i)) {
+        const img = el("img");
+        const enSrc = `${ART}/card-art${c.i}`;
+        img.src = es ? `${ART}/card-art-es${c.i}` : enSrc;
+        img.alt = name;
+        img.loading = "lazy";
+        img.decoding = "async";
+        // No Spanish scan: fall back once to the English one.
+        if (es) img.addEventListener("error", () => (img.src = enSrc), { once: true });
+        card.append(img);
+      }
+      const info = el("div");
+      if (c.st?.length) info.append(el("p", statsIn(c.st, this.lang), "stats"));
+      if (traits) {
+        const p = el("p");
+        p.append(el("em", traits));
+        info.append(p);
+      }
+      if (text) info.append(this.body(text));
+      const sets = (es && c.ee) || c.e;
+      info.append(
+        el(
+          "p",
+          `${w.from}: ${pack ? (es ? pack.ne : pack.n) : c.p}${sets ? ` · ${w.set}: ${sets}` : ""} · ${c.id}`,
+          "meta",
+        ),
+      );
+      const slug = c.h ? this.data!.heroes[c.h] : undefined;
+      if (slug && SAFE_SLUG.test(slug)) {
+        const p = el("p");
+        const a = el("a", w.dossier);
+        a.href = `${es ? "/es" : ""}/heroes/${slug}/`;
+        p.append(a);
+        info.append(p);
+      }
+      card.append(info);
+      details.append(card);
+      li.append(details);
+      return li;
+    }
+  }
+  customElements.define("mc-card-search", CardSearch);
+</script>
+
+<style>
+  mc-card-search {
+    display: block;
+  }
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .filters label {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-2);
+  }
+  .filters .query {
+    grid-column: 1 / -1;
+  }
+  .filters input,
+  .filters select {
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.4rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+    font: inherit;
+    font-size: var(--sl-text-base);
+  }
+  @media (max-width: 30rem) {
+    .filters {
+      grid-template-columns: 1fr;
+    }
+  }
+  .count {
+    color: var(--sl-color-gray-3);
+  }
+  .results {
+    list-style: none;
+    padding: 0;
+  }
+  .results :global(li) {
+    margin: 0.4rem 0 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 0.45rem 0.8rem;
+  }
+  .results :global(details) {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .results :global(summary) {
+    cursor: pointer;
+  }
+  .results :global(.meta),
+  .results :global(.sub) {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .results :global(.card) {
+    display: grid;
+    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    gap: 1rem;
+    margin-top: 0.6rem;
+  }
+  .results :global(.card img) {
+    width: 100%;
+    border-radius: 0.5rem;
+  }
+  .results :global(.card p) {
+    margin: 0 0 0.6rem;
+  }
+  .results :global(.stats) {
+    font-weight: 600;
+  }
+  @media (max-width: 34rem) {
+    .results :global(.card) {
+      grid-template-columns: 1fr;
+    }
+    .results :global(.card img) {
+      max-width: 15rem;
+    }
+  }
+  .more {
+    margin-top: 1rem;
+    padding: 0.5rem 1.2rem;
+    border: 0;
+    border-radius: 999rem;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-white);
+    font: inherit;
+    cursor: pointer;
+  }
+</style>

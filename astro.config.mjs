@@ -46,7 +46,15 @@ export default defineConfig({
         group("Getting started", "Primeros pasos", "start"),
         group("Playing", "Jugar", "play"),
         group("Online", "En línea", "online"),
-        { ...group("Heroes", "Héroes", "heroes"), collapsed: true },
+        {
+          label: "Cards and heroes",
+          translations: { es: "Cartas y héroes" },
+          items: [
+            { label: "Card search", translations: { es: "Buscar cartas" }, slug: "cards" },
+            { ...group("Heroes", "Héroes", "heroes"), collapsed: true },
+          ],
+        },
+        { ...group("Rules Reference", "Referencia de reglas", "rules"), collapsed: true },
         group("Mods", "Mods", "mods"),
         group("How it works", "Cómo funciona", "how-it-works"),
         group("Contributing", "Contribuir", "contribute"),
