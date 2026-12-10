@@ -14,7 +14,8 @@ official Rules Reference, not as a card browser.
 - **Every released product** from the Core Set through cycle 11, Fear No Evil, and the Shadowland scenario pack: 64
   packs, 69 heroes, 68 scenarios and 331 encounter sets. Elektra and Iron Fist are in the card pool and stay hidden
   until their official text is published.
-- **Alone**, one person playing one to four heroes on one device, with no internet connection needed.
+- **Alone**, one person playing one to four heroes on one device, with no internet connection needed (see
+  [Play offline](/start/offline/)).
 - **Online with friends**, each on their own device, or watching someone else's game live. See
   [Online rooms](/online/rooms/).
 - **Campaigns** for all eleven campaign boxes, with the campaign log carried between scenarios. See
