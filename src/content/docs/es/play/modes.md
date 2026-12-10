@@ -35,7 +35,7 @@ error caro, y las lecciones de **Aprende a jugar** enseñan un aspecto o una mec
 
 - **Deshacer** retira tus jugadas, hasta donde permitan las **Opciones**. Deshacer dentro de tu propio turno está
   activado por defecto.
-- **Opciones → Más → Trucos** tiene las opciones que van más allá: deshacer más atrás de tu turno y el **Ajuste
+- [**Opciones → Más → Trucos**](/es/play/settings/#trucos) tiene las opciones que van más allá: deshacer más atrás de tu turno y el **Ajuste
   manual**, que te deja arreglar la mesa a mano (desde el menú de pausa) cuando algo ha salido mal.
 
 ### Partidas ajustadas

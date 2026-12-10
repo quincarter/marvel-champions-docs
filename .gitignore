@@ -12,5 +12,7 @@ dist/
 src/content/docs/heroes/
 src/content/docs/es/heroes/
 src/content/docs/rules/
+src/content/docs/play/settings.md
+src/content/docs/es/play/settings.md
 public/data/
 src/content/docs/rules/

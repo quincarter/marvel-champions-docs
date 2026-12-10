@@ -1,6 +1,7 @@
 /**
- * Generates the pages built from the game's card data: the hero dossiers (src/content/docs/heroes/ and es/heroes/)
- * and the card search's data (public/data/cards.json).
+ * Generates the pages built from the game's data: the hero dossiers (src/content/docs/heroes/ and es/heroes/), the
+ * card search's data (public/data/cards.json), the Rules Reference and the Settings page (play/settings.md and
+ * es/play/settings.md).
  *
  *   MC_GAME_DIR=../marvel-champions-digital-game pnpm game-pages
  *
@@ -15,6 +16,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { convertRules } from "./rules.ts";
+import { screenItemIds, settingsPage, uncataloged } from "./settings.ts";
 import { cardNames } from "./card-names.ts";
 import { errataOf, errataWords, type Errata } from "./errata.ts";
 import { cardHref } from "../src/lib/cards.ts";
@@ -583,3 +585,32 @@ fs.rmSync(rulesDir, { recursive: true, force: true });
 fs.mkdirSync(rulesDir, { recursive: true });
 for (const [file, text] of Object.entries(rulesPages.files)) fs.writeFileSync(path.join(rulesDir, file), text);
 console.log(`Wrote the Rules Reference: ${rulesPages.entries} glossary entries on ${rulesPages.letters} pages.`);
+
+// ---------- Settings ----------
+// Every setting on the in-game Settings screen, in the game's own words and with its own defaults (scripts/settings.ts).
+const { en: EN_TEXT } = await load("packages/client/src/i18n/en.ts");
+const { es: ES_TEXT } = await load("packages/client/src/i18n/es.ts");
+const { defaultSettings } = await load("packages/client/src/settings.ts");
+const readGame = (rel: string) => fs.readFileSync(path.join(gameDir, rel), "utf8");
+const missing = uncataloged(
+  screenItemIds(
+    readGame("packages/client/src/view/settings-sections.ts"),
+    readGame("packages/client/src/view/settings-rows.ts"),
+    readGame("packages/client/src/guide/guide-prefs.ts"),
+    readGame("packages/client/src/progression/earned-items.ts"),
+  ),
+);
+// A setting the game added that this site doesn't describe yet: say so in the build log, and in CI as a warning.
+if (missing.length) console.warn(`::warning::Settings this site doesn't describe yet: ${missing.join(", ")} (scripts/settings.ts)`);
+for (const lang of ["en", "es"] as const) {
+  const page = settingsPage(lang, {
+    messages: { en: EN_TEXT, es: ES_TEXT },
+    defaults: defaultSettings(),
+    source: SOURCE,
+  });
+  const dir = path.join(docsDir, lang === "en" ? "play" : "es/play");
+  fs.writeFileSync(path.join(dir, "settings.md"), page.text);
+  if (lang === "en") {
+    console.log(`Wrote the Settings page: ${page.rows} settings${page.unshipped.length ? `, leaving out ${page.unshipped.join(", ")} (not in ${SOURCE.label} yet)` : ""}.`);
+  }
+}

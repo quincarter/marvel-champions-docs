@@ -33,6 +33,9 @@ Funcionan los mandos de Xbox, PlayStation y estilo Nintendo, con iconos de boton
   Con Steam Input, el juego usa lo que envía Steam, y las combinaciones del botón de Steam (como Steam + X para el
   teclado en pantalla) siguen siendo de Steam.
 
+Las opciones del mando y del teclado (etiquetas de botones, la disposición de Nintendo, las indicaciones y la mano del
+teclado) están en la página de [Opciones](/es/play/settings/#controles).
+
 ## Idioma
 
 El juego está en inglés y en español. La versión web empieza en el idioma de tu navegador, y el botón del globo, junto

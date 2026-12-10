@@ -63,3 +63,16 @@ The pages under `rules/` come from the game repository's Markdown copy of FFG's 
 letter and a page per appendix. They are English only (the Spanish site shows the English pages), and FFG's PDF is
 the authority over the conversion. A conversion mistake is fixed in that Markdown file in the game repository, or in
 `scripts/generate-game-pages.ts` when it's a splitting or formatting problem.
+
+## Generated pages: Settings
+
+`play/settings.md` (and `es/play/settings.md`) lists every setting on the in-game Settings screen, grouped by its tabs
+and sections. Each title, description and option label is the game's own app text at its latest release
+(`packages/client/src/i18n/en.ts` and `es.ts`), and each default is the game's own (`defaultSettings()`), so the page
+says what the game says. `scripts/settings.ts` holds the rest: which message keys each row uses, which devices show it,
+and a note where the game's text doesn't explain enough.
+
+- A setting the game adds shows up as a warning in the build log (`Settings this site doesn't describe yet`): add its
+  row to `CATALOG` in `scripts/settings.ts`, in the place the game draws it.
+- A row whose text isn't in the release yet (added on the game's `main` since) is left out until the next release.
+- A wrong description is fixed in the game's app text; a wrong note or device line, in `scripts/settings.ts`.

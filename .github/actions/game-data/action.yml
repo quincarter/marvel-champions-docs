@@ -1,5 +1,5 @@
 # Checks out the game repository at its latest release tag (only the card data the docs read) into ./game, then
-# generates the hero dossiers from it and the card search data (scripts/generate-game-pages.ts). Run after pnpm install.
+# generates the hero dossiers, the card search data, the Rules Reference and the Settings page from it (scripts/generate-game-pages.ts). Run after pnpm install.
 name: Game data
 description: Generate the pages built from the game's card data, at its latest release.
 runs:
@@ -24,6 +24,11 @@ runs:
         sparse-checkout: |
           packages/content
           packages/client/src/content
+          packages/client/src/i18n
+          packages/client/src/art
+          packages/client/src/view
+          packages/client/src/guide
+          packages/client/src/progression
           docs/rules
         persist-credentials: false
     - name: Generate the hero dossiers and card data
