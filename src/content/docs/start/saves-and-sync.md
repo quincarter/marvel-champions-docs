@@ -6,8 +6,9 @@ sidebar:
 ---
 
 The game keeps everything on your device, in its own built-in browser storage (IndexedDB and `localStorage`), the same
-way in the browser and in every app. There is no separate save file on disk, and single player never needs the
-internet.
+way in the browser and in every app. There is no separate save file on disk, and single-player games don't need an
+internet connection. The optional features below (sync, sending to another device, sharing results) do use the
+network, and only when you turn them on.
 
 ## What is saved
 
@@ -30,6 +31,21 @@ Everything is under **Save data** on the Title screen.
   sealed with AES-256-GCM under a key derived from your recovery code, and their names are hashed, so the sync server
   cannot read them. Sync carries games, decks, campaigns, unlocks and preferences, but not settings that describe one
   device (such as the window size).
+
+:::danger[Before you join an existing sync space]
+Joining a sync space with a recovery code **merges** what is already on this device (games, decks, campaign runs,
+unlocks) into that space, and the merged histories can't be separated afterwards. Before you join:
+
+- **Export** a backup on this device first.
+- Check the recovery code is the one for **your** space, not an old test space or someone else's.
+
+A prompt to choose between merging and replacing is planned ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)).
+:::
+
+:::caution[Keep your recovery code private]
+Your recovery code is the key to your synced saves: anyone who has it can read them and sync into them. Don't post it
+or share it; store it like a password.
+:::
 
 :::caution
 Without an export or sync, the only copy is the one on your device. Uninstalling the app, clearing its storage, or
