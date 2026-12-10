@@ -90,3 +90,74 @@ export function exactCardNames(names: CardName[], search: string): CardName[] {
   const q = fold(search);
   return q ? names.filter((e) => [e.n, ...(e.o ?? [])].some((n) => fold(n) === q)) : [];
 }
+
+/** How close a name is to a search, for the near matches under the exact ones. Lower is closer. */
+export const Near = {
+  /** The name starts with the search ("suit" for Suit Up), or is the search with spaces ("ironman" for Iron Man). */
+  Start: 1,
+  /** Every word of the search starts a word of the name: "webbed" for Webbed Up, "man spider" for Spider-Man. */
+  Words: 2,
+  /** The name is a typo or two away: "sut up" for Suit Up. */
+  Typo: 3,
+} as const;
+type Near = (typeof Near)[keyof typeof Near];
+
+/** Edits (insert, delete, change, swap two letters) between two strings, or `max + 1` once it is more than `max`. */
+export function editDistance(a: string, b: string, max: number): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    let best = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let d = Math.min(prev[j] + 1, row[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d = Math.min(d, prev2[j - 2] + 1);
+      row.push(d);
+      best = Math.min(best, d);
+    }
+    if (best > max) return max + 1;
+    prev2 = prev;
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+/** Typos allowed for a search this long: none under 4 letters, one up to 7, two from 8. */
+const typos = (length: number) => (length < 4 ? 0 : length < 8 ? 1 : 2);
+
+/** How near one name is to a folded search, or undefined when it isn't. Exact names are not near: they are exact. */
+function nearness(name: string, q: string, tokens: string[]): Near | undefined {
+  const n = fold(name);
+  if (!n || n === q) return undefined;
+  if (n.startsWith(q) || n.replace(/ /g, "") === q.replace(/ /g, "")) return Near.Start;
+  const words = n.split(" ");
+  if (tokens.every((t) => words.some((w) => w.startsWith(t)))) return Near.Words;
+  const max = typos(q.replace(/ /g, "").length);
+  if (max && editDistance(q.replace(/ /g, ""), n.replace(/ /g, ""), max) <= max) return Near.Typo;
+  return undefined;
+}
+
+/**
+ * The names close to a search but not exactly it, closest first and then shortest, at most `limit` of them. A search
+ * under 3 letters has none: too many names start with "s".
+ */
+export function nearCardNames(names: CardName[], search: string, limit = 3): CardName[] {
+  const q = fold(search);
+  if (q.replace(/ /g, "").length < 3) return [];
+  const tokens = q.split(" ");
+  const found: { e: CardName; rank: Near; length: number }[] = [];
+  for (const e of names) {
+    const all = [e.n, ...(e.o ?? [])];
+    if (all.some((n) => fold(n) === q)) continue;
+    let rank: Near | undefined;
+    for (const n of all) {
+      const r = nearness(n, q, tokens);
+      if (r !== undefined && (rank === undefined || r < rank)) rank = r;
+    }
+    if (rank !== undefined) found.push({ e, rank, length: e.n.length });
+  }
+  found.sort((a, b) => a.rank - b.rank || a.length - b.length);
+  return found.slice(0, limit).map((f) => f.e);
+}
