@@ -4,3 +4,13 @@ dist/
 .wrangler/
 .DS_Store
 .env
+
+# A local checkout of the game repository (scripts read its card data)
+/game/
+
+# Generated from the game's data by scripts/ (not committed)
+src/content/docs/heroes/
+src/content/docs/es/heroes/
+src/content/docs/rules/
+public/data/
+src/content/docs/rules/

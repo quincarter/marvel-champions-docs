@@ -1,0 +1,54 @@
+---
+title: "Marvel Champions: Digital Edition"
+description: Documentación para jugadores y colaboradores de Marvel Champions Digital Edition, una versión digital no oficial hecha por fans de Marvel Champions El juego de cartas.
+template: splash
+hero:
+  tagline: Cómo instalarlo, jugarlo, jugar en línea, crear mods y ayudar a construirlo. Escrita para jugadores y colaboradores, y legible también por asistentes de IA.
+  image:
+    file: ../../../assets/logo.png
+  actions:
+    - text: Primeros pasos
+      link: /es/start/what-is-this/
+      icon: right-arrow
+    - text: Jugar en el navegador
+      link: https://marvel.champions-digital-game.com/
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="Instalación y partidas guardadas" icon="laptop">
+    Juega en el navegador o instala la app en Windows, macOS, Linux, Steam Deck, Android, iPhone o iPad. Tus datos se
+    quedan en tu dispositivo y pueden acompañarte a otros.
+  </Card>
+  <Card title="Jugar" icon="puzzle">
+    Dificultad, Heroico y Escaramuza, campañas, mazos, la Guía, Deshacer y los controles con ratón, pantalla táctil,
+    teclado y mando.
+  </Card>
+  <Card title="En línea" icon="random">
+    Ver una partida en vivo, crear una sala o unirte a una, jugar juntos cada uno en su dispositivo, Multijugador épico y
+    Civil War competitivo, y lo que viene.
+  </Card>
+  <Card title="Mods" icon="seti:pipeline">
+    Instala paquetes de la comunidad revisados desde la Tienda de mods, o crea el tuyo con la plantilla y el SDK.
+  </Card>
+</CardGrid>
+
+## Encuentra lo que buscas
+
+<CardGrid>
+  <LinkCard title="Instalar el juego" href="/es/start/install/" description="Cada plataforma, Steam y la instalación manual en iPhone." />
+  <LinkCard title="Salas en línea" href="/es/online/rooms/" description="Ver partidas, salas, asientos, chat y quién ejecuta la partida." />
+  <LinkCard title="Cómo funciona" href="/es/how-it-works/architecture/" description="El motor de reglas, el cliente y los servidores." />
+  <LinkCard title="Corregir una página" href="/es/contribute/docs/" description="¿Has visto un error? Así puedes corregirlo o avisarnos." />
+</CardGrid>
+
+:::note
+Este es un proyecto hecho por fans y sin ánimo de lucro. _Marvel Champions: El juego de cartas_, el texto de sus cartas,
+sus ilustraciones y sus personajes son propiedad de Fantasy Flight Games y Marvel.
+:::
+
+**Para asistentes de IA:** este sitio publica [`/llms.txt`](/llms.txt), [`/llms-full.txt`](/llms-full.txt) y
+[`/llms-small.txt`](/llms-small.txt) (en inglés).

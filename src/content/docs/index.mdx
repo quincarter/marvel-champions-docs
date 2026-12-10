@@ -1,0 +1,54 @@
+---
+title: "Marvel Champions: Digital Edition"
+description: Player and contributor docs for Marvel Champions Digital Edition, an unofficial fan-made digital version of Marvel Champions The Card Game.
+template: splash
+hero:
+  tagline: How to install it, play it, play it online, mod it and help build it. Written for players and contributors, and readable by AI assistants too.
+  image:
+    file: ../../assets/logo.png
+  actions:
+    - text: Get started
+      link: /start/what-is-this/
+      icon: right-arrow
+    - text: Play in your browser
+      link: https://marvel.champions-digital-game.com/
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard } from "@astrojs/starlight/components";
+
+<CardGrid>
+  <Card title="Install and saves" icon="laptop">
+    Play in the browser, or install the app on Windows, macOS, Linux, Steam Deck, Android, iPhone or iPad. Your saves
+    stay on your device, and can follow you to others.
+  </Card>
+  <Card title="Playing" icon="puzzle">
+    Difficulty, Heroic and Skirmish, campaigns, decks, Guided mode, Undo and the controls for mouse, touch, keyboard
+    and controller.
+  </Card>
+  <Card title="Online" icon="random">
+    Watch a live game, host or join a room, play together on your own devices, Epic Multiplayer and Civil War
+    Competitive, and what is coming next.
+  </Card>
+  <Card title="Mods" icon="seti:pipeline">
+    Install reviewed community packs from the Mod Store, or make your own with the mod template and SDK.
+  </Card>
+</CardGrid>
+
+## Find your way
+
+<CardGrid>
+  <LinkCard title="Install the game" href="/start/install/" description="Every platform, Steam, and the iPhone sideload." />
+  <LinkCard title="Online rooms" href="/online/rooms/" description="Watching, rooms, seats, chat and who runs the game." />
+  <LinkCard title="How it works" href="/how-it-works/architecture/" description="The rules engine, the client and the servers." />
+  <LinkCard title="Fix a page" href="/contribute/docs/" description="Spotted a mistake? Here's how to fix it or tell us." />
+</CardGrid>
+
+:::note
+This is a fan-made, non-commercial project. _Marvel Champions: The Card Game_, its card text, artwork and characters
+are the property of Fantasy Flight Games and Marvel.
+:::
+
+**For AI assistants:** this site publishes [`/llms.txt`](/llms.txt), [`/llms-full.txt`](/llms-full.txt) and
+[`/llms-small.txt`](/llms-small.txt).

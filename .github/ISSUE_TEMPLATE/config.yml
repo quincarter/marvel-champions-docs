@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A bug in the game / Un error en el juego
+    url: https://github.com/quincarter/marvel-champions-digital-game/issues/new/choose
+    about: Bugs, feature ideas and deck requests for the game itself go to the game's repository.
+  - name: Discord
+    url: https://discord.gg/tCy5tqu46j
+    about: Chat about the game and ask questions.

@@ -1,0 +1,20 @@
+---
+// Starlight's "Edit page" link, followed by "Report a mistake": a GitHub issue form with this page's address filled
+// in, for readers who would rather tell us than edit the page themselves.
+import Default from "@astrojs/starlight/components/EditLink.astro";
+import { Icon } from "@astrojs/starlight/components";
+
+const { lang } = Astro.locals.starlightRoute;
+const spanish = lang === "es";
+const page = new URL(Astro.url.pathname, Astro.site).href;
+const report = new URL("https://github.com/quincarter/marvel-champions-docs/issues/new");
+report.searchParams.set("template", "report-a-mistake.yml");
+report.searchParams.set("page", page);
+report.searchParams.set("title", `${spanish ? "Error en" : "Mistake on"} ${Astro.url.pathname}`);
+---
+
+<Default />
+<a class="report-mistake" href={report.href} rel="noopener">
+  <Icon name="warning" size="1.2em" />
+  {spanish ? "Informar de un error en esta página" : "Report a mistake on this page"}
+</a>

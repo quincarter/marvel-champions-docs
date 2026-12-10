@@ -1,0 +1,26 @@
+name: Report a mistake
+description: Something on a docs page is wrong, out of date or unclear. / Algo en una página está mal, desactualizado o no se entiende.
+labels: ["mistake"]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page / Página
+      description: The address of the page. The "Report a mistake" link fills this in. / La dirección de la página.
+      placeholder: https://docs.champions-digital-game.com/...
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What's wrong / Qué está mal
+      description: Quote the sentence if you can. / Copia la frase si puedes.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say / Qué debería decir
+      description: If you know. A link to the source helps (the Rules Reference, a ruling, the game's code). / Si lo sabes. Un enlace a la fuente ayuda.
+    validations:
+      required: false
