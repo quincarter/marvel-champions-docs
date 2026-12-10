@@ -1,4 +1,4 @@
-# Deploys the site (the assets-only Worker `mc-docs`, wrangler.jsonc) on every push to main, and by hand. It skips
+# Deploys the site (the assets-only Worker `mc-docs`, wrangler.jsonc) on every push to main, daily and by hand. It skips
 # with a notice until the repository has the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets.
 name: Deploy
 
@@ -6,6 +6,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily, so a new game release reaches the hero pages within a day.
+  schedule:
+    - cron: "17 9 * * *"
 
 permissions:
   contents: read
@@ -43,6 +46,10 @@ jobs:
           cache: pnpm
       - if: steps.secrets.outputs.ready == 'true'
         run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/game-data
+        if: steps.secrets.outputs.ready == 'true'
+      - if: steps.secrets.outputs.ready == 'true'
+        run: pnpm test
       - if: steps.secrets.outputs.ready == 'true'
         run: pnpm build
       - name: Deploy to Cloudflare
