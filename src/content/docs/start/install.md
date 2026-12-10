@@ -25,6 +25,9 @@ app, and your saves carry over.
 | Android | `-Android.apk` |
 | iPhone and iPad | `-iOS-unsigned.ipa`, sideloaded (see below) |
 
+The apps play single player with no internet at all, airplane mode included: card pictures, music and art come with
+the install. See [Play offline](/start/offline/).
+
 The desktop, Android and iOS apps check for a newer release when they start and show an **Update available** banner on
 the Title screen. Desktop apps update themselves from that banner.
 

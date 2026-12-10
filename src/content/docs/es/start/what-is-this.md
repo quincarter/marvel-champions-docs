@@ -14,7 +14,8 @@ un motor de reglas que sigue la Guía de referencia oficial, no como un catálog
 - **Todos los productos publicados**, desde la caja básica hasta el ciclo 11, Fear No Evil y el pack de escenario
   Shadowland: 64 packs, 69 héroes, 68 escenarios y 331 conjuntos de encuentro. Elektra e Iron Fist ya están en el
   juego y siguen ocultos hasta que se publique su texto oficial.
-- **En solitario**, una persona con uno a cuatro héroes en un dispositivo, sin necesidad de conexión a internet.
+- **En solitario**, una persona con uno a cuatro héroes en un dispositivo, sin necesidad de conexión a internet (consulta
+  [Jugar sin conexión](/es/start/offline/)).
 - **En línea con amigos**, cada uno en su dispositivo, o viendo en vivo la partida de otra persona. Consulta
   [Salas en línea](/es/online/rooms/).
 - **Campañas** de las once cajas de campaña, con el registro de campaña de un escenario al siguiente. Consulta

@@ -25,6 +25,9 @@ español reemplaza la app en inglés y conserva tus partidas guardadas.
 | Android | `-Android.apk` |
 | iPhone y iPad | `-iOS-unsigned.ipa`, con instalación manual (ver abajo) |
 
+Las apps juegan en solitario sin ninguna conexión a internet, también en modo avión: las imágenes de las cartas, la
+música y el arte vienen con la instalación. Consulta [Jugar sin conexión](/es/start/offline/).
+
 Las apps de escritorio, Android e iOS buscan una versión más reciente al arrancar y muestran un aviso de actualización
 en la pantalla de título. Las apps de escritorio se actualizan solas desde ese aviso.
 
