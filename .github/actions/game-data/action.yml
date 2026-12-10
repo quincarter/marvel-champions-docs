@@ -11,6 +11,7 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
+        set -euo pipefail
         tag=$(gh release view -R quincarter/marvel-champions-digital-game --json tagName -q .tagName)
         echo "Game release: $tag"
         echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -26,4 +27,6 @@ runs:
         persist-credentials: false
     - name: Generate the hero dossiers
       shell: bash
+      env:
+        MC_GAME_REF: ${{ steps.release.outputs.tag }}
       run: pnpm heroes

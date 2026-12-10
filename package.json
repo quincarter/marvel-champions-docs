@@ -13,7 +13,8 @@
     "preview": "astro preview",
     "check": "astro check && astro build",
     "deploy": "astro build && wrangler deploy",
-    "heroes": "tsx scripts/generate-heroes.ts"
+    "heroes": "tsx scripts/generate-heroes.ts",
+    "test": "tsx --test scripts/*.test.ts"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",

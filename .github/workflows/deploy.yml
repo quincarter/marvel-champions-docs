@@ -49,6 +49,8 @@ jobs:
       - uses: ./.github/actions/game-data
         if: steps.secrets.outputs.ready == 'true'
       - if: steps.secrets.outputs.ready == 'true'
+        run: pnpm test
+      - if: steps.secrets.outputs.ready == 'true'
         run: pnpm build
       - name: Deploy to Cloudflare
         if: steps.secrets.outputs.ready == 'true'
