@@ -5,8 +5,9 @@ sidebar:
   order: 1
 ---
 
-Online play is opt-in, from **Play online** on the Title screen. Single player never goes online and works fully
-offline.
+Online play is opt-in, from **Play online** on the Title screen. Single-player games don't need a room or an internet
+connection and work fully offline. Some optional features do use the network when you turn them on: sync across
+devices, sending saves to another device, sharing anonymous results to the global stats, and live watching.
 
 ## Watch a live game
 
@@ -49,3 +50,10 @@ orders and relays the host's game log; watchers and seated players replay that l
 proposal: the host's engine checks it, and the result reaches everyone through the log. See
 [How it works](/how-it-works/architecture/#online-rooms) for the details, and [What's next online](/online/roadmap/)
 for what is planned.
+
+:::caution[What "hidden" means in a room today]
+Every seat's device holds and replays the **whole** game log, including each player's hand and the Competitive
+scenarios each team sealed. The game hides what you shouldn't see **on screen only**: a modified copy of the game could
+read it from the log. Hiding information at the protocol level, so a seat never receives what it shouldn't see, is
+planned for Competitive rooms ([#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924)) and isn't in the game yet. Play Competitive with people you trust.
+:::

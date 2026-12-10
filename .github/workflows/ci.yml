@@ -24,6 +24,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - uses: ./.github/actions/game-data
+      - name: Test the generated pages' data
+        run: pnpm test
       - run: pnpm check
       - uses: actions/upload-artifact@v7
         with:

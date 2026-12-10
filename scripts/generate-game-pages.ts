@@ -5,7 +5,7 @@
  *   MC_GAME_DIR=../marvel-champions-digital-game pnpm game-pages
  *
  * MC_GAME_DIR is a checkout of quincarter/marvel-champions-digital-game; CI checks out its latest release tag, so the
- * pages always match the newest release. What this writes is not committed (see .gitignore).
+ * dossiers always match the newest release. The generated pages are not committed (see .gitignore).
  *
  * Reads `@mc/content` (the card pool, starter decks and packs), the Spanish card text and set names the game's client
  * ships, and the Spanish MarvelCDB cache for traits. Card pictures are the scans the live game serves.
@@ -13,6 +13,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { execFileSync } from "node:child_process";
+import { convertRules } from "./rules.ts";
+import { allFaces, heroKits, identityFaces, kitCards, kitFaces, type Card, type Face, type HeroKit } from "./faces.ts";
 
 const gameDir = path.resolve(process.env.MC_GAME_DIR ?? "game");
 if (!fs.existsSync(path.join(gameDir, "packages/content/src/index.ts"))) {
@@ -22,14 +25,30 @@ if (!fs.existsSync(path.join(gameDir, "packages/content/src/index.ts"))) {
 const load = (rel: string) => import(pathToFileURL(path.join(gameDir, rel)).href);
 const content = await load("packages/content/src/index.ts");
 const { CARD_TEXT_ES } = await load("packages/client/src/content/card-text-es.ts");
-const { PACK_NAMES_ES } = await load("packages/client/src/content/set-names-es.ts");
+const { PACK_NAMES_ES, SET_NAMES_ES } = await load("packages/client/src/content/set-names-es.ts");
 
 const ART = "https://marvel.champions-digital-game.com";
+
+/** Which game release and commit the pages come from, so a mistake on a page can be traced to the data. */
+const commit = (() => {
+  try {
+    return execFileSync("git", ["-C", gameDir, "rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  } catch {
+    return "";
+  }
+})();
+const ref = process.env.MC_GAME_REF || (() => {
+  try {
+    return execFileSync("git", ["-C", gameDir, "describe", "--tags", "--exact-match"], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  } catch {
+    return "";
+  }
+})();
+export const SOURCE = { ref, commit, label: `${ref || "an untagged checkout"}${commit ? ` (${commit.slice(0, 9)})` : ""}` };
 const docsDir = path.resolve("src/content/docs");
 type Lang = "en" | "es";
 
 // ---------- data ----------
-type Card = any;
 const cards: Card[] = content.PLAYABLE_CARDS;
 const byId = new Map<string, Card>(cards.map((c) => [c.id, c]));
 const packs = new Map<string, { code: string; name: string; releaseDate?: string }>();
@@ -100,6 +119,16 @@ const T = {
     starterIntro: (a: string) => `The pack's ready-to-play deck pairs the hero cards with ${a} cards:`,
     cost: "Cost",
     rulings: "Rulings",
+    version: "Version",
+    versionsIntro: (n: number) => `This hero is ${n} identity cards that replace each other during the game, weakest first. They share one hit point dial.`,
+    separatedIntro: "This identity is split across two physical cards: the suit (hero side and inactive support side) and the pilot (alter-ego side and upgrade side). They share one hit point dial.",
+    formsIntro: "This identity is a foldable, three-sided card: an alter-ego form and two hero forms. Changing form can go to either hero form.",
+    deckbuilding: "Deckbuilding requirements",
+    deckbuildingIntro: "Printed on the identity, these replace the usual deck customization rules where they differ.",
+    separateDeck: (n: string) => `${n} deck`,
+    separateDeckIntro: (d: Card) => `A deck the hero brings to every game besides the player deck. It is fixed, not built.${d.topCardFaceup ? " Its top card stays faceup." : ""}`,
+    source: (s: { ref: string; commit: string }) =>
+      s.commit ? `Source: the game's [${s.ref || s.commit.slice(0, 9)}](https://github.com/quincarter/marvel-champions-digital-game/tree/${s.commit}) data.` : "",
     rulingsText: (name: string, q: string) =>
       `The game follows the Rules Reference v1.8, errata and FFG's rulings, in that order ([how rules are settled](/how-it-works/rules-authority/)). Search the rulings the game repository keeps for [${name}](https://github.com/search?q=repo%3Aquincarter%2Fmarvel-champions-digital-game+path%3Adocs%2Frulings+${q}&type=code).`,
     scan: (n: string) => `Card scan of ${n}`,
@@ -132,6 +161,16 @@ const T = {
     starterIntro: (a: string) => `El mazo listo para jugar de la caja junta las cartas del héroe con cartas de ${a}:`,
     cost: "Coste",
     rulings: "Aclaraciones de reglas",
+    version: "Versión",
+    versionsIntro: (n: number) => `Este héroe son ${n} cartas de identidad que se sustituyen durante la partida, de la más débil a la más fuerte. Comparten un mismo marcador de vida.`,
+    separatedIntro: "Esta identidad está repartida en dos cartas físicas: el traje (cara de héroe y cara de apoyo inactiva) y la piloto (cara de álter ego y cara de mejora). Comparten un mismo marcador de vida.",
+    formsIntro: "Esta identidad es una carta plegable de tres caras: una forma de álter ego y dos formas de héroe. Al cambiar de forma se puede ir a cualquiera de las dos formas de héroe.",
+    deckbuilding: "Requisitos de construcción del mazo",
+    deckbuildingIntro: "Impresos en la identidad, sustituyen a las reglas habituales de personalización del mazo donde difieren.",
+    separateDeck: (n: string) => `Mazo de ${n}`,
+    separateDeckIntro: (d: Card) => `Un mazo que el héroe lleva a cada partida además de su mazo de jugador. Es fijo, no se construye.${d.topCardFaceup ? " Su carta superior está siempre boca arriba." : ""}`,
+    source: (s: { ref: string; commit: string }) =>
+      s.commit ? `Fuente: los datos del juego en [${s.ref || s.commit.slice(0, 9)}](https://github.com/quincarter/marvel-champions-digital-game/tree/${s.commit}).` : "",
     rulingsText: (name: string, q: string) =>
       `El juego sigue la Referencia de reglas v1.8, las erratas y las aclaraciones de FFG, en ese orden ([cómo se deciden las reglas](/es/how-it-works/rules-authority/)). Busca las aclaraciones que guarda el repositorio del juego sobre [${name}](https://github.com/search?q=repo%3Aquincarter%2Fmarvel-champions-digital-game+path%3Adocs%2Frulings+${q}&type=code) (en inglés).`,
     scan: (n: string) => `Carta de ${n}`,
@@ -223,65 +262,104 @@ function cardBlock(c: Card, lang: Lang, qty?: number): string {
 }
 
 // ---------- heroes ----------
-interface Hero {
-  identity: Card;
-  slug: string;
-}
-const heroes: Hero[] = [];
-const seen = new Set<string>();
-for (const identity of cards.filter((c) => c.type === "hero_identity")) {
-  const s = slug(`${identity.hero.faceName}-${identity.alterEgo.faceName}`);
-  if (seen.has(s)) continue; // Ironheart's three printed identities share one hero
-  seen.add(s);
-  heroes.push({ identity, slug: s });
-}
-const releaseOf = (h: Hero) => packs.get(h.identity.setCode)?.releaseDate ?? "9999";
-heroes.sort((a, b) => releaseOf(a).localeCompare(releaseOf(b)) || a.identity.id.localeCompare(b.identity.id));
+const kits = heroKits(cards);
+const releaseOf = (k: HeroKit) => packs.get(k.lead.setCode)?.releaseDate ?? "9999";
+kits.sort((a, b) => releaseOf(a).localeCompare(releaseOf(b)) || a.lead.id.localeCompare(b.lead.id));
 
-function dossier(h: Hero, lang: Lang): string {
+const ROLE: Record<string, [string, string]> = {
+  hero: ["Hero", "Héroe"],
+  hero_form: ["Other hero form", "Otra forma de héroe"],
+  alter_ego: ["Alter-ego", "Álter ego"],
+  suit_inactive: ["Suit, inactive support side", "Traje, cara de apoyo inactiva"],
+  pilot_upgrade: ["Pilot, upgrade side", "Piloto, cara de mejora"],
+};
+const STAT_ES: Record<string, string> = { ATK: "ATQ", THW: "INT", HP: "Vida", Hand: "Mano", REC: "REC", DEF: "DEF" };
+const statLine = (stats: Record<string, string | number>, lang: Lang) =>
+  Object.entries(stats)
+    .filter(([k]) => k !== "HP")
+    .map(([k, v]) => `**${lang === "es" ? (STAT_ES[k] ?? k) : k === "Hand" ? T.en.hand : k}** ${v}`)
+    .join(" · ");
+
+/** The identity's deckbuilding requirements in words, from the game's `IdentityDeckbuilding`. */
+function deckbuildingLines(d: Card, lang: Lang): string[] {
+  if (!d) return [];
+  const es = lang === "es";
+  const lines: string[] = [];
+  const types = (t: string | string[] | undefined) =>
+    t === undefined ? (es ? "cartas" : "cards") : (Array.isArray(t) ? t : [t]).map((x) => typeName(x, lang)).join("/");
+  if (d.aspectCount) lines.push(es ? `Elige ${d.aspectCount} aspectos.` : `Choose ${d.aspectCount} aspects.`);
+  if (d.equalCardsPerAspect) lines.push(es ? "El mismo número de cartas de cada aspecto." : "An equal number of cards from each aspect.");
+  for (const p of d.offAspectPackages ?? [])
+    lines.push(
+      es
+        ? `Todas las copias de exactamente ${p.titles} cartas de ${types(p.cardType)} ${p.trait} de otros aspectos, o ninguna.`
+        : `The maximum copies of exactly ${p.titles} ${p.trait} ${types(p.cardType)} cards from other aspects, or none at all.`,
+    );
+  const a = d.offAspectAllowance;
+  if (a) {
+    const what = [a.anyTrait?.join("/"), types(a.cardType)].filter(Boolean).join(" ");
+    const icon = a.printedResource ? (es ? ` con un recurso [${a.printedResource}] impreso` : ` with a printed [${a.printedResource}] resource`) : "";
+    const max = a.maxCards ? (es ? `hasta ${a.maxCards} ` : `up to ${a.maxCards} `) : "";
+    const per = a.maxCardsPerAspect ? (es ? ` (hasta ${a.maxCardsPerAspect} de cada aspecto)` : ` (up to ${a.maxCardsPerAspect} from each aspect)`) : "";
+    lines.push(es ? `Puede incluir ${max}${what}${icon} de cualquier aspecto${per}.` : `May include ${max}${what}${icon} from any aspect${per}.`);
+  }
+  if (d.maxCopiesPerTitle)
+    lines.push(es ? `No más de ${d.maxCopiesPerTitle} copia de cada carta que no sea del héroe.` : `No more than ${d.maxCopiesPerTitle} copy of any card outside the hero's own.`);
+  for (const c of d.copyLimits ?? [])
+    lines.push(es ? `Como mucho ${c.max} copia(s) de cada carta de este tipo: ${JSON.stringify(c.filter)}.` : `At most ${c.max} copies of each card matching ${JSON.stringify(c.filter)}.`);
+  if (d.alliesShareTrait) lines.push(es ? "Todos los aliados que no son del héroe comparten un rasgo." : "All non-identity-specific allies share a trait.");
+  for (const u of d.unmodeled ?? []) lines.push(es ? `${u} (aún no comprobado por el juego)` : `${u} (not checked by the game yet)`);
+  return lines;
+}
+
+function faceSection(f: Face, lang: Lang, depth: string): string {
   const t = T[lang];
-  const id = h.identity;
-  const heroFace = id.hero;
-  const ae = id.alterEgo;
-  const code = id.id;
-  const aeCode = code.replace(/a$/, "b");
-  const heroName = nameOf(id, lang, code);
-  const aeName = (lang === "es" && CARD_TEXT_ES[aeCode]?.n) || ae.faceName;
+  const name = nameOf({ name: f.name }, lang, f.code);
+  const label = ROLE[f.role]?.[lang === "en" ? 0 : 1] ?? f.role;
+  const stats = statLine(f.stats, lang);
+  return [
+    `${depth} ${label}: ${esc(name)}`,
+    "",
+    `<div class="dossier-face">`,
+    "",
+    img(f.code, f.image, t.scan(name), lang, "card-scan identity"),
+    "",
+    `<div>`,
+    "",
+    stats ? stats + "\n" : "",
+    `**${t.traits}:** ${esc(traitList(f.code, f.traits, lang)) || "—"}`,
+    "",
+    cardText(f.code, f.text, lang),
+    "",
+    flavorText(f.code, f.flavor, lang) ? `> *${esc(flavorText(f.code, f.flavor, lang))}*` : "",
+    "",
+    `</div>`,
+    "",
+    `</div>`,
+    "",
+  ].join("\n");
+}
+
+function dossier(k: HeroKit, lang: Lang): string {
+  const t = T[lang];
+  const id = k.lead;
+  const faces = kitFaces(k);
+  const heroFace = faces.find((f) => f.role === "hero")!;
+  const aeFace = faces.find((f) => f.role === "alter_ego")!;
+  const heroName = nameOf({ name: heroFace.name }, lang, heroFace.code);
+  const aeName = nameOf({ name: aeFace.name }, lang, aeFace.code);
   const pack = packs.get(id.setCode);
-  const signature = cards.filter((c) => c.aspect === `hero:${code}`);
+  const signature = kitCards(k, cards);
   const obligation = id.obligationCardId ? byId.get(id.obligationCardId) : undefined;
   const nemesis = id.nemesisEncounterSetId
     ? cards.filter((c) => (c.encounterSetIds ?? []).includes(id.nemesisEncounterSetId))
     : [];
-  const deck = decks.find((d) => d.identityCardId === code);
+  const deck = decks.find((d) => k.versions.some((v) => v.id === d.identityCardId));
   const title = `${heroName} (${aeName})`;
   const desc =
     lang === "en"
-      ? `${heroFace.faceName} / ${ae.faceName}: stats, traits, hero cards, obligation, nemesis set and starter deck.`
+      ? `${heroFace.name} / ${aeFace.name}: stats, traits, hero cards, obligation, nemesis set and starter deck.`
       : `${heroName} / ${aeName}: estadísticas, rasgos, cartas del héroe, obligación, conjunto de némesis y mazo de inicio.`;
-  const face = (label: string, name: string, c: string, f: any, statLine: string, image: string | undefined) =>
-    [
-      `## ${label}: ${esc(name)}`,
-      "",
-      `<div class="dossier-face">`,
-      "",
-      img(c, image, t.scan(name), lang, "card-scan identity"),
-      "",
-      `<div>`,
-      "",
-      statLine,
-      "",
-      `**${t.traits}:** ${esc(traitList(c, f.traits, lang)) || "—"}`,
-      "",
-      cardText(c, f.text?.current ?? f.text?.printed, lang),
-      "",
-      flavorText(c, f.flavor, lang) ? `> *${esc(flavorText(c, f.flavor, lang))}*` : "",
-      "",
-      `</div>`,
-      "",
-      `</div>`,
-    ].join("\n");
-
   const out: string[] = [
     "---",
     `title: ${JSON.stringify(title)}`,
@@ -291,21 +369,32 @@ function dossier(h: Hero, lang: Lang): string {
     "",
     `**${t.from}:** ${esc(packName(id.setCode, lang))}${pack?.releaseDate ? `, ${t.released} ${pack.releaseDate}` : ""} · **${t.hp}:** ${id.hp}`,
     "",
-    face(
-      t.hero,
-      heroName,
-      code,
-      heroFace,
-      `**${t.atk}** ${heroFace.atk} · **${t.thw}** ${heroFace.thw} · **${t.def}** ${heroFace.def} · **${t.hand}** ${heroFace.handSize}`,
-      heroFace.image ?? id.images?.front,
-    ),
-    "",
-    face(t.alterEgo, aeName, aeCode, ae, `**${t.rec}** ${ae.rec} · **${t.hand}** ${ae.handSize}`, ae.image ?? id.images?.back),
-    "",
   ];
+  if (k.versions.length > 1) {
+    out.push(t.versionsIntro(k.versions.length), "");
+    k.versions.forEach((v, i) => {
+      out.push(`## ${t.version} ${i + 1}`, "");
+      for (const f of faces.filter((x) => x.version === i + 1)) out.push(faceSection(f, lang, "###"));
+    });
+  } else {
+    if (id.separatedIdentity) out.push(t.separatedIntro, "");
+    if (id.additionalHeroForms?.length) out.push(t.formsIntro, "");
+    for (const f of faces) out.push(faceSection(f, lang, "##"));
+  }
+  const rules = deckbuildingLines(id.deckbuilding, lang);
+  if (rules.length) {
+    out.push(`## ${t.deckbuilding}`, "", t.deckbuildingIntro, "", ...rules.map((r) => `- ${esc(r)}`), "");
+  }
   if (signature.length) {
     out.push(`## ${t.signature}`, "", t.signatureIntro, "");
     for (const c of signature) out.push(cardBlock(c, lang, c.quantityInSet), "");
+  }
+  for (const sd of id.separateDecks ?? []) {
+    out.push(`## ${t.separateDeck(sd.name)}`, "", t.separateDeckIntro(sd), "");
+    for (const e of sd.cards) {
+      const c = byId.get(e.cardId);
+      if (c) out.push(cardBlock(c, lang, e.quantity), "");
+    }
   }
   if (obligation) out.push(`## ${t.obligation}`, "", cardBlock(obligation, lang), "");
   if (nemesis.length) {
@@ -314,9 +403,8 @@ function dossier(h: Hero, lang: Lang): string {
   }
   if (deck) {
     const aspects = (deck.aspects ?? []).map((a: string) => ASPECT[a]?.[lang === "en" ? 0 : 1] ?? a).join(" + ");
-    const others = (deck.cards as { cardId: string; quantity: number }[]).filter(
-      (e) => byId.get(e.cardId)?.aspect !== `hero:${code}`,
-    );
+    const own = new Set(signature.map((c) => c.id));
+    const others = (deck.cards as { cardId: string; quantity: number }[]).filter((e) => !own.has(e.cardId));
     out.push(`## ${t.starter}`, "", t.starterIntro(aspects), "");
     for (const e of others) {
       const c = byId.get(e.cardId);
@@ -325,25 +413,26 @@ function dossier(h: Hero, lang: Lang): string {
     }
     out.push("");
   }
-  out.push(`## ${t.rulings}`, "", t.rulingsText(heroFace.faceName, encodeURIComponent(`"${heroFace.faceName}"`)), "");
-  out.push(":::note", t.generated, ":::", "");
+  out.push(`## ${t.rulings}`, "", t.rulingsText(heroFace.name, encodeURIComponent(`"${heroFace.name}"`)), "");
+  out.push(":::note", `${t.generated} ${t.source(SOURCE)}`, ":::", "");
   return out.join("\n");
 }
 
 function index(lang: Lang): string {
   const t = T[lang];
   const prefix = lang === "en" ? "" : "/es";
-  const out = ["---", `title: ${JSON.stringify(t.indexTitle)}`, `description: ${JSON.stringify(t.indexDesc)}`, "editUrl: false", "sidebar:", "  order: 0", "---", "", t.indexIntro(heroes.length), ""];
+  const out = ["---", `title: ${JSON.stringify(t.indexTitle)}`, `description: ${JSON.stringify(t.indexDesc)}`, "editUrl: false", "sidebar:", "  order: 0", "---", "", `${t.indexIntro(kits.length)} ${t.source(SOURCE)}`, ""];
   let current = "";
-  for (const h of heroes) {
-    const p = h.identity.setCode;
+  for (const k of kits) {
+    const p = k.lead.setCode;
     if (p !== current) {
       current = p;
       out.push("", `### ${esc(packName(p, lang))}`, "");
     }
-    const id = h.identity;
-    const ae = (lang === "es" && CARD_TEXT_ES[id.id.replace(/a$/, "b")]?.n) || id.alterEgo.faceName;
-    out.push(`- [${esc(nameOf(id, lang))}](${prefix}/heroes/${h.slug}/) (${esc(ae)})`);
+    const faces = identityFaces(k.lead);
+    const h = faces.find((f) => f.role === "hero")!;
+    const a = faces.find((f) => f.role === "alter_ego")!;
+    out.push(`- [${esc(nameOf({ name: h.name }, lang, h.code))}](${prefix}/heroes/${k.slug}/) (${esc(nameOf({ name: a.name }, lang, a.code))})`);
   }
   out.push("");
   return out.join("\n");
@@ -354,249 +443,113 @@ for (const lang of ["en", "es"] as const) {
   fs.rmSync(dir, { recursive: true, force: true });
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.md"), index(lang));
-  for (const h of heroes) fs.writeFileSync(path.join(dir, `${h.slug}.md`), dossier(h, lang));
+  for (const k of kits) fs.writeFileSync(path.join(dir, `${k.slug}.md`), dossier(k, lang));
 }
-console.log(`Wrote ${heroes.length} hero dossiers in English and Spanish.`);
+console.log(`Wrote ${kits.length} hero dossiers in English and Spanish, from ${SOURCE.label}.`);
 
 // ---------- card search data ----------
-const heroSlugById = new Map(heroes.map((h) => [h.identity.id, h.slug]));
-// Ironheart's other printed identities point at the dossier of the first one.
-for (const identity of cards.filter((c) => c.type === "hero_identity")) {
-  if (!heroSlugById.has(identity.id)) {
-    const s = slug(`${identity.hero.faceName}-${identity.alterEgo.faceName}`);
-    heroSlugById.set(identity.id, s);
-  }
-}
-const codeOf = (image: string | undefined, fallback: string) => /\/(\w+)\.\w+$/.exec(image ?? "")?.[1] ?? fallback;
-const flat = (traits: string[] | undefined) => traitList("", traits, "en");
+/** Which dossier a card belongs to: an identity's own faces and its hero cards, by any version's id. */
+const kitOf = new Map<string, HeroKit>();
+for (const k of kits) for (const v of k.versions) kitOf.set(v.id, k);
 interface Entry {
+  /** Unique key (`Face.key`). */
+  k: string;
+  /** Printed code. */
   id: string;
   n: string;
   ne?: string;
   s?: string;
   ty: string;
   a?: string;
+  /** The dossier's lead identity, for a hero's own card or face. */
   h?: string;
   tr?: string;
   tre?: string;
   c?: string;
-  st?: string;
+  /** Stats as [name, value] pairs, in English; the page words them in Spanish. */
+  st?: [string, string | number][];
   t?: string;
   te?: string;
   p: string;
   e?: string;
+  ee?: string;
+  g?: string;
   i?: string;
 }
 const entries: Entry[] = [];
-function push(c: Card, code: string, name: string, type: string, englishText: string | undefined, traits: string[] | undefined, image: string | undefined, stats: string, suffix = "") {
-  const es = CARD_TEXT_ES[code];
-  const entry: Entry = { id: code, n: name + suffix, ty: type, p: c.setCode };
-  if (es?.n && es.n !== name) entry.ne = es.n + suffix;
-  if (c.subtitle) entry.s = c.subtitle;
-  if (typeof c.aspect === "string" && c.aspect.startsWith("hero:")) {
-    entry.a = "hero";
-    entry.h = c.aspect.slice(5);
-  } else if (c.aspect && c.aspect !== "none") entry.a = c.aspect;
-  const tr = flat(traits);
+const ROLE_SUFFIX: Record<string, [string, string]> = {
+  main_scheme_a: [" (A)", " (A)"],
+  main_scheme_b: [" (B)", " (B)"],
+};
+const faces = allFaces(cards);
+/** A main scheme stage's Spanish name, from whichever of its two sides the Spanish text has. */
+const stageNameEs = new Map<string, string>();
+for (const f of faces) if (f.stage && CARD_TEXT_ES[f.code]?.n) stageNameEs.set(`${f.cardId}|${f.stage}`, CARD_TEXT_ES[f.code].n);
+for (const f of faces) {
+  const c = byId.get(f.cardId);
+  const es = { ...CARD_TEXT_ES[f.code] };
+  if (!es.n && f.stage) es.n = stageNameEs.get(`${f.cardId}|${f.stage}`);
+  const stage = f.stage && f.type === "main_scheme" ? ` ${f.stage}` : "";
+  const suffix = `${stage}${ROLE_SUFFIX[f.role]?.[0] ?? ""}`;
+  const entry: Entry = { k: f.key, id: f.code, n: f.name + suffix, ty: f.role === "alter_ego" ? "alter_ego" : f.type, p: c.setCode };
+  if (es?.n && es.n !== f.name) entry.ne = es.n + suffix;
+  if (f.subtitle) entry.s = f.subtitle;
+  if (f.version) entry.g = String(f.version);
+  const owner = f.identityId ?? (typeof c.aspect === "string" && c.aspect.startsWith("hero:") ? c.aspect.slice(5) : undefined);
+  const kit = owner ? kitOf.get(owner) : undefined;
+  if (kit) entry.h = kit.lead.id;
+  if (f.identityId || (typeof c.aspect === "string" && c.aspect.startsWith("hero:"))) entry.a = "hero";
+  else if (c.aspect && c.aspect !== "none") entry.a = c.aspect;
+  const tr = traitList("", f.traits, "en");
   if (tr) entry.tr = tr;
-  if (traitsEs.has(code)) entry.tre = traitsEs.get(code);
-  const cost = costOf(c);
-  if (cost !== "") entry.c = cost;
-  if (stats) entry.st = stats;
-  if (englishText) entry.t = englishText;
-  if (es?.t && es.t !== englishText) entry.te = es.t;
+  if (traitsEs.has(f.code)) entry.tre = traitsEs.get(f.code);
+  if (f.role === "card") {
+    const cost = costOf(c);
+    if (cost !== "") entry.c = cost;
+  }
+  const st = Object.entries(f.stats).filter(([, v]) => v !== undefined && v !== "");
+  if (st.length) entry.st = st as [string, string | number][];
+  if (f.text) entry.t = f.text;
+  if (es?.t && es.t !== f.text) entry.te = es.t;
   const sets = (c.encounterSetIds ?? []).map((id: string) => encounterSets.get(id) ?? id);
-  if (sets.length) entry.e = sets.join(", ");
-  if (image) entry.i = image;
+  if (sets.length) {
+    entry.e = sets.join(", ");
+    const setsEs = sets.map((n: string) => SET_NAMES_ES[n] ?? n).join(", ");
+    if (setsEs !== entry.e) entry.ee = setsEs;
+  }
+  if (f.image) entry.i = f.image;
   entries.push(entry);
-}
-const hp = (v: any) => (v === undefined || v === null ? "" : typeof v === "object" ? `${v.base ? v.base : ""}${v.perPlayer ? `${v.base ? "+" : ""}${v.perPlayer}/player` : ""}` || "0" : String(v));
-for (const c of cards) {
-  if (c.type === "hero_identity") {
-    const s = `HP ${c.hp} · ATK ${c.hero.atk} THW ${c.hero.thw} DEF ${c.hero.def} · REC ${c.alterEgo.rec}`;
-    push(c, c.id, c.hero.faceName, "hero", c.hero.text?.current, c.hero.traits, c.hero.image ?? c.images?.front, s);
-    const ae = c.id.replace(/a$/, "b");
-    push({ ...c, aspect: `hero:${c.id}` }, ae, c.alterEgo.faceName, "alter_ego", c.alterEgo.text?.current, c.alterEgo.traits, c.alterEgo.image ?? c.images?.back, `REC ${c.alterEgo.rec} · Hand ${c.alterEgo.handSize}`);
-    entries[entries.length - 1].h = c.id;
-    continue;
-  }
-  if (c.type === "villain") {
-    for (const side of c.sides ?? []) {
-      for (const stage of side.stages ?? []) {
-        const roman = ["", "I", "II", "III", "IV", "V"][stage.stageNumber] ?? String(stage.stageNumber);
-        push(c, codeOf(stage.image, c.id), side.name ?? c.name, "villain", stage.text?.current, stage.traits, stage.image, `HP ${hp(stage.hp)} · SCH ${stage.sch} ATK ${stage.atk}`, ` (${roman})`);
-      }
-    }
-    continue;
-  }
-  if (c.type === "main_scheme") {
-    for (const stage of c.stages ?? []) {
-      push(c, codeOf(stage.image, c.id), c.name, "main_scheme", stage.text?.current, stage.traits, stage.image, `Threat ${hp(stage.targetThreat)}`, ` (${stage.stageNumber})`);
-    }
-    continue;
-  }
-  const stats = [
-    c.atk !== undefined ? `ATK ${c.atk}` : "",
-    c.thw !== undefined ? `THW ${c.thw}` : "",
-    c.sch !== undefined ? `SCH ${c.sch}` : "",
-    c.hp !== undefined ? `HP ${hp(c.hp)}` : "",
-    c.boostIcons ? `Boost ${c.boostIcons}` : "",
-  ].filter(Boolean).join(" ");
-  push(c, c.id, c.name, c.type, c.text?.current ?? c.text?.printed, c.traits, c.images?.front, stats);
 }
 const packList = [...packs.values()]
   .filter((p) => entries.some((e) => e.p === p.code))
   .sort((a, b) => (a.releaseDate ?? "").localeCompare(b.releaseDate ?? ""))
   .map((p) => ({ code: p.code, n: p.name, ne: PACK_NAMES_ES[p.name] ?? p.name }));
-const heroNames = Object.fromEntries(
-  cards.filter((c) => c.type === "hero_identity").map((c) => [c.id, [c.hero.faceName, CARD_TEXT_ES[c.id]?.n ?? c.hero.faceName]]),
-);
+const heroNames: Record<string, [string, string]> = {};
+const heroSlugs: Record<string, string> = {};
+for (const k of kits) {
+  const h = identityFaces(k.lead)[0];
+  heroNames[k.lead.id] = [h.name, CARD_TEXT_ES[h.code]?.n ?? h.name];
+  heroSlugs[k.lead.id] = k.slug;
+}
 fs.mkdirSync(path.resolve("public/data"), { recursive: true });
 fs.writeFileSync(
   path.resolve("public/data/cards.json"),
-  JSON.stringify({ packs: packList, heroes: Object.fromEntries(heroSlugById), heroNames, cards: entries }),
+  JSON.stringify({ source: SOURCE, packs: packList, heroes: heroSlugs, heroNames, cards: entries }),
 );
-console.log(`Wrote ${entries.length} cards for the card search.`);
+console.log(`Wrote ${entries.length} card faces for the card search.`);
 
 // ---------- Rules Reference ----------
-// The game repository's Markdown copy of FFG's Rules Reference v1.8 (docs/rules/), split into an overview, a page per
-// glossary letter and a page per appendix, each entry citing its page in the PDF. English only: the Spanish site
-// falls back to these pages.
+// FFG's Rules Reference v1.8 from the game repository's Markdown copy (docs/rules/). English only: the Spanish site
+// falls back to these pages. scripts/rules.ts throws on anything it does not recognize, which stops the build.
 const RRG = path.join(gameDir, "docs/rules/mc_rulesreference_v18_compressed.md");
+if (!fs.existsSync(RRG)) throw new Error(`No Rules Reference at ${RRG}. Not publishing the rules pages.`);
+const rulesPages = convertRules({
+  markdown: fs.readFileSync(RRG, "utf8"),
+  pdfUrl: `https://github.com/quincarter/marvel-champions-digital-game/raw/${SOURCE.commit || "main"}/docs/rules/mc_rulesreference_v18_compressed.pdf`,
+  sourceLine: T.en.source(SOURCE),
+});
 const rulesDir = path.join(docsDir, "rules");
 fs.rmSync(rulesDir, { recursive: true, force: true });
-if (fs.existsSync(RRG)) {
-  const lines = fs.readFileSync(RRG, "utf8").replace(/\r/g, "").split("\n");
-  // A page's number line ("**_13_**") closes it, so a line is on the page of the next number line after it.
-  const pageAt: number[] = new Array(lines.length);
-  let next = 0;
-  for (let i = lines.length - 1; i >= 0; i--) {
-    const m = /^\*\*_(\d+)_\*\*$/.exec(lines[i].trim());
-    if (m) next = Number(m[1]);
-    pageAt[i] = next;
-  }
-  const isFurniture = (l: string) => /^\*\*_\d+_\*\*$/.test(l.trim()) || /^R\s*ules\s*R\s*efe\s*Rence$/i.test(l.trim());
-  /** A heading's words: no bold, strikes, underlines or the PDF's icon glyphs (private-use characters). */
-  const clean = (h: string) =>
-    h
-      .replace(/^#+\s*/, "")
-      .replace(/<\/?u>/g, "")
-      .replace(/~~|\*\*|_/g, "")
-      .replace(/[\uE000-\uF8FF]/g, "")
-      .replace(/\(\s*\)/g, "")
-      .replace(/\s+/g, " ")
-      .trim();
-  const titleCase = (s: string) =>
-    s.toLowerCase().replace(/(^|[\s(“"/-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\bOf\b|\bAnd\b|\bThe\b|\bIn\b|\bTo\b|\bOr\b/g, (w, i) => (i ? w.toLowerCase() : w));
-  /** github-slugger's anchor for a heading, which Starlight uses. */
-  const anchor = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
-  const body = (from: number, to: number, depth: (l: string) => string) =>
-    lines
-      .slice(from, to)
-      .filter((l) => !isFurniture(l))
-      .map((l) => (l.startsWith("#") ? `${depth(l)} ${titleCase(clean(l))}` : l.replace(/[\uE000-\uF8FF]/g, "")))
-      .join("\n")
-      .replace(/\n{3,}/g, "\n\n");
-  const officialPdf = "[FFG's official Rules Reference](https://www.fantasyflightgames.com/en/news/2026/7/23/mission-updates/)";
-  const notice = `:::note\nFrom the Marvel Champions Rules Reference, version 1.8 (© 2026 Marvel, © Fantasy Flight Games), converted from its PDF for searching. The PDF is the authority: check ${officialPdf} when the wording matters. Page numbers are the PDF's.\n:::\n`;
-  const find = (re: RegExp, from = 0) => lines.findIndex((l, i) => i >= from && re.test(l));
-  const overview = find(/^## .*OVERVIEW/);
-  const glossary = find(/^## .*GLOSSARY/);
-  const appendixStarts = lines.map((l, i) => (/^#{2,3} .*APPENDIX/.test(l) ? i : -1)).filter((i) => i >= 0);
-  fs.mkdirSync(rulesDir, { recursive: true });
-  const page = (file: string, title: string, description: string, order: number, text: string, label?: string) =>
-    fs.writeFileSync(
-      path.join(rulesDir, file),
-      [
-        "---",
-        `title: ${JSON.stringify(title)}`,
-        `description: ${JSON.stringify(description)}`,
-        "editUrl: false",
-        "sidebar:",
-        `  order: ${order}`,
-        ...(label ? [`  label: ${JSON.stringify(label)}`] : []),
-        "---",
-        "",
-        notice,
-        text,
-        "",
-      ].join("\n"),
-    );
-
-  // Glossary: one page per letter, one section per entry.
-  const entries: { title: string; start: number; end: number }[] = [];
-  for (let i = glossary + 1; i < appendixStarts[0]; i++) {
-    if (lines[i].startsWith("###### ")) entries.push({ title: titleCase(clean(lines[i])), start: i, end: appendixStarts[0] });
-  }
-  entries.forEach((e, k) => (e.end = entries[k + 1]?.start ?? appendixStarts[0]));
-  const letterOf = (t: string) => t.replace(/^[^A-Za-z]+/, "").charAt(0).toUpperCase();
-  const entryPage = new Map<string, string>();
-  for (const e of entries) entryPage.set(e.title.replace(/[“”"]/g, "").toLowerCase(), `/rules/glossary-${letterOf(e.title).toLowerCase()}/#${anchor(e.title)}`);
-  /** Turns a "See also" list into links to the entries it names. */
-  const seeAlso = (l: string) =>
-    l.replace(/(\*\*See(?: also)?\*\*\s*:\s*)(.*)$/, (_, lead, list: string) =>
-      lead +
-      list
-        .split(/,\s*/)
-        .map((name) => {
-          const href = entryPage.get(name.replace(/[“”"]/g, "").trim().toLowerCase());
-          return href ? `[${name.trim()}](${href})` : name;
-        })
-        .join(", "),
-    );
-  const letters = [...new Set(entries.map((e) => letterOf(e.title)))].sort();
-  for (const letter of letters) {
-    const mine = entries.filter((e) => letterOf(e.title) === letter);
-    const text = mine
-      .map((e) => {
-        const inner = body(e.start + 1, e.end, () => "####").split("\n").map(seeAlso).join("\n").trim();
-        return `## ${e.title}\n\n*Rules Reference v1.8, page ${pageAt[e.start]}*\n\n${inner}`;
-      })
-      .join("\n\n");
-    page(
-      `glossary-${letter.toLowerCase()}.md`,
-      `Glossary: ${letter}`,
-      `Rules Reference glossary entries starting with ${letter}: ${mine.map((e) => e.title.replace(/[“”"]/g, "")).join(", ")}.`.slice(0, 300),
-      letter.charCodeAt(0),
-      text,
-      `Glossary: ${letter}`,
-    );
-  }
-
-  page("overview.md", "Overview", "The Rules Reference's overview: the golden rules, the grim rule, component limitations and the round overview.", 1, body(overview + 1, glossary, () => "##"));
-
-  const appendixNames = ["deck-customization", "setup", "card-anatomy", "faq", "errata", "game-environments"];
-  appendixStarts.forEach((start, k) => {
-    const end = appendixStarts[k + 1] ?? lines.length;
-    const title = titleCase(clean(lines[start])).replace(/^Appendix ([ivx]+)/i, (_, n) => `Appendix ${n.toUpperCase()}`).replace(/\bFaq\b/, "FAQ");
-    const text = body(start + 1, end, (l) => (/^#{2,3} /.test(l) ? "##" : "###")).split("\n").map(seeAlso).join("\n");
-    page(`appendix-${appendixNames[k] ?? k + 1}.md`, title, `Rules Reference v1.8, ${title}.`, 100 + k, text);
-  });
-
-  fs.writeFileSync(
-    path.join(rulesDir, "index.mdx"),
-    [
-      "---",
-      'title: "Rules Reference"',
-      'description: "The Marvel Champions Rules Reference v1.8, searchable: overview, glossary A to Z and the appendices (deck customization, setup, card anatomy, FAQ, errata, game environments)."',
-      "editUrl: false",
-      "sidebar:",
-      "  order: 0",
-      "---",
-      "",
-      notice,
-      "The game follows this Rules Reference first, then errata, then FFG's rulings ([how rules are settled](/how-it-works/rules-authority/)). Use the site's search to find a keyword or a timing rule; every glossary entry gives its page in the PDF.",
-      "",
-      "- [Overview](/rules/overview/): the golden rules and the round overview",
-      `- Glossary: ${letters.map((l) => `[${l}](/rules/glossary-${l.toLowerCase()}/)`).join(" · ")}`,
-      ...appendixStarts.map((_, k) => {
-        const t = titleCase(clean(lines[appendixStarts[k]])).replace(/^Appendix ([ivx]+)/i, (_, n) => `Appendix ${n.toUpperCase()}`).replace(/\bFaq\b/, "FAQ");
-        return `- [${t}](/rules/appendix-${appendixNames[k] ?? k + 1}/)`;
-      }),
-      "",
-    ].join("\n"),
-  );
-  console.log(`Wrote the Rules Reference: ${entries.length} glossary entries on ${letters.length} pages, ${appendixStarts.length} appendices.`);
-} else {
-  console.warn("No Rules Reference in the game checkout; skipping the rules pages.");
-}
+fs.mkdirSync(rulesDir, { recursive: true });
+for (const [file, text] of Object.entries(rulesPages.files)) fs.writeFileSync(path.join(rulesDir, file), text);
+console.log(`Wrote the Rules Reference: ${rulesPages.entries} glossary entries on ${rulesPages.letters} pages.`);

@@ -50,6 +50,7 @@ const L = {
 <script>
   type Lang = "en" | "es";
   interface Entry {
+    k: string;
     id: string;
     n: string;
     ne?: string;
@@ -60,11 +61,13 @@ const L = {
     tr?: string;
     tre?: string;
     c?: string;
-    st?: string;
+    st?: [string, string | number][];
     t?: string;
     te?: string;
     p: string;
     e?: string;
+    ee?: string;
+    g?: string;
     i?: string;
   }
   interface Data {
@@ -124,13 +127,40 @@ const L = {
   };
 
   /** The stat line's words, in Spanish as the game's Spanish screens print them (es.ts: scenario.stageStats, seats). */
-  const STATS_ES: Record<string, string> = { ATK: "ATQ", THW: "INT", SCH: "PLA", HP: "Vida", Threat: "Amenaza", Boost: "Aumento", Hand: "Mano", player: "jugador" };
-  const statsIn = (s: string, lang: Lang) => (lang === "es" ? s.replace(/\b(ATK|THW|SCH|HP|Threat|Boost|Hand|player)\b/g, (w) => STATS_ES[w]) : s);
+  const STATS_ES: Record<string, string> = {
+    ATK: "ATQ",
+    THW: "INT",
+    SCH: "PLA",
+    DEF: "DEF",
+    REC: "REC",
+    HP: "Vida",
+    Boost: "Aumento",
+    Hand: "Mano",
+    "Starting threat": "Amenaza inicial",
+    "Target threat": "Amenaza objetivo",
+    Acceleration: "Aceleración",
+  };
+  const statsIn = (st: [string, string | number][], lang: Lang) =>
+    st
+      .map(([k, v]) => {
+        const value = String(v);
+        return lang === "es" ? `${STATS_ES[k] ?? k} ${value.replace(/per player/g, "por jugador")}` : `${k} ${value}`;
+      })
+      .join(" · ");
+  /** A scan path the data may carry: only the game's own card pictures, nothing that could leave the folder. */
+  const SAFE_IMAGE = /^\/bundles\/cards\/[A-Za-z0-9_-]+\.(png|jpg|webp)$/;
+  const SAFE_SLUG = /^[a-z0-9-]+$/;
 
   /** Lower case, no accents, punctuation as spaces: "Spider-Man's" and "spiderman" both meet "spider man". */
   const fold = (s: string) =>
     s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9★]+/g, " ").trim();
-  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  /** Makes an element with text content only: card data never becomes markup. */
+  function el<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string, className?: string): HTMLElementTagNameMap[K] {
+    const node = document.createElement(tag);
+    if (text !== undefined) node.textContent = text;
+    if (className) node.className = className;
+    return node;
+  }
 
   /** True when every letter of `needle` appears in `hay` in order: the fallback for a misspelt name. */
   function subsequence(needle: string, hay: string): boolean {
@@ -173,11 +203,18 @@ const L = {
       const input = form.elements.namedItem("q") as HTMLInputElement;
       input.value = params.get("q") ?? "";
 
+      const packNames = new Map(this.data.packs.map((p) => [p.code, `${p.n} ${p.ne}`]));
       for (const c of this.data.cards) {
         const heroName = c.h ? (this.data.heroNames[c.h] ?? []).join(" ") : "";
         this.names.push(fold(`${c.n} ${c.ne ?? ""} ${c.s ?? ""}`));
         const aspect = c.a ? ASPECTS[c.a]?.join(" ") : "";
-        this.hay.push(fold([c.n, c.ne, c.s, c.tr, c.tre, c.t, c.te, c.e, heroName, aspect, TYPES[c.ty]?.join(" ")].filter(Boolean).join(" ")));
+        this.hay.push(
+          fold(
+            [c.n, c.ne, c.s, c.tr, c.tre, c.t, c.te, c.e, c.ee, heroName, aspect, TYPES[c.ty]?.join(" "), packNames.get(c.p), c.id]
+              .filter(Boolean)
+              .join(" "),
+          ),
+        );
       }
       form.addEventListener("input", () => this.run());
       this.querySelector<HTMLButtonElement>(".more")!.addEventListener("click", () => this.render(true));
@@ -203,10 +240,17 @@ const L = {
         const needle = q.replace(/ /g, "");
         matches = cards.filter((c, i) => keep(c) && subsequence(needle, this.names[i].replace(/ /g, "")));
       }
-      // Names that match come first.
+      // A card whose code or whole name is the search comes first, then names that contain every word, then the rest.
       if (tokens.length) {
-        const byName = new Set(matches.filter((c) => tokens.every((t) => fold(`${c.n} ${c.ne ?? ""}`).includes(t))));
-        matches.sort((a, b) => Number(byName.has(b)) - Number(byName.has(a)));
+        const rank = (c: Entry) => {
+          const n = fold(c.n);
+          const ne = fold(c.ne ?? "");
+          if (fold(c.id) === q || n === q || ne === q) return 0;
+          if (n.startsWith(q) || ne.startsWith(q)) return 1;
+          return tokens.every((t) => `${n} ${ne}`.includes(t)) ? 2 : 3;
+        };
+        const ranks = new Map(matches.map((c) => [c, rank(c)]));
+        matches.sort((a, b) => ranks.get(a)! - ranks.get(b)!);
       }
       this.found = matches;
       const url = new URL(location.href);
@@ -226,12 +270,31 @@ const L = {
       }
       const next = this.found.slice(this.shown, this.shown + PAGE);
       this.shown += next.length;
-      list.insertAdjacentHTML("beforeend", next.map((c) => this.item(c)).join(""));
+      list.append(...next.map((c) => this.item(c)));
       this.querySelector<HTMLElement>(".count")!.textContent = WORDS[this.lang].count(this.found.length);
       this.querySelector<HTMLButtonElement>(".more")!.hidden = this.shown >= this.found.length;
     }
 
-    item(c: Entry): string {
+    /** A card's text, with its [icon] words in bold and its line breaks kept, built as text nodes. */
+    body(text: string): HTMLParagraphElement {
+      const l = this.lang === "es" ? 1 : 0;
+      const p = el("p");
+      text.split("\n").forEach((line, i) => {
+        if (i) p.append(el("br"));
+        let last = 0;
+        for (const m of line.matchAll(/\[([a-z_]+)\]/g)) {
+          const icon = ICONS[m[1]];
+          if (!icon) continue;
+          p.append(line.slice(last, m.index));
+          p.append(el("strong", `[${icon[l]}]`));
+          last = m.index! + m[0].length;
+        }
+        p.append(line.slice(last));
+      });
+      return p;
+    }
+
+    item(c: Entry): HTMLLIElement {
       const es = this.lang === "es";
       const l = es ? 1 : 0;
       const w = WORDS[this.lang];
@@ -242,21 +305,57 @@ const L = {
       const bits = [TYPES[c.ty]?.[l] ?? c.ty];
       if (c.a && c.a !== "hero") bits.push(ASPECTS[c.a]?.[l] ?? c.a);
       if (c.h) bits.push(this.data!.heroNames[c.h]?.[l] ?? "");
+      if (c.g) bits.push(`${es ? "Versión" : "Version"} ${c.g}`);
       if (c.c !== undefined) bits.push(`${es ? "Coste" : "Cost"} ${c.c}`);
-      const body = esc(text)
-        .replace(/\[([a-z_]+)\]/g, (m, k) => (ICONS[k] ? `<strong>[${ICONS[k][l]}]</strong>` : m))
-        .replace(/\n/g, "<br>");
-      const enSrc = c.i ? `${ART}/card-art${c.i}` : "";
-      const src = c.i ? (es ? `${ART}/card-art-es${c.i}` : enSrc) : "";
-      const img = src
-        ? `<img src="${src}" alt="${esc(name)}" loading="lazy" decoding="async"${es ? ` onerror="this.onerror=null;this.src='${enSrc}'"` : ""}>`
-        : "";
+
+      const li = el("li");
+      const details = el("details");
+      const summary = el("summary");
+      summary.append(el("strong", name));
+      if (c.s) summary.append(" ", el("span", `(${c.s})`, "sub"));
+      summary.append(" ", el("span", bits.filter(Boolean).join(" · "), "meta"));
+      details.append(summary);
+
+      const card = el("div", undefined, "card");
+      if (c.i && SAFE_IMAGE.test(c.i)) {
+        const img = el("img");
+        const enSrc = `${ART}/card-art${c.i}`;
+        img.src = es ? `${ART}/card-art-es${c.i}` : enSrc;
+        img.alt = name;
+        img.loading = "lazy";
+        img.decoding = "async";
+        // No Spanish scan: fall back once to the English one.
+        if (es) img.addEventListener("error", () => (img.src = enSrc), { once: true });
+        card.append(img);
+      }
+      const info = el("div");
+      if (c.st?.length) info.append(el("p", statsIn(c.st, this.lang), "stats"));
+      if (traits) {
+        const p = el("p");
+        p.append(el("em", traits));
+        info.append(p);
+      }
+      if (text) info.append(this.body(text));
+      const sets = (es && c.ee) || c.e;
+      info.append(
+        el(
+          "p",
+          `${w.from}: ${pack ? (es ? pack.ne : pack.n) : c.p}${sets ? ` · ${w.set}: ${sets}` : ""} · ${c.id}`,
+          "meta",
+        ),
+      );
       const slug = c.h ? this.data!.heroes[c.h] : undefined;
-      const dossier = slug ? `<p><a href="${es ? "/es" : ""}/heroes/${slug}/">${w.dossier}</a></p>` : "";
-      return `<li><details><summary><strong>${esc(name)}</strong>${c.s ? ` <span class="sub">(${esc(c.s)})</span>` : ""} <span class="meta">${esc(bits.filter(Boolean).join(" · "))}</span></summary>
-<div class="card">${img}<div>
-${c.st ? `<p class="stats">${esc(statsIn(c.st, this.lang))}</p>` : ""}${traits ? `<p><em>${esc(traits)}</em></p>` : ""}${body ? `<p>${body}</p>` : ""}
-<p class="meta">${w.from}: ${esc(pack ? (es ? pack.ne : pack.n) : c.p)}${c.e ? ` · ${w.set}: ${esc(c.e)}` : ""} · ${c.id}</p>${dossier}</div></div></details></li>`;
+      if (slug && SAFE_SLUG.test(slug)) {
+        const p = el("p");
+        const a = el("a", w.dossier);
+        a.href = `${es ? "/es" : ""}/heroes/${slug}/`;
+        p.append(a);
+        info.append(p);
+      }
+      card.append(info);
+      details.append(card);
+      li.append(details);
+      return li;
     }
   }
   customElements.define("mc-card-search", CardSearch);
