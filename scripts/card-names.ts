@@ -9,10 +9,12 @@
  */
 
 /**
- * One card that carries a name: what kind of card it is ("Event") and its picture's file name under the card art's
- * /bundles/cards/ (the card search's path without that prefix, to keep the file small), if it has one.
+ * One card that carries a name: its key in the card search (which opens it there), what kind of card it is ("Event")
+ * and its picture's file name under the card art's /bundles/cards/ (the card search's path without that prefix, to
+ * keep the file small), if it has one.
  */
 export interface NamedCard {
+  f: string;
   k: string;
   i?: string;
 }
@@ -34,6 +36,7 @@ export interface CardNames {
 
 /** The fields of a card search entry (public/data/cards.json) that the list needs. */
 interface Entry {
+  k: string;
   n: string;
   ne?: string;
   ty: string;
@@ -68,7 +71,7 @@ export function cardNames(entries: Entry[], kind: (type: string, lang: "en" | "e
       if (!key) continue;
       const found = byName.get(key) ?? { n: name, c: [], o: [] };
       byName.set(key, found);
-      const card: NamedCard = { k: kind(e.ty, lang) };
+      const card: NamedCard = { f: e.k, k: kind(e.ty, lang) };
       const file = e.i ? SAFE_IMAGE.exec(e.i)?.[1] : undefined;
       if (file) card.i = file;
       // A card's other copies with the same kind and picture add nothing.
