@@ -16,6 +16,7 @@ import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { convertRules } from "./rules.ts";
 import { cardNames } from "./card-names.ts";
+import { errataOf, errataWords, type Errata } from "./errata.ts";
 import { allFaces, heroKits, identityFaces, kitCards, kitFaces, type Card, type Face, type HeroKit } from "./faces.ts";
 
 const gameDir = path.resolve(process.env.MC_GAME_DIR ?? "game");
@@ -262,8 +263,20 @@ function cardBlock(c: Card, lang: Lang, qty?: number): string {
     "",
     body,
     "",
+    ...errataNote(c, lang),
     `</details>`,
   ].join("\n");
+}
+
+/** A dossier card's errata, under its text: what changed, the printed text, and the rules appendix that lists it. */
+function errataNote(c: Card, lang: Lang): string[] {
+  const er = errataOf(c);
+  if (!er) return [];
+  const w = errataWords(er, lang);
+  const out = [`**${esc(w.heading)}:** ${esc(w.line)} [${w.appendix}](${w.appendixHref})`, ""];
+  const text = w.show === "printed" ? er.p : er.f.includes("text") ? c.text?.current : undefined;
+  if (text) out.push(`${w.textLabel} ${esc(text)}`, "");
+  return out;
 }
 
 // ---------- heroes ----------
@@ -480,6 +493,8 @@ interface Entry {
   ee?: string;
   g?: string;
   i?: string;
+  /** The card's errata, when it has any (scripts/errata.ts). */
+  er?: Errata;
 }
 const entries: Entry[] = [];
 const ROLE_SUFFIX: Record<string, [string, string]> = {
@@ -523,6 +538,8 @@ for (const f of faces) {
     if (setsEs !== entry.e) entry.ee = setsEs;
   }
   if (f.image) entry.i = f.image;
+  const er = errataOf(c, f.role === "card");
+  if (er) entry.er = er;
   entries.push(entry);
 }
 const packList = [...packs.values()]
