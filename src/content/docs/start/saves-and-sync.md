@@ -81,4 +81,4 @@ To keep the sync server safe from scripts, accounts will have these limits:
   you can try again the next day; games, saves and recovery-code sync keep working in the meantime.
 - **120 device-list views an hour from one network address** (the Account page's list of your devices). Past that,
   the list says to try again later.
-- **20 devices per account.** To add another, sign out an old device from the Account page.
+- **20 devices per account.** Signing in on a 21st device signs out the one you haven't used for the longest.
