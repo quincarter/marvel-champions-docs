@@ -41,6 +41,7 @@ export default defineConfig({
       ],
       components: {
         EditLink: "./src/components/EditLink.astro",
+        Footer: "./src/components/Footer.astro",
         Search: "./src/components/Search.astro",
       },
       sidebar: [

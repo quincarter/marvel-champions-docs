@@ -1,0 +1,29 @@
+---
+// Starlight's page footer, followed by links to the game's privacy policy and terms of use, which live on the
+// landing site (champions-digital-game.com/privacy/ and /terms/; each page has both languages).
+import Default from "@astrojs/starlight/components/Footer.astro";
+
+const spanish = Astro.locals.starlightRoute.lang === "es";
+---
+
+<Default />
+<nav class="legal-links" aria-label={spanish ? "Avisos legales" : "Legal"}>
+  <a href="https://champions-digital-game.com/privacy/">{spanish ? "Privacidad" : "Privacy policy"}</a>
+  <span aria-hidden="true">·</span>
+  <a href="https://champions-digital-game.com/terms/">{spanish ? "Condiciones de uso" : "Terms of use"}</a>
+</nav>
+
+<style>
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .legal-links a {
+    color: var(--sl-color-gray-2);
+  }
+</style>
