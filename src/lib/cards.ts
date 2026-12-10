@@ -90,7 +90,7 @@ export const ICONS: Record<string, [string, string]> = {
 
 export const WORDS = {
   en: {
-    count: (n: number) => `${n.toLocaleString("en")} cards`,
+    count: (n: number) => (n === 1 ? "1 card" : `${n.toLocaleString("en")} cards`),
     more: "Show more",
     dossier: "Hero dossier",
     from: "From",
@@ -102,7 +102,7 @@ export const WORDS = {
     sameName: (n: string) => `Every card called ${n}`,
   },
   es: {
-    count: (n: number) => `${n.toLocaleString("es")} cartas`,
+    count: (n: number) => (n === 1 ? "1 carta" : `${n.toLocaleString("es")} cartas`),
     more: "Mostrar más",
     dossier: "Dosier del héroe",
     from: "Viene en",

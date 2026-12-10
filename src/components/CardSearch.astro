@@ -49,6 +49,7 @@ const L = {
 
 <script>
   import { errataWords, type Errata } from "../../scripts/errata.ts";
+  import { editDistance } from "../../scripts/card-names.ts";
   import {
     ART,
     ASPECTS,
@@ -154,8 +155,21 @@ const L = {
       for (let i = 0; i < cards.length; i++) {
         if (keep(cards[i]) && tokens.every((t) => this.hay[i].includes(t))) matches.push(cards[i]);
       }
+      // Names a typo or two away count too (the site search's "All matching cards" links here), so "sut up" or
+      // "captian amercia" still finds the card, ranked after names that have the words and before text that does. Typos allowed: none under 4 letters, one up to 7, two from 8.
+      const needle = q.replace(/ /g, "");
+      const max = needle.length < 4 ? 0 : needle.length < 8 ? 1 : 2;
+      const typo = new Set<Entry>();
+      if (max) {
+        const found = new Set(matches);
+        cards.forEach((c, i) => {
+          if (!keep(c) || found.has(c)) return;
+          const near = [c.n, c.ne ?? ""].some((n) => n && editDistance(needle, fold(n).replace(/ /g, ""), max) <= max);
+          if (near) typo.add(c);
+        });
+        matches.push(...typo);
+      }
       if (!matches.length && q.length > 2) {
-        const needle = q.replace(/ /g, "");
         matches = cards.filter((c, i) => keep(c) && subsequence(needle, this.names[i].replace(/ /g, "")));
       }
       // A card whose code or whole name is the search comes first, then names that contain every word, then the rest.
@@ -165,7 +179,9 @@ const L = {
           const ne = fold(c.ne ?? "");
           if (fold(c.id) === q || n === q || ne === q) return 0;
           if (n.startsWith(q) || ne.startsWith(q)) return 1;
-          return tokens.every((t) => `${n} ${ne}`.includes(t)) ? 2 : 3;
+          if (tokens.every((t) => `${n} ${ne}`.includes(t))) return 2;
+          // A name a typo away is what was meant more often than a card whose text has the words.
+          return typo.has(c) ? 2.5 : 3;
         };
         const ranks = new Map(matches.map((c) => [c, rank(c)]));
         matches.sort((a, b) => ranks.get(a)! - ranks.get(b)!);

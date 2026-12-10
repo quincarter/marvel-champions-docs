@@ -15,7 +15,8 @@ const es = lang === "es";
   id="card-hit-words"
   data-lang={es ? "es" : "en"}
   data-page={es ? "Buscar cartas" : "Card search"}
-  data-near={es ? "Cartas parecidas" : "Similar cards"}></template>
+  data-near={es ? "Cartas parecidas" : "Similar cards"}
+  data-all={es ? "Todas las cartas que coinciden" : "All matching cards"}></template>
 
 <script>
   import { exactCardNames, nearCardNames, type CardName } from "../../scripts/card-names.ts";
@@ -145,6 +146,16 @@ const es = lang === "es";
       }),
     );
     if (near.length) list.append(nearItem());
+    if (hits.length || near.length) {
+      // Every card that matches, ranked, in the card search: each opens its own card page from there.
+      const item = document.createElement("li");
+      item.className = "card-hits-all";
+      const a = document.createElement("a");
+      a.href = searchFor(query.trim());
+      a.textContent = `${words.dataset.all!} →`;
+      item.append(a);
+      list.append(item);
+    }
     list.hidden = hits.length === 0 && near.length === 0;
   }
 
@@ -167,6 +178,11 @@ const es = lang === "es";
   }
   #starlight__search ol.card-hits[hidden] {
     display: none;
+  }
+  #starlight__search .card-hits-all {
+    list-style: none;
+    margin: 0.25rem 0 1rem;
+    font-weight: 600;
   }
   #starlight__search .card-hit-cards {
     display: flex;
