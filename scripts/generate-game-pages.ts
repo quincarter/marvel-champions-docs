@@ -457,3 +457,146 @@ fs.writeFileSync(
   JSON.stringify({ packs: packList, heroes: Object.fromEntries(heroSlugById), heroNames, cards: entries }),
 );
 console.log(`Wrote ${entries.length} cards for the card search.`);
+
+// ---------- Rules Reference ----------
+// The game repository's Markdown copy of FFG's Rules Reference v1.8 (docs/rules/), split into an overview, a page per
+// glossary letter and a page per appendix, each entry citing its page in the PDF. English only: the Spanish site
+// falls back to these pages.
+const RRG = path.join(gameDir, "docs/rules/mc_rulesreference_v18_compressed.md");
+const rulesDir = path.join(docsDir, "rules");
+fs.rmSync(rulesDir, { recursive: true, force: true });
+if (fs.existsSync(RRG)) {
+  const lines = fs.readFileSync(RRG, "utf8").replace(/\r/g, "").split("\n");
+  // A page's number line ("**_13_**") closes it, so a line is on the page of the next number line after it.
+  const pageAt: number[] = new Array(lines.length);
+  let next = 0;
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const m = /^\*\*_(\d+)_\*\*$/.exec(lines[i].trim());
+    if (m) next = Number(m[1]);
+    pageAt[i] = next;
+  }
+  const isFurniture = (l: string) => /^\*\*_\d+_\*\*$/.test(l.trim()) || /^R\s*ules\s*R\s*efe\s*Rence$/i.test(l.trim());
+  /** A heading's words: no bold, strikes, underlines or the PDF's icon glyphs (private-use characters). */
+  const clean = (h: string) =>
+    h
+      .replace(/^#+\s*/, "")
+      .replace(/<\/?u>/g, "")
+      .replace(/~~|\*\*|_/g, "")
+      .replace(/[\uE000-\uF8FF]/g, "")
+      .replace(/\(\s*\)/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const titleCase = (s: string) =>
+    s.toLowerCase().replace(/(^|[\s(“"/-])([a-z])/g, (_, a, b) => a + b.toUpperCase()).replace(/\bOf\b|\bAnd\b|\bThe\b|\bIn\b|\bTo\b|\bOr\b/g, (w, i) => (i ? w.toLowerCase() : w));
+  /** github-slugger's anchor for a heading, which Starlight uses. */
+  const anchor = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, "").replace(/\s/g, "-");
+  const body = (from: number, to: number, depth: (l: string) => string) =>
+    lines
+      .slice(from, to)
+      .filter((l) => !isFurniture(l))
+      .map((l) => (l.startsWith("#") ? `${depth(l)} ${titleCase(clean(l))}` : l.replace(/[\uE000-\uF8FF]/g, "")))
+      .join("\n")
+      .replace(/\n{3,}/g, "\n\n");
+  const officialPdf = "[FFG's official Rules Reference](https://www.fantasyflightgames.com/en/news/2026/7/23/mission-updates/)";
+  const notice = `:::note\nFrom the Marvel Champions Rules Reference, version 1.8 (© 2026 Marvel, © Fantasy Flight Games), converted from its PDF for searching. The PDF is the authority: check ${officialPdf} when the wording matters. Page numbers are the PDF's.\n:::\n`;
+  const find = (re: RegExp, from = 0) => lines.findIndex((l, i) => i >= from && re.test(l));
+  const overview = find(/^## .*OVERVIEW/);
+  const glossary = find(/^## .*GLOSSARY/);
+  const appendixStarts = lines.map((l, i) => (/^#{2,3} .*APPENDIX/.test(l) ? i : -1)).filter((i) => i >= 0);
+  fs.mkdirSync(rulesDir, { recursive: true });
+  const page = (file: string, title: string, description: string, order: number, text: string, label?: string) =>
+    fs.writeFileSync(
+      path.join(rulesDir, file),
+      [
+        "---",
+        `title: ${JSON.stringify(title)}`,
+        `description: ${JSON.stringify(description)}`,
+        "editUrl: false",
+        "sidebar:",
+        `  order: ${order}`,
+        ...(label ? [`  label: ${JSON.stringify(label)}`] : []),
+        "---",
+        "",
+        notice,
+        text,
+        "",
+      ].join("\n"),
+    );
+
+  // Glossary: one page per letter, one section per entry.
+  const entries: { title: string; start: number; end: number }[] = [];
+  for (let i = glossary + 1; i < appendixStarts[0]; i++) {
+    if (lines[i].startsWith("###### ")) entries.push({ title: titleCase(clean(lines[i])), start: i, end: appendixStarts[0] });
+  }
+  entries.forEach((e, k) => (e.end = entries[k + 1]?.start ?? appendixStarts[0]));
+  const letterOf = (t: string) => t.replace(/^[^A-Za-z]+/, "").charAt(0).toUpperCase();
+  const entryPage = new Map<string, string>();
+  for (const e of entries) entryPage.set(e.title.replace(/[“”"]/g, "").toLowerCase(), `/rules/glossary-${letterOf(e.title).toLowerCase()}/#${anchor(e.title)}`);
+  /** Turns a "See also" list into links to the entries it names. */
+  const seeAlso = (l: string) =>
+    l.replace(/(\*\*See(?: also)?\*\*\s*:\s*)(.*)$/, (_, lead, list: string) =>
+      lead +
+      list
+        .split(/,\s*/)
+        .map((name) => {
+          const href = entryPage.get(name.replace(/[“”"]/g, "").trim().toLowerCase());
+          return href ? `[${name.trim()}](${href})` : name;
+        })
+        .join(", "),
+    );
+  const letters = [...new Set(entries.map((e) => letterOf(e.title)))].sort();
+  for (const letter of letters) {
+    const mine = entries.filter((e) => letterOf(e.title) === letter);
+    const text = mine
+      .map((e) => {
+        const inner = body(e.start + 1, e.end, () => "####").split("\n").map(seeAlso).join("\n").trim();
+        return `## ${e.title}\n\n*Rules Reference v1.8, page ${pageAt[e.start]}*\n\n${inner}`;
+      })
+      .join("\n\n");
+    page(
+      `glossary-${letter.toLowerCase()}.md`,
+      `Glossary: ${letter}`,
+      `Rules Reference glossary entries starting with ${letter}: ${mine.map((e) => e.title.replace(/[“”"]/g, "")).join(", ")}.`.slice(0, 300),
+      letter.charCodeAt(0),
+      text,
+      `Glossary: ${letter}`,
+    );
+  }
+
+  page("overview.md", "Overview", "The Rules Reference's overview: the golden rules, the grim rule, component limitations and the round overview.", 1, body(overview + 1, glossary, () => "##"));
+
+  const appendixNames = ["deck-customization", "setup", "card-anatomy", "faq", "errata", "game-environments"];
+  appendixStarts.forEach((start, k) => {
+    const end = appendixStarts[k + 1] ?? lines.length;
+    const title = titleCase(clean(lines[start])).replace(/^Appendix ([ivx]+)/i, (_, n) => `Appendix ${n.toUpperCase()}`).replace(/\bFaq\b/, "FAQ");
+    const text = body(start + 1, end, (l) => (/^#{2,3} /.test(l) ? "##" : "###")).split("\n").map(seeAlso).join("\n");
+    page(`appendix-${appendixNames[k] ?? k + 1}.md`, title, `Rules Reference v1.8, ${title}.`, 100 + k, text);
+  });
+
+  fs.writeFileSync(
+    path.join(rulesDir, "index.mdx"),
+    [
+      "---",
+      'title: "Rules Reference"',
+      'description: "The Marvel Champions Rules Reference v1.8, searchable: overview, glossary A to Z and the appendices (deck customization, setup, card anatomy, FAQ, errata, game environments)."',
+      "editUrl: false",
+      "sidebar:",
+      "  order: 0",
+      "---",
+      "",
+      notice,
+      "The game follows this Rules Reference first, then errata, then FFG's rulings ([how rules are settled](/how-it-works/rules-authority/)). Use the site's search to find a keyword or a timing rule; every glossary entry gives its page in the PDF.",
+      "",
+      "- [Overview](/rules/overview/): the golden rules and the round overview",
+      `- Glossary: ${letters.map((l) => `[${l}](/rules/glossary-${l.toLowerCase()}/)`).join(" · ")}`,
+      ...appendixStarts.map((_, k) => {
+        const t = titleCase(clean(lines[appendixStarts[k]])).replace(/^Appendix ([ivx]+)/i, (_, n) => `Appendix ${n.toUpperCase()}`).replace(/\bFaq\b/, "FAQ");
+        return `- [${t}](/rules/appendix-${appendixNames[k] ?? k + 1}/)`;
+      }),
+      "",
+    ].join("\n"),
+  );
+  console.log(`Wrote the Rules Reference: ${entries.length} glossary entries on ${letters.length} pages, ${appendixStarts.length} appendices.`);
+} else {
+  console.warn("No Rules Reference in the game checkout; skipping the rules pages.");
+}
