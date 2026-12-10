@@ -1,0 +1,150 @@
+---
+// Starlight's search box, with one addition: when the search is a card's whole name, that card shows first, above
+// Pagefind's results, with its picture, linking to the card search. Cards have no pages of their own, so Pagefind
+// alone never lists them (scripts/card-names.ts says why). The names come from public/data/card-names-<lang>.json, which `pnpm game-pages`
+// writes; the box loads its language's file on the first search.
+import Default from "@astrojs/starlight/components/Search.astro";
+
+const { lang } = Astro.locals.starlightRoute;
+const es = lang === "es";
+---
+
+<Default />
+<template id="card-hit-words" data-lang={es ? "es" : "en"} data-page={es ? "Buscar cartas" : "Card search"}></template>
+
+<script>
+  import { exactCardNames, type CardName } from "../../scripts/card-names.ts";
+
+  const words = document.querySelector<HTMLTemplateElement>("#card-hit-words")!;
+  const lang = words.dataset.lang === "es" ? "es" : "en";
+  let names: Promise<CardName[]> | undefined;
+  const load = () =>
+    (names ??= fetch(`/data/card-names-${lang}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<CardName[]>) : []))
+      .catch(() => []));
+
+  const ART = "https://marvel.champions-digital-game.com";
+  /** Cards shown for one name; the card search lists the rest. */
+  const MAX_CARDS = 4;
+
+  /** A card's picture, as the card search shows it: the Spanish scan on Spanish pages, else the English one. */
+  function picture(file: string, name: string): HTMLImageElement {
+    const img = document.createElement("img");
+    const path = `/bundles/cards/${encodeURIComponent(file)}`;
+    const enSrc = `${ART}/card-art${path}`;
+    img.src = lang === "es" ? `${ART}/card-art-es${path}` : enSrc;
+    if (lang === "es") img.addEventListener("error", () => (img.src = enSrc), { once: true });
+    img.alt = name;
+    img.decoding = "async";
+    return img;
+  }
+
+  /** The block of card hits, placed between the search box and Pagefind's results. */
+  function block(form: HTMLFormElement): HTMLOListElement {
+    let list = form.querySelector<HTMLOListElement>("ol.card-hits");
+    if (!list) {
+      list = document.createElement("ol");
+      list.className = "card-hits pagefind-ui__results";
+      form.insertBefore(list, form.querySelector(".pagefind-ui__drawer"));
+    }
+    return list;
+  }
+
+  async function show(input: HTMLInputElement) {
+    const query = input.value;
+    const hits = exactCardNames(await load(), query);
+    if (input.value !== query) return; // a later keystroke owns the box now
+    const list = block(input.form!);
+    list.replaceChildren(
+      ...hits.map(({ n: name, c: cards }) => {
+        // Pagefind's own result markup, so Starlight's search styles apply: the card's name, then the card search as
+        // its one sub-result, with each card's picture and kind.
+        const href = `${lang === "es" ? "/es" : ""}/cards/?q=${encodeURIComponent(name)}`;
+        const link = (className: string) => {
+          const a = document.createElement("a");
+          a.className = className;
+          a.href = href;
+          return a;
+        };
+        const title = (text: string) => {
+          const p = document.createElement("p");
+          p.className = "pagefind-ui__result-title";
+          const a = link("pagefind-ui__result-link");
+          a.textContent = text;
+          p.append(a);
+          return p;
+        };
+        const row = document.createElement("div");
+        row.className = "card-hit-cards";
+        for (const card of cards.slice(0, MAX_CARDS)) {
+          const figure = link("card-hit-card");
+          if (card.i) figure.append(picture(card.i, name));
+          const caption = document.createElement("span");
+          caption.className = "pagefind-ui__result-excerpt";
+          caption.textContent = card.k;
+          figure.append(caption);
+          row.append(figure);
+        }
+        const nested = document.createElement("div");
+        nested.className = "pagefind-ui__result-nested";
+        nested.append(title(words.dataset.page!), row);
+        const inner = document.createElement("div");
+        inner.className = "pagefind-ui__result-inner";
+        inner.append(title(name), nested);
+        const item = document.createElement("li");
+        item.className = "pagefind-ui__result";
+        item.append(inner);
+        return item;
+      }),
+    );
+    list.hidden = hits.length === 0;
+  }
+
+  document.addEventListener("input", (event) => {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.closest("#starlight__search")) void show(input);
+  });
+  // The clear button empties the box without an input event.
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element | null)?.closest?.("#starlight__search .pagefind-ui__search-clear");
+    const list = document.querySelector<HTMLOListElement>("#starlight__search ol.card-hits");
+    if (button && list) list.hidden = true;
+  });
+</script>
+
+<style is:global>
+  #starlight__search ol.card-hits {
+    margin: 0;
+    padding: 0;
+  }
+  #starlight__search ol.card-hits[hidden] {
+    display: none;
+  }
+  #starlight__search .card-hit-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+  }
+  #starlight__search .card-hit-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 6.5rem;
+    text-decoration: none;
+  }
+  #starlight__search .card-hit-card img {
+    width: 100%;
+    border-radius: 0.35rem;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+  }
+  #starlight__search .card-hit-card .pagefind-ui__result-excerpt {
+    margin: 0;
+  }
+  /* On a phone, smaller pictures leave room for the page results below. */
+  @media (max-width: 34rem) {
+    #starlight__search .card-hit-card {
+      width: 5rem;
+    }
+  }
+</style>
