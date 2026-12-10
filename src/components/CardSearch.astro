@@ -219,13 +219,15 @@ const L = {
           ),
         );
       }
+      // `open`: a card's key (from the site search's card hit), opened and scrolled to once the list shows.
+      const open = params.get("open");
       form.addEventListener("input", () => this.run());
       this.querySelector<HTMLButtonElement>(".more")!.addEventListener("click", () => this.render(true));
       this.querySelector<HTMLButtonElement>(".more")!.textContent = WORDS[this.lang].more;
-      this.run();
+      this.run(open);
     }
 
-    run() {
+    run(open?: string | null) {
       const form = this.querySelector("form")!;
       const get = (n: string) => (form.elements.namedItem(n) as HTMLInputElement | HTMLSelectElement).value;
       const q = fold(get("q"));
@@ -261,8 +263,24 @@ const L = {
         if (v) url.searchParams.set(k, v);
         else url.searchParams.delete(k);
       }
+      // The card to open belongs to the search it came with: a new search drops it from the address.
+      if (!open) url.searchParams.delete("open");
       history.replaceState(null, "", url);
       this.render(false);
+      if (open) this.reveal(open);
+    }
+
+    /** Opens the card with this key and scrolls to it, showing more of the list if it is further down. */
+    reveal(key: string) {
+      const at = this.found.findIndex((c) => c.k === key);
+      if (at < 0) return;
+      while (this.shown <= at) this.render(true);
+      const item = [...this.querySelectorAll<HTMLLIElement>("ul li")].find((li) => li.dataset.key === key);
+      const details = item?.querySelector("details");
+      if (!details) return;
+      details.open = true;
+      details.scrollIntoView({ block: "start" });
+      details.querySelector("summary")?.focus({ preventScroll: true });
     }
 
     render(more: boolean) {
@@ -331,6 +349,7 @@ const L = {
       if (c.er) bits.push(errataWords(c.er, this.lang).label);
 
       const li = el("li");
+      li.dataset.key = c.k;
       const details = el("details");
       const summary = el("summary");
       summary.append(el("strong", name));
