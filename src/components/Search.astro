@@ -58,18 +58,21 @@ const es = lang === "es";
     list.replaceChildren(
       ...hits.map(({ n: name, c: cards }) => {
         // Pagefind's own result markup, so Starlight's search styles apply: the card's name, then the card search as
-        // its one sub-result, with each card's picture and kind.
-        const href = `${lang === "es" ? "/es" : ""}/cards/?q=${encodeURIComponent(name)}`;
-        const link = (className: string) => {
+        // its one sub-result, with each card's picture and kind. A picture opens its own card in the card search; the
+        // name opens the card when it is the only one with that name, else the list of them.
+        const href = (open?: string) =>
+          `${lang === "es" ? "/es" : ""}/cards/?q=${encodeURIComponent(name)}${open ? `&open=${encodeURIComponent(open)}` : ""}`;
+        const only = cards.length === 1 ? cards[0].f : undefined;
+        const link = (className: string, open?: string) => {
           const a = document.createElement("a");
           a.className = className;
-          a.href = href;
+          a.href = href(open);
           return a;
         };
         const title = (text: string) => {
           const p = document.createElement("p");
           p.className = "pagefind-ui__result-title";
-          const a = link("pagefind-ui__result-link");
+          const a = link("pagefind-ui__result-link", only);
           a.textContent = text;
           p.append(a);
           return p;
@@ -77,7 +80,7 @@ const es = lang === "es";
         const row = document.createElement("div");
         row.className = "card-hit-cards";
         for (const card of cards.slice(0, MAX_CARDS)) {
-          const figure = link("card-hit-card");
+          const figure = link("card-hit-card", card.f);
           if (card.i) figure.append(picture(card.i, name));
           const caption = document.createElement("span");
           caption.className = "pagefind-ui__result-excerpt";
@@ -126,7 +129,11 @@ const es = lang === "es";
     gap: 0.75rem;
     margin-top: 0.5rem;
   }
+  /* Starlight stretches each result link over its whole box (a ::after across it), so a click on a picture went to the
+     plain card search. The pictures sit above that layer, and each opens its own card. */
   #starlight__search .card-hit-card {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     gap: 0.25rem;
