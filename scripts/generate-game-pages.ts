@@ -1,10 +1,11 @@
 /**
- * Generates the hero dossier pages (src/content/docs/heroes/ and es/heroes/) from the game's card data.
+ * Generates the pages built from the game's card data: the hero dossiers (src/content/docs/heroes/ and es/heroes/)
+ * and the card search's data (public/data/cards.json).
  *
- *   MC_GAME_DIR=../marvel-champions-digital-game pnpm heroes
+ *   MC_GAME_DIR=../marvel-champions-digital-game pnpm game-pages
  *
  * MC_GAME_DIR is a checkout of quincarter/marvel-champions-digital-game; CI checks out its latest release tag, so the
- * dossiers always match the newest release. The generated pages are not committed (see .gitignore).
+ * pages always match the newest release. What this writes is not committed (see .gitignore).
  *
  * Reads `@mc/content` (the card pool, starter decks and packs), the Spanish card text and set names the game's client
  * ships, and the Spanish MarvelCDB cache for traits. Card pictures are the scans the live game serves.
@@ -33,7 +34,9 @@ const cards: Card[] = content.PLAYABLE_CARDS;
 const byId = new Map<string, Card>(cards.map((c) => [c.id, c]));
 const packs = new Map<string, { code: string; name: string; releaseDate?: string }>();
 const decks: any[] = [];
+const encounterSets = new Map<string, string>();
 for (const [key, value] of Object.entries(content)) {
+  if (key.endsWith("_ENCOUNTER_SETS") && Array.isArray(value)) for (const e of value) if (e?.id) encounterSets.set(e.id, e.name ?? e.id);
   if (key.endsWith("_PACK") && value && typeof value === "object" && "code" in value) packs.set((value as any).code, value as any);
   if (key.endsWith("_STARTER_DECKS") && Array.isArray(value)) decks.push(...value);
 }
@@ -354,3 +357,103 @@ for (const lang of ["en", "es"] as const) {
   for (const h of heroes) fs.writeFileSync(path.join(dir, `${h.slug}.md`), dossier(h, lang));
 }
 console.log(`Wrote ${heroes.length} hero dossiers in English and Spanish.`);
+
+// ---------- card search data ----------
+const heroSlugById = new Map(heroes.map((h) => [h.identity.id, h.slug]));
+// Ironheart's other printed identities point at the dossier of the first one.
+for (const identity of cards.filter((c) => c.type === "hero_identity")) {
+  if (!heroSlugById.has(identity.id)) {
+    const s = slug(`${identity.hero.faceName}-${identity.alterEgo.faceName}`);
+    heroSlugById.set(identity.id, s);
+  }
+}
+const codeOf = (image: string | undefined, fallback: string) => /\/(\w+)\.\w+$/.exec(image ?? "")?.[1] ?? fallback;
+const flat = (traits: string[] | undefined) => traitList("", traits, "en");
+interface Entry {
+  id: string;
+  n: string;
+  ne?: string;
+  s?: string;
+  ty: string;
+  a?: string;
+  h?: string;
+  tr?: string;
+  tre?: string;
+  c?: string;
+  st?: string;
+  t?: string;
+  te?: string;
+  p: string;
+  e?: string;
+  i?: string;
+}
+const entries: Entry[] = [];
+function push(c: Card, code: string, name: string, type: string, englishText: string | undefined, traits: string[] | undefined, image: string | undefined, stats: string, suffix = "") {
+  const es = CARD_TEXT_ES[code];
+  const entry: Entry = { id: code, n: name + suffix, ty: type, p: c.setCode };
+  if (es?.n && es.n !== name) entry.ne = es.n + suffix;
+  if (c.subtitle) entry.s = c.subtitle;
+  if (typeof c.aspect === "string" && c.aspect.startsWith("hero:")) {
+    entry.a = "hero";
+    entry.h = c.aspect.slice(5);
+  } else if (c.aspect && c.aspect !== "none") entry.a = c.aspect;
+  const tr = flat(traits);
+  if (tr) entry.tr = tr;
+  if (traitsEs.has(code)) entry.tre = traitsEs.get(code);
+  const cost = costOf(c);
+  if (cost !== "") entry.c = cost;
+  if (stats) entry.st = stats;
+  if (englishText) entry.t = englishText;
+  if (es?.t && es.t !== englishText) entry.te = es.t;
+  const sets = (c.encounterSetIds ?? []).map((id: string) => encounterSets.get(id) ?? id);
+  if (sets.length) entry.e = sets.join(", ");
+  if (image) entry.i = image;
+  entries.push(entry);
+}
+const hp = (v: any) => (v === undefined || v === null ? "" : typeof v === "object" ? `${v.base ? v.base : ""}${v.perPlayer ? `${v.base ? "+" : ""}${v.perPlayer}/player` : ""}` || "0" : String(v));
+for (const c of cards) {
+  if (c.type === "hero_identity") {
+    const s = `HP ${c.hp} · ATK ${c.hero.atk} THW ${c.hero.thw} DEF ${c.hero.def} · REC ${c.alterEgo.rec}`;
+    push(c, c.id, c.hero.faceName, "hero", c.hero.text?.current, c.hero.traits, c.hero.image ?? c.images?.front, s);
+    const ae = c.id.replace(/a$/, "b");
+    push({ ...c, aspect: `hero:${c.id}` }, ae, c.alterEgo.faceName, "alter_ego", c.alterEgo.text?.current, c.alterEgo.traits, c.alterEgo.image ?? c.images?.back, `REC ${c.alterEgo.rec} · Hand ${c.alterEgo.handSize}`);
+    entries[entries.length - 1].h = c.id;
+    continue;
+  }
+  if (c.type === "villain") {
+    for (const side of c.sides ?? []) {
+      for (const stage of side.stages ?? []) {
+        const roman = ["", "I", "II", "III", "IV", "V"][stage.stageNumber] ?? String(stage.stageNumber);
+        push(c, codeOf(stage.image, c.id), side.name ?? c.name, "villain", stage.text?.current, stage.traits, stage.image, `HP ${hp(stage.hp)} · SCH ${stage.sch} ATK ${stage.atk}`, ` (${roman})`);
+      }
+    }
+    continue;
+  }
+  if (c.type === "main_scheme") {
+    for (const stage of c.stages ?? []) {
+      push(c, codeOf(stage.image, c.id), c.name, "main_scheme", stage.text?.current, stage.traits, stage.image, `Threat ${hp(stage.targetThreat)}`, ` (${stage.stageNumber})`);
+    }
+    continue;
+  }
+  const stats = [
+    c.atk !== undefined ? `ATK ${c.atk}` : "",
+    c.thw !== undefined ? `THW ${c.thw}` : "",
+    c.sch !== undefined ? `SCH ${c.sch}` : "",
+    c.hp !== undefined ? `HP ${hp(c.hp)}` : "",
+    c.boostIcons ? `Boost ${c.boostIcons}` : "",
+  ].filter(Boolean).join(" ");
+  push(c, c.id, c.name, c.type, c.text?.current ?? c.text?.printed, c.traits, c.images?.front, stats);
+}
+const packList = [...packs.values()]
+  .filter((p) => entries.some((e) => e.p === p.code))
+  .sort((a, b) => (a.releaseDate ?? "").localeCompare(b.releaseDate ?? ""))
+  .map((p) => ({ code: p.code, n: p.name, ne: PACK_NAMES_ES[p.name] ?? p.name }));
+const heroNames = Object.fromEntries(
+  cards.filter((c) => c.type === "hero_identity").map((c) => [c.id, [c.hero.faceName, CARD_TEXT_ES[c.id]?.n ?? c.hero.faceName]]),
+);
+fs.mkdirSync(path.resolve("public/data"), { recursive: true });
+fs.writeFileSync(
+  path.resolve("public/data/cards.json"),
+  JSON.stringify({ packs: packList, heroes: Object.fromEntries(heroSlugById), heroNames, cards: entries }),
+);
+console.log(`Wrote ${entries.length} cards for the card search.`);

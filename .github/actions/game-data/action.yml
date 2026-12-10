@@ -1,5 +1,5 @@
 # Checks out the game repository at its latest release tag (only the card data the docs read) into ./game, then
-# generates the hero dossiers from it (scripts/generate-heroes.ts). Run after pnpm install.
+# generates the pages built from it (scripts/generate-game-pages.ts): the hero dossiers and the card search data. Run after pnpm install.
 name: Game data
 description: Generate the pages built from the game's card data, at its latest release.
 runs:
@@ -24,6 +24,6 @@ runs:
           packages/content
           packages/client/src/content
         persist-credentials: false
-    - name: Generate the hero dossiers
+    - name: Generate the hero dossiers and card data
       shell: bash
-      run: pnpm heroes
+      run: pnpm game-pages

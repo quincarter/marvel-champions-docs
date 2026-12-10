@@ -45,13 +45,13 @@ and Marvel and are not licensed here.
 
 ## Generated pages: hero dossiers
 
-The pages under `heroes/` (and `es/heroes/`) are not written by hand. `scripts/generate-heroes.ts` builds them from the
+The pages under `heroes/` (and `es/heroes/`) are not written by hand. `scripts/generate-game-pages.ts` builds them from the
 game's own card data, and CI runs it against the game repository's latest release, so they always match it. They are
 not committed. To see them locally, check out the game repository and run:
 
 ```sh
-MC_GAME_DIR=../marvel-champions-digital-game pnpm heroes
+MC_GAME_DIR=../marvel-champions-digital-game pnpm game-pages
 ```
 
 A mistake on a hero page is a mistake in the game's data: report it with **Report a mistake**, and the fix goes into
-the game repository. A change to how the pages look goes into `scripts/generate-heroes.ts`.
+the game repository. A change to how the pages look goes into `scripts/generate-game-pages.ts`.
