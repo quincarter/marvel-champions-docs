@@ -1,5 +1,5 @@
 # Checks out the game repository at its latest release tag (only the card data the docs read) into ./game, then
-# generates the pages built from it (scripts/generate-game-pages.ts): the hero dossiers and the card search data. Run after pnpm install.
+# generates the hero dossiers from it and the card search data (scripts/generate-game-pages.ts). Run after pnpm install.
 name: Game data
 description: Generate the pages built from the game's card data, at its latest release.
 runs:
@@ -11,6 +11,7 @@ runs:
       env:
         GH_TOKEN: ${{ github.token }}
       run: |
+        set -euo pipefail
         tag=$(gh release view -R quincarter/marvel-champions-digital-game --json tagName -q .tagName)
         echo "Game release: $tag"
         echo "tag=$tag" >> "$GITHUB_OUTPUT"
@@ -26,4 +27,6 @@ runs:
         persist-credentials: false
     - name: Generate the hero dossiers and card data
       shell: bash
+      env:
+        MC_GAME_REF: ${{ steps.release.outputs.tag }}
       run: pnpm game-pages

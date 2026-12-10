@@ -6,8 +6,9 @@ sidebar:
 ---
 
 El juego lo guarda todo en tu dispositivo, en su propio almacenamiento de navegador integrado (IndexedDB y
-`localStorage`), igual en el navegador que en cada app. No hay un archivo de partida aparte en el disco, y el modo en
-solitario nunca necesita internet.
+`localStorage`), igual en el navegador que en cada app. No hay un archivo de partida aparte en el disco, y las partidas
+en solitario no necesitan conexión a internet. Las funciones opcionales de abajo (sincronizar, enviar a otro
+dispositivo, compartir resultados) sí usan la red, y solo cuando las activas.
 
 ## Qué se guarda
 
@@ -31,6 +32,23 @@ Todo está en **Datos guardados**, en la pantalla de título.
   sesión. Los registros se comprimen y se sellan con AES-256-GCM con una clave derivada de tu código de recuperación, y
   sus nombres se ocultan con un HMAC, así que el servidor de sincronización no puede leerlos. Se sincronizan partidas, mazos,
   campañas, desbloqueos y preferencias, pero no las opciones propias de un dispositivo (como el tamaño de la ventana).
+
+:::danger[Antes de unirte a un espacio de sincronización que ya existe]
+Unirte a un espacio de sincronización con un código de recuperación **fusiona** lo que ya hay en este dispositivo
+(partidas, mazos, campañas, desbloqueos) con ese espacio, y los historiales fusionados no se pueden separar después.
+Antes de unirte:
+
+- **Exporta** una copia en este dispositivo.
+- Comprueba que el código de recuperación es el de **tu** espacio, no el de un espacio de prueba antiguo ni el de otra
+  persona.
+
+Está previsto un aviso para elegir entre fusionar y reemplazar ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159), en inglés).
+:::
+
+:::caution[Guarda tu código de recuperación en privado]
+Tu código de recuperación es la llave de tus datos sincronizados: quien lo tenga puede leerlos y sincronizar en ellos.
+No lo publiques ni lo compartas; guárdalo como una contraseña.
+:::
 
 :::caution
 Sin una exportación ni sincronización, la única copia es la de tu dispositivo. Desinstalar la app, borrar su

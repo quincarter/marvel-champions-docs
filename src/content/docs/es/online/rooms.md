@@ -5,8 +5,10 @@ sidebar:
   order: 1
 ---
 
-El juego en línea es opcional, desde **Jugar en línea** en la pantalla de título. El modo en solitario nunca se conecta
-y funciona totalmente sin conexión.
+El juego en línea es opcional, desde **Jugar en línea** en la pantalla de título. Las partidas en solitario no necesitan
+una sala ni conexión a internet y funcionan totalmente sin conexión. Algunas funciones opcionales sí usan la red cuando
+las activas: sincronizar entre dispositivos, enviar datos a otro dispositivo, compartir resultados anónimos en las
+estadísticas globales y ver partidas en directo.
 
 ## Ver una partida en vivo
 
@@ -52,3 +54,11 @@ del juego, ordena y reenvía el registro de la partida del anfitrión; espectado
 registro. La jugada de un jugador con asiento es una propuesta: el motor del anfitrión la comprueba y el resultado
 llega a todos por el registro. Los detalles están en [Cómo funciona](/es/how-it-works/architecture/#salas-en-línea), y
 lo previsto en [Lo que viene en línea](/es/online/roadmap/).
+
+:::caution[Qué significa «oculto» hoy en una sala]
+El dispositivo de cada asiento guarda y reproduce el registro **completo** de la partida, incluida la mano de cada
+jugador y los escenarios que cada equipo selló en Competitivo. El juego oculta lo que no debes ver **solo en
+pantalla**: una copia modificada del juego podría leerlo del registro. Ocultar la información en el propio protocolo,
+para que un asiento nunca reciba lo que no debe ver, está previsto para las salas competitivas ([#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924), en
+inglés) y aún no está en el juego. Juega en Competitivo con gente de confianza.
+:::
