@@ -2,7 +2,7 @@
 title: Partidas guardadas y sincronización
 description: Dónde guarda el juego tus datos, cómo hacer una copia, llevarlos a otro dispositivo y mantener tus dispositivos sincronizados.
 sidebar:
-  order: 4
+  order: 6
 ---
 
 El juego lo guarda todo en tu dispositivo, en su propio almacenamiento de navegador integrado (IndexedDB y

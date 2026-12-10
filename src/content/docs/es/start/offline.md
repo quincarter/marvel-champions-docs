@@ -2,7 +2,7 @@
 title: Jugar sin conexión
 description: Las apps instaladas juegan en solitario sin internet, en modo avión, en un avión o en cualquier otro sitio. Qué funciona sin conexión, qué necesita conexión y qué hacer antes de salir.
 sidebar:
-  order: 3
+  order: 5
 ---
 
 Las apps instaladas juegan en solitario **sin ninguna conexión a internet**. Pon tu tableta, teléfono, portátil o Steam
