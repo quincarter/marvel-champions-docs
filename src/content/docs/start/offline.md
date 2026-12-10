@@ -2,7 +2,7 @@
 title: Play offline
 description: The installed apps play single player with no internet at all, in airplane mode, on a plane or anywhere else. What works offline, what needs a connection, and what to do before you go.
 sidebar:
-  order: 3
+  order: 5
 ---
 
 The installed apps play single player **with no internet connection at all**. Put your tablet, phone, laptop or Steam

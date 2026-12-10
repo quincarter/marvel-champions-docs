@@ -22,8 +22,8 @@ español reemplaza la app en inglés y conserva tus partidas guardadas.
 | Windows 11 | `-Windows-x64-Setup.exe` (por usuario, sin permisos de administrador) o `-Windows-x64-AllUsers.msi` |
 | macOS | `-macOS-AppleSilicon-arm64.dmg` o `-macOS-Intel-x64.dmg` |
 | Linux | `.AppImage`, `.deb` o `.rpm` (x64) |
-| Android | `-Android.apk` |
-| iPhone y iPad | `-iOS-unsigned.ipa`, con instalación manual (ver abajo) |
+| Android | `-Android.apk` ([Instalar en Android](/es/start/android/)) |
+| iPhone y iPad | `-iOS-unsigned.ipa`, con instalación manual ([Instalar en iPhone y iPad](/es/start/ios/)) |
 
 Las apps juegan en solitario sin ninguna conexión a internet, también en modo avión: las imágenes de las cartas, la
 música y el arte vienen con la instalación. Consulta [Jugar sin conexión](/es/start/offline/).
@@ -40,12 +40,16 @@ seguridad → Abrir igualmente**, o ejecuta:
 xattr -dr com.apple.quarantine "/Applications/Marvel Champions.app"
 ```
 
-### iPhone y iPad
+### Teléfonos y tabletas
 
-El juego no está en la App Store. Descarga el `.ipa` e instálalo con un Apple ID gratuito mediante SideStore,
-AltStore o Sideloadly. La guía paso a paso está en el repositorio del juego:
-[Instalar en iPhone o iPad](https://github.com/quincarter/marvel-champions-digital-game/blob/main/docs/project/ios-install.es.md). O juega en Safari y añádelo a tu pantalla de
-inicio.
+El juego no está en Google Play ni en la App Store, así que la app la instalas tú. Cada una tiene su página paso a
+paso:
+
+- [Instalar en Android](/es/start/android/): descarga el `.apk` y permite que tu navegador lo instale.
+- [Instalar en iPhone y iPad](/es/start/ios/): instala el `.ipa` con un Apple ID gratuito mediante SideStore, AltStore
+  o Sideloadly.
+
+O juega en el navegador y añádelo a tu pantalla de inicio.
 
 ## Jugar desde Steam
 
