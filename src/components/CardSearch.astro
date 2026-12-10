@@ -48,6 +48,8 @@ const L = {
 </mc-card-search>
 
 <script>
+  import { errataWords, type Errata } from "../../scripts/errata.ts";
+
   type Lang = "en" | "es";
   interface Entry {
     k: string;
@@ -69,6 +71,7 @@ const L = {
     ee?: string;
     g?: string;
     i?: string;
+    er?: Errata;
   }
   interface Data {
     packs: { code: string; n: string; ne: string }[];
@@ -294,6 +297,24 @@ const L = {
       return p;
     }
 
+    /** A card's errata under its text: what changed, the printed text, and the rules appendix that lists it. */
+    errata(er: Errata, current: string): HTMLElement {
+      const w = errataWords(er, this.lang);
+      const box = el("div", undefined, "errata");
+      const head = el("p");
+      head.append(el("strong", `${w.heading}:`), " ", w.line, " ");
+      const link = el("a", w.appendix);
+      link.href = w.appendixHref;
+      head.append(link);
+      box.append(head);
+      const text = w.show === "printed" ? er.p : er.f.includes("text") ? current : undefined;
+      if (text) {
+        box.append(el("p", w.textLabel, "meta"));
+        box.append(this.body(text));
+      }
+      return box;
+    }
+
     item(c: Entry): HTMLLIElement {
       const es = this.lang === "es";
       const l = es ? 1 : 0;
@@ -307,6 +328,7 @@ const L = {
       if (c.h) bits.push(this.data!.heroNames[c.h]?.[l] ?? "");
       if (c.g) bits.push(`${es ? "Versión" : "Version"} ${c.g}`);
       if (c.c !== undefined) bits.push(`${es ? "Coste" : "Cost"} ${c.c}`);
+      if (c.er) bits.push(errataWords(c.er, this.lang).label);
 
       const li = el("li");
       const details = el("details");
@@ -336,6 +358,7 @@ const L = {
         info.append(p);
       }
       if (text) info.append(this.body(text));
+      if (c.er) info.append(this.errata(c.er, c.t ?? ""));
       const sets = (es && c.ee) || c.e;
       info.append(
         el(
@@ -434,6 +457,16 @@ const L = {
   }
   .results :global(.card p) {
     margin: 0 0 0.6rem;
+  }
+  .results :global(.errata) {
+    margin: 0 0 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-inline-start: 3px solid var(--sl-color-accent);
+    background: var(--sl-color-gray-6);
+    border-radius: 0.25rem;
+  }
+  .results :global(.errata p:last-child) {
+    margin-bottom: 0;
   }
   .results :global(.stats) {
     font-weight: 600;
