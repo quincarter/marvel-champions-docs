@@ -23,6 +23,7 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - uses: ./.github/actions/game-data
       - run: pnpm check
       - uses: actions/upload-artifact@v7
         with:

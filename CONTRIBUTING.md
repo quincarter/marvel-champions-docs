@@ -42,3 +42,16 @@ pnpm check    # type-check, build, and check every link, as CI does
 The site's code and text are under the GNU Affero General Public License v3.0 or later, like the game. _Marvel
 Champions: The Card Game_, its card text, artwork, characters and trademarks are the property of Fantasy Flight Games
 and Marvel and are not licensed here.
+
+## Generated pages: hero dossiers
+
+The pages under `heroes/` (and `es/heroes/`) are not written by hand. `scripts/generate-heroes.ts` builds them from the
+game's own card data, and CI runs it against the game repository's latest release, so they always match it. They are
+not committed. To see them locally, check out the game repository and run:
+
+```sh
+MC_GAME_DIR=../marvel-champions-digital-game pnpm heroes
+```
+
+A mistake on a hero page is a mistake in the game's data: report it with **Report a mistake**, and the fix goes into
+the game repository. A change to how the pages look goes into `scripts/generate-heroes.ts`.

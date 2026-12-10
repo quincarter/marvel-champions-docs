@@ -12,7 +12,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && astro build",
-    "deploy": "astro build && wrangler deploy"
+    "deploy": "astro build && wrangler deploy",
+    "heroes": "tsx scripts/generate-heroes.ts"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.2",
@@ -25,6 +26,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "latest",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.0",
     "wrangler": "^4.172.1"
   }

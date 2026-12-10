@@ -46,6 +46,7 @@ export default defineConfig({
         group("Getting started", "Primeros pasos", "start"),
         group("Playing", "Jugar", "play"),
         group("Online", "En línea", "online"),
+        { ...group("Heroes", "Héroes", "heroes"), collapsed: true },
         group("Mods", "Mods", "mods"),
         group("How it works", "Cómo funciona", "how-it-works"),
         group("Contributing", "Contribuir", "contribute"),
