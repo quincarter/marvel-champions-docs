@@ -31,6 +31,9 @@ Xbox, PlayStation and Nintendo-style controllers work, with button glyphs that f
 - A **Use Nintendo Switch layout** setting makes a Nintendo pad act by its printed labels. Under Steam Input the game
   takes what Steam sends, and the Steam button's combos (such as Steam + X for the on-screen keyboard) stay Steam's.
 
+The controller and keyboard settings (button labels, the Nintendo layout, hints and the keyboard hand) are listed on
+the [Settings](/play/settings/#controls) page.
+
 ## Language
 
 The game is in English and Spanish. The web version starts in your browser's language, and the globe button next to

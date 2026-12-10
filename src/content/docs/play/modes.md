@@ -33,7 +33,7 @@ the **Try it** lessons in **How to play** teach one aspect or mechanic at a time
 ## Undo and Manual adjust
 
 - **Undo** takes back your moves, as far back as **Settings** allows. Undo within your own turn is on by default.
-- **Settings → More → Cheats** has the options that go further: undoing past your turn, and **Manual adjust**, which
+- [**Settings → More → Cheats**](/play/settings/#cheats) has the options that go further: undoing past your turn, and **Manual adjust**, which
   lets you fix the table by hand (from the Pause menu) when something went wrong.
 
 ### Adjusted games
