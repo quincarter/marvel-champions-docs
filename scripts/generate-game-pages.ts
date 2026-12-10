@@ -15,6 +15,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 import { convertRules } from "./rules.ts";
+import { cardNames } from "./card-names.ts";
 import { allFaces, heroKits, identityFaces, kitCards, kitFaces, type Card, type Face, type HeroKit } from "./faces.ts";
 
 const gameDir = path.resolve(process.env.MC_GAME_DIR ?? "game");
@@ -73,6 +74,8 @@ for (const file of fs.existsSync(esRaw) ? fs.readdirSync(esRaw) : []) {
 
 // ---------- words ----------
 const TYPE: Record<string, [string, string]> = {
+  hero: ["Hero", "Héroe"],
+  alter_ego: ["Alter-ego", "Álter ego"],
   ally: ["Ally", "Aliado"],
   event: ["Event", "Evento"],
   support: ["Support", "Apoyo"],
@@ -86,6 +89,8 @@ const TYPE: Record<string, [string, string]> = {
   treachery: ["Treachery", "Perfidia"],
   environment: ["Environment", "Entorno"],
   villain: ["Villain", "Villano"],
+  main_scheme: ["Main scheme", "Plan principal"],
+  evidence: ["Evidence", "Prueba"],
 };
 const ASPECT: Record<string, [string, string]> = {
   aggression: ["Aggression", "Agresividad"],
@@ -537,6 +542,11 @@ fs.writeFileSync(
   JSON.stringify({ source: SOURCE, packs: packList, heroes: heroSlugs, heroNames, cards: entries }),
 );
 console.log(`Wrote ${entries.length} card faces for the card search.`);
+// The names alone, one file per language, for the site search box (src/components/Search.astro), which loads its
+// language's file on the first search.
+for (const [lang, names] of Object.entries(cardNames(entries, typeName))) {
+  fs.writeFileSync(path.resolve(`public/data/card-names-${lang}.json`), JSON.stringify(names));
+}
 
 // ---------- Rules Reference ----------
 // FFG's Rules Reference v1.8 from the game repository's Markdown copy (docs/rules/). English only: the Spanish site

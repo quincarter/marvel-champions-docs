@@ -1,0 +1,95 @@
+---
+// Starlight's search box, with one addition: when the search is a card's whole name, that card shows first, above
+// Pagefind's results, linking to the card search. Cards have no pages of their own, so Pagefind alone never lists them
+// (scripts/card-names.ts says why). The names come from public/data/card-names-<lang>.json, which `pnpm game-pages`
+// writes; the box loads its language's file on the first search.
+import Default from "@astrojs/starlight/components/Search.astro";
+
+const { lang } = Astro.locals.starlightRoute;
+const es = lang === "es";
+---
+
+<Default />
+<template id="card-hit-words" data-lang={es ? "es" : "en"} data-page={es ? "Buscar cartas" : "Card search"}></template>
+
+<script>
+  import { exactCardNames, type CardName } from "../../scripts/card-names.ts";
+
+  const words = document.querySelector<HTMLTemplateElement>("#card-hit-words")!;
+  const lang = words.dataset.lang === "es" ? "es" : "en";
+  let names: Promise<CardName[]> | undefined;
+  const load = () =>
+    (names ??= fetch(`/data/card-names-${lang}.json`)
+      .then((r) => (r.ok ? (r.json() as Promise<CardName[]>) : []))
+      .catch(() => []));
+
+  /** The block of card hits, placed between the search box and Pagefind's results. */
+  function block(form: HTMLFormElement): HTMLOListElement {
+    let list = form.querySelector<HTMLOListElement>("ol.card-hits");
+    if (!list) {
+      list = document.createElement("ol");
+      list.className = "card-hits pagefind-ui__results";
+      form.insertBefore(list, form.querySelector(".pagefind-ui__drawer"));
+    }
+    return list;
+  }
+
+  async function show(input: HTMLInputElement) {
+    const query = input.value;
+    const hits = exactCardNames(await load(), query);
+    if (input.value !== query) return; // a later keystroke owns the box now
+    const list = block(input.form!);
+    list.replaceChildren(
+      ...hits.map(([name, kinds]) => {
+        // Pagefind's own result markup, so Starlight's search styles apply: the card's name, then the card search as
+        // its one sub-result, with the kinds of card that carry the name.
+        const href = `${lang === "es" ? "/es" : ""}/cards/?q=${encodeURIComponent(name)}`;
+        const title = (text: string) => {
+          const p = document.createElement("p");
+          p.className = "pagefind-ui__result-title";
+          const link = document.createElement("a");
+          link.className = "pagefind-ui__result-link";
+          link.href = href;
+          link.textContent = text;
+          p.append(link);
+          return p;
+        };
+        const excerpt = document.createElement("p");
+        excerpt.className = "pagefind-ui__result-excerpt";
+        excerpt.textContent = kinds;
+        const nested = document.createElement("div");
+        nested.className = "pagefind-ui__result-nested";
+        nested.append(title(words.dataset.page!), excerpt);
+        const inner = document.createElement("div");
+        inner.className = "pagefind-ui__result-inner";
+        inner.append(title(name), nested);
+        const item = document.createElement("li");
+        item.className = "pagefind-ui__result";
+        item.append(inner);
+        return item;
+      }),
+    );
+    list.hidden = hits.length === 0;
+  }
+
+  document.addEventListener("input", (event) => {
+    const input = event.target;
+    if (input instanceof HTMLInputElement && input.closest("#starlight__search")) void show(input);
+  });
+  // The clear button empties the box without an input event.
+  document.addEventListener("click", (event) => {
+    const button = (event.target as Element | null)?.closest?.("#starlight__search .pagefind-ui__search-clear");
+    const list = document.querySelector<HTMLOListElement>("#starlight__search ol.card-hits");
+    if (button && list) list.hidden = true;
+  });
+</script>
+
+<style is:global>
+  #starlight__search ol.card-hits {
+    margin: 0;
+    padding: 0;
+  }
+  #starlight__search ol.card-hits[hidden] {
+    display: none;
+  }
+</style>

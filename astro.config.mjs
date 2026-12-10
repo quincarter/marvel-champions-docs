@@ -41,6 +41,7 @@ export default defineConfig({
       ],
       components: {
         EditLink: "./src/components/EditLink.astro",
+        Search: "./src/components/Search.astro",
       },
       sidebar: [
         group("Getting started", "Primeros pasos", "start"),
