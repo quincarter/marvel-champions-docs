@@ -24,6 +24,7 @@ runs:
         sparse-checkout: |
           packages/content
           packages/client/src/content
+          docs/rules
         persist-credentials: false
     - name: Generate the hero dossiers and card data
       shell: bash

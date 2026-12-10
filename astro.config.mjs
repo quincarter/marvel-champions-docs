@@ -54,6 +54,7 @@ export default defineConfig({
             { ...group("Heroes", "Héroes", "heroes"), collapsed: true },
           ],
         },
+        { ...group("Rules Reference", "Referencia de reglas", "rules"), collapsed: true },
         group("Mods", "Mods", "mods"),
         group("How it works", "Cómo funciona", "how-it-works"),
         group("Contributing", "Contribuir", "contribute"),

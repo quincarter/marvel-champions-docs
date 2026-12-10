@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
+import { convertRules } from "./rules.ts";
 import { allFaces, heroKits, identityFaces, kitCards, kitFaces, type Card, type Face, type HeroKit } from "./faces.ts";
 
 const gameDir = path.resolve(process.env.MC_GAME_DIR ?? "game");
@@ -536,3 +537,19 @@ fs.writeFileSync(
   JSON.stringify({ source: SOURCE, packs: packList, heroes: heroSlugs, heroNames, cards: entries }),
 );
 console.log(`Wrote ${entries.length} card faces for the card search.`);
+
+// ---------- Rules Reference ----------
+// FFG's Rules Reference v1.8 from the game repository's Markdown copy (docs/rules/). English only: the Spanish site
+// falls back to these pages. scripts/rules.ts throws on anything it does not recognize, which stops the build.
+const RRG = path.join(gameDir, "docs/rules/mc_rulesreference_v18_compressed.md");
+if (!fs.existsSync(RRG)) throw new Error(`No Rules Reference at ${RRG}. Not publishing the rules pages.`);
+const rulesPages = convertRules({
+  markdown: fs.readFileSync(RRG, "utf8"),
+  pdfUrl: `https://github.com/quincarter/marvel-champions-digital-game/raw/${SOURCE.commit || "main"}/docs/rules/mc_rulesreference_v18_compressed.pdf`,
+  sourceLine: T.en.source(SOURCE),
+});
+const rulesDir = path.join(docsDir, "rules");
+fs.rmSync(rulesDir, { recursive: true, force: true });
+fs.mkdirSync(rulesDir, { recursive: true });
+for (const [file, text] of Object.entries(rulesPages.files)) fs.writeFileSync(path.join(rulesDir, file), text);
+console.log(`Wrote the Rules Reference: ${rulesPages.entries} glossary entries on ${rulesPages.letters} pages.`);
