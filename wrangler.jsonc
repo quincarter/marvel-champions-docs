@@ -4,7 +4,8 @@
 // This Worker has its own name and its own custom domain, and lists only that domain. A Workers custom domain belongs
 // to whichever Worker last deployed it, and Cloudflare creates and deletes its DNS record with it, so this file must
 // never name the landing page's or the game's domains (champions-digital-game.com, www., marvel.), or another
-// Worker's name. The API token needs Zone > Workers Routes > Edit and Zone > Zone > Read on champions-digital-game.com.
+// Worker's name. The API token needs Account > Workers Scripts > Edit on the account, and Zone > Workers Routes > Edit
+// and Zone > Zone > Read on champions-digital-game.com.
 {
   "name": "mc-docs",
   "compatibility_date": "2026-12-01",
