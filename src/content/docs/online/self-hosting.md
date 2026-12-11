@@ -17,12 +17,15 @@ You need Docker, and for friends outside that computer, a domain name.
 
 ## The image
 
-Every game release from v1.7.0 on publishes a Docker image to GitHub's container registry (GHCR). It is free, and you
-don't need a GitHub account to download it.
+Every game release from v1.7.0 on publishes a Docker image. It is free, and you don't need an account to download it. The
+same image is in two places, so use whichever you like:
 
-```txt
-ghcr.io/quincarter/mc-room-server
-```
+| Registry | Image |
+| --- | --- |
+| GitHub's container registry (GHCR) | `ghcr.io/quincarter/mc-room-server` |
+| Docker Hub | `quincarter/mc-room-server` |
+
+The examples on this page use GHCR. For Docker Hub, change only the image name. Both have the same tags:
 
 | Tag | What you get |
 | --- | --- |

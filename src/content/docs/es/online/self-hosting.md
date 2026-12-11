@@ -18,12 +18,16 @@ Necesitas Docker y, para que entren amigos desde fuera de ese ordenador, un nomb
 
 ## La imagen
 
-Cada versión del juego a partir de la v1.7.0 publica una imagen de Docker en el registro de contenedores de GitHub
-(GHCR). Es gratis y no necesitas una cuenta de GitHub para descargarla.
+Cada versión del juego a partir de la v1.7.0 publica una imagen de Docker. Es gratis y no necesitas una cuenta para
+descargarla. La misma imagen está en dos sitios, así que usa el que prefieras:
 
-```txt
-ghcr.io/quincarter/mc-room-server
-```
+| Registro | Imagen |
+| --- | --- |
+| Registro de contenedores de GitHub (GHCR) | `ghcr.io/quincarter/mc-room-server` |
+| Docker Hub | `quincarter/mc-room-server` |
+
+Los ejemplos de esta página usan GHCR. Para Docker Hub, cambia solo el nombre de la imagen. Las etiquetas son las mismas
+en los dos:
 
 | Etiqueta | Qué obtienes |
 | --- | --- |
