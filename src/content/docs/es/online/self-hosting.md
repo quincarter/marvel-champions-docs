@@ -142,7 +142,10 @@ como `127.0.0.1:8787:8787`.
    del servidor.
 3. Pulsa **Guardar**.
 
-Todos los que jueguen juntos hacen lo mismo. Tus salas aparecen en **En vivo** solo para quienes usan tu servidor.
+Todos los que jueguen juntos hacen lo mismo, antes de abrir el enlace de una sala. El enlace todavía no dice en qué
+servidor está la sala ([#1456](https://github.com/quincarter/marvel-champions-digital-game/issues/1456)).
+
+Tu servidor funciona por su cuenta. No se conecta al servidor oficial ni a los servidores de otras personas. Tus salas aparecen en **En vivo** solo para quienes usan tu servidor.
 **Oficial** te devuelve al servidor oficial con un toque.
 
 ## Opciones del servidor
@@ -161,6 +164,19 @@ Ponlas en `environment`, en el archivo de Compose, o con `-e` en `docker run`.
 | `SEND_BUFFER_BYTES` | `268435456` (256 MiB) | Memoria para los mensajes que esperan a conexiones lentas, entre todas las salas. |
 | `ALLOWED_ORIGINS` | los sitios y apps del juego | Qué páginas web pueden usar el servidor. No lo cambies salvo que también alojes el juego. |
 | `PORT` | `8787` | El puerto dentro del contenedor. |
+
+### Ponle nombre a tu servidor
+
+`SERVER_NAME` es el nombre que ven los jugadores cuando añaden tu servidor, hasta 40 caracteres:
+
+```yaml
+    environment:
+      SERVER_NAME: "Viernes de juegos"
+```
+
+Vuelve a ejecutar `docker compose up -d` para aplicar un cambio.
+
+### Dónde están los datos
 
 El único volumen es `/data`. Contiene un archivo, `rooms.sqlite`, con las salas abiertas.
 

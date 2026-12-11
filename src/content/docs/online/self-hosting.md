@@ -137,7 +137,11 @@ file. If your proxy runs outside Compose, publish the port as `127.0.0.1:8787:87
 2. Type the address, such as `rooms.example.com`, and press **Check**. The game shows the server's name and version.
 3. Press **Save**.
 
-Everyone who plays together does the same. Your rooms appear under **Live now** only for players on your server.
+Everyone who plays together does the same, before opening a room's join link. The link doesn't say which server the room
+is on yet ([#1456](https://github.com/quincarter/marvel-champions-digital-game/issues/1456)).
+
+Your server works on its own. It doesn't connect to the official server or to other people's servers. Your
+rooms appear under **Live now** only for players on your server.
 **Official** takes you back in one tap.
 
 ## Settings
@@ -156,6 +160,19 @@ Set these under `environment` in the compose file, or with `-e` in `docker run`.
 | `SEND_BUFFER_BYTES` | `268435456` (256 MiB) | Memory for messages waiting on slow connections, all rooms together. |
 | `ALLOWED_ORIGINS` | the game's sites and apps | Which web pages may use the server. Leave it alone unless you host the game too. |
 | `PORT` | `8787` | The port inside the container. |
+
+### Name your server
+
+`SERVER_NAME` is the name players see when they add your server, up to 40 characters of it:
+
+```yaml
+    environment:
+      SERVER_NAME: "Friday Game Night"
+```
+
+Run `docker compose up -d` again to apply a change.
+
+### Where the data is
 
 The only volume is `/data`. It holds one file, `rooms.sqlite`, with the open rooms.
 
