@@ -1,12 +1,22 @@
 ---
 title: Lo que viene en línea
-description: El plan para cuentas, tu asiento en otro dispositivo, buscar partida, cambio de anfitrión, servidores propios y en red local, información oculta y campañas en línea.
+description: Lo que el juego en línea ganó en la v1.7.0, y el plan para tu asiento en otro dispositivo, buscar partida, partidas en red local, un anfitrión siempre encendido e información oculta.
 sidebar:
   order: 2
 ---
 
-Este es el plan para el juego en línea a diciembre de 2026, en el orden en que se construye. Cada punto enlaza su
-incidencia de GitHub (en inglés), donde están los detalles y el avance. Los planes cambian: la incidencia manda.
+Este es el plan para el juego en línea a diciembre de 2026. Cada punto enlaza su incidencia de GitHub (en inglés), donde
+están los detalles y el avance. Los planes cambian: la incidencia manda.
+
+## En el juego desde la v1.7.0
+
+- **[Cuentas opcionales](/es/start/saves-and-sync/#cuentas)** para la sincronización en la nube, junto a los códigos de
+  recuperación ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)).
+- **[La partida sigue cuando el anfitrión se va](/es/online/rooms/#cuando-el-anfitrión-se-va)** ([#884](https://github.com/quincarter/marvel-champions-digital-game/issues/884)).
+- **[Campañas en línea](/es/play/campaigns/#campañas-en-línea)** ([#1391](https://github.com/quincarter/marvel-champions-digital-game/issues/1391)).
+- **[Tu propio servidor de salas](/es/online/self-hosting/)** con Docker, y la opción que conecta el juego a él
+  ([#1393](https://github.com/quincarter/marvel-champions-digital-game/issues/1393), [#1394](https://github.com/quincarter/marvel-champions-digital-game/issues/1394), [#1395](https://github.com/quincarter/marvel-champions-digital-game/issues/1395)).
+- **En vivo** se actualiza sola ([#1392](https://github.com/quincarter/marvel-champions-digital-game/issues/1392)) y la sala de espera muestra el ping de cada jugador ([#1419](https://github.com/quincarter/marvel-champions-digital-game/issues/1419)).
 
 ## Por qué tiene esta forma
 
@@ -15,28 +25,18 @@ incidencia de GitHub (en inglés), donde están los detalles y el avance. Los pl
   solo ordena y reenvía el registro de la partida.
 - **Cada asiento tiene el registro completo.** Eso hace fácil que otro jugador pase a ser anfitrión, y también es la
   razón por la que hoy se puede filtrar información oculta.
-- **Los asientos pertenecen a dispositivos**, no a personas, hasta que haya cuentas.
+- **Los asientos pertenecen a dispositivos**, no a personas, hasta que tu asiento pueda seguir a tu cuenta (más abajo).
 
-## Las fases
+## Qué está previsto
 
-| Fase | Qué | Incidencias |
-| --- | --- | --- |
-| 0 | Mejoras rápidas: preguntar Combinar, Reemplazar o Cancelar antes de la primera sincronización; quitar partidas de Partidas jugadas; listas de salas que se actualizan solas | [#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159), [#1392](https://github.com/quincarter/marvel-champions-digital-game/issues/1392) |
-| 1 | **Cuentas opcionales** para la sincronización (Google, Discord, correo, llaves de acceso), junto al código de recuperación | [#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159) |
-| 2 | **Tu asiento te sigue** a otro dispositivo con la misma cuenta o código de sincronización, o con un código de reclamo | [#886](https://github.com/quincarter/marvel-champions-digital-game/issues/886) |
-| 3 | **Buscar partida**: salas públicas con filtros y emparejamiento rápido; hace falta iniciar sesión para publicar una sala, no para verlas ni unirse | [#885](https://github.com/quincarter/marvel-champions-digital-game/issues/885) |
-| 4 | **Cambio de anfitrión**: pasar la partida a otro jugador, un coanfitrión con nombre, o una oferta para tomar el relevo cuando el anfitrión desaparece. Avanza a la vez que la fase 1 | [#884](https://github.com/quincarter/marvel-champions-digital-game/issues/884) |
-| 5 | **Tu propio servidor de salas**: un servidor portátil con imagen de Docker, una opción de servidor personalizado, partidas en red local alojadas por las apps de escritorio y un anfitrión sin pantalla siempre encendido | Épica [#973](https://github.com/quincarter/marvel-champions-digital-game/issues/973): [#1393](https://github.com/quincarter/marvel-champions-digital-game/issues/1393), [#1394](https://github.com/quincarter/marvel-champions-digital-game/issues/1394), [#1395](https://github.com/quincarter/marvel-champions-digital-game/issues/1395), [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956), [#1396](https://github.com/quincarter/marvel-champions-digital-game/issues/1396) |
-| 6 | **Información oculta** entre equipos de Civil War competitivo: cada asiento ve solo lo que puede ver, totalmente oculto con un anfitrión sin pantalla en un servidor propio | [#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924) |
+| Qué | Incidencia |
+| --- | --- |
+| **Iniciar sesión desde las apps**: cuentas en escritorio, Android e iOS, y llaves de acceso | [#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159) |
+| **Tu asiento te sigue** a otro dispositivo con la misma cuenta o código de sincronización, o con un código de reclamo | [#886](https://github.com/quincarter/marvel-champions-digital-game/issues/886) |
+| **Buscar partida**: salas públicas con filtros y emparejamiento rápido; hace falta iniciar sesión para publicar una sala, no para verlas ni unirse | [#885](https://github.com/quincarter/marvel-champions-digital-game/issues/885) |
+| **Partidas en red local**: las apps de escritorio alojan una sala en tu propia red, sin internet | [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956) |
+| **Un anfitrión siempre encendido**: tu propio servidor ejecuta la partida, así que no depende del dispositivo de nadie | [#1396](https://github.com/quincarter/marvel-champions-digital-game/issues/1396) |
+| **Información oculta** entre equipos de Civil War competitivo: cada asiento recibe solo lo que puede ver | [#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924) |
 
-**Las campañas en línea** ([#1391](https://github.com/quincarter/marvel-champions-digital-game/issues/1391)) se preparan en paralelo: el dispositivo del anfitrión ejecuta la campaña,
-cada jugador guarda una copia y cualquier jugador con la copia más reciente puede ser anfitrión al continuar. Su última
-fase espera a las cuentas y a que tu asiento te siga.
-
-## Partidas en red local
-
-El plan para tu propio servidor y las partidas en red local está en [Servidor propio y partidas en red local](/es/online/self-hosting/).
-
-Una sala en red local es un servidor de salas que se ejecuta en un ordenador de la misma red. En la primera versión,
-las apps de Windows, macOS y Linux alojan y encuentran partidas en red local, Android las encuentra y se une, y las
-versiones web e iOS se unen escribiendo la dirección donde la plataforma lo permite.
+Las partidas en red local y el anfitrión siempre encendido parten del servidor de salas que ya puedes ejecutar tú mismo.
+Sus planes están en [Tu propio servidor de salas](/es/online/self-hosting/#partidas-en-red-local-previsto).

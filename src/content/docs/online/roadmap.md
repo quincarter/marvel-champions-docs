@@ -1,12 +1,21 @@
 ---
 title: What's next online
-description: The plan for accounts, your seat on another device, finding a game, host migration, self-hosted and LAN servers, hidden information and online campaigns.
+description: What online play got in v1.7.0, and the plan for your seat on another device, finding a game, LAN games, an always-on host and hidden information.
 sidebar:
   order: 2
 ---
 
-This is the plan for online play as of December 2026, in the order it is being built. Each item links its GitHub
-issue, where the details and progress are. Plans change: the issue is the source of truth.
+This is the plan for online play as of December 2026. Each item links its GitHub issue, where the details and progress
+are. Plans change: the issue is the source of truth.
+
+## In the game since v1.7.0
+
+- **[Optional accounts](/start/saves-and-sync/#accounts)** for cloud sync, beside recovery codes ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)).
+- **[The game goes on when the host leaves](/online/rooms/#when-the-host-leaves)** ([#884](https://github.com/quincarter/marvel-champions-digital-game/issues/884)).
+- **[Campaigns online](/play/campaigns/#campaigns-online)** ([#1391](https://github.com/quincarter/marvel-champions-digital-game/issues/1391)).
+- **[Your own room server](/online/self-hosting/)** with Docker, and the setting that points the game at it ([#1393](https://github.com/quincarter/marvel-champions-digital-game/issues/1393),
+  [#1394](https://github.com/quincarter/marvel-champions-digital-game/issues/1394), [#1395](https://github.com/quincarter/marvel-champions-digital-game/issues/1395)).
+- **Live now** updates by itself ([#1392](https://github.com/quincarter/marvel-champions-digital-game/issues/1392)), and the lobby shows everyone's ping ([#1419](https://github.com/quincarter/marvel-champions-digital-game/issues/1419)).
 
 ## Why it's shaped this way
 
@@ -14,28 +23,18 @@ issue, where the details and progress are. Plans change: the issue is the source
   run a villain phase, so a player's device is always the referee, and the room only orders and relays the game log.
 - **Every seat holds the whole log.** That makes it cheap for another player to take over as host, and it is also why
   hidden information can leak today.
-- **Seats belong to devices**, not people, until accounts exist.
+- **Seats belong to devices**, not people, until your seat can follow your account (below).
 
-## The phases
+## What's planned
 
-| Phase | What | Issues |
-| --- | --- | --- |
-| 0 | Quick wins: ask Merge, Replace or Cancel before the first sync; remove games from Past games; room lists that update live | [#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159), [#1392](https://github.com/quincarter/marvel-champions-digital-game/issues/1392) |
-| 1 | **Optional accounts** for cloud sync (Google, Discord, email, passkeys), beside recovery-code sync | [#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159) |
-| 2 | **Your seat follows you** to another device signed in to the same account or sync code, or by a claim code | [#886](https://github.com/quincarter/marvel-champions-digital-game/issues/886) |
-| 3 | **Find a game**: public rooms with filters and quick match; signing in is needed to list a room, not to browse or join | [#885](https://github.com/quincarter/marvel-champions-digital-game/issues/885) |
-| 4 | **Host migration**: hand the game to another player, a named co-host, or a take-over offer when the host vanishes. Runs alongside phase 1 | [#884](https://github.com/quincarter/marvel-champions-digital-game/issues/884) |
-| 5 | **Run your own room server**: a portable server with a Docker image, a custom server setting, LAN games hosted by the desktop apps, and an always-on headless host | [#973](https://github.com/quincarter/marvel-champions-digital-game/issues/973) epic: [#1393](https://github.com/quincarter/marvel-champions-digital-game/issues/1393), [#1394](https://github.com/quincarter/marvel-champions-digital-game/issues/1394), [#1395](https://github.com/quincarter/marvel-champions-digital-game/issues/1395), [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956), [#1396](https://github.com/quincarter/marvel-champions-digital-game/issues/1396) |
-| 6 | **Hidden information** between Civil War Competitive teams: each seat sees only what it may, fully hidden on a self-hosted headless host | [#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924) |
+| What | Issue |
+| --- | --- |
+| **Signing in from the apps**: accounts on desktop, Android and iOS, and passkeys | [#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159) |
+| **Your seat follows you** to another device signed in to the same account or sync code, or by a claim code | [#886](https://github.com/quincarter/marvel-champions-digital-game/issues/886) |
+| **Find a game**: public rooms with filters and quick match; signing in is needed to list a room, not to browse or join | [#885](https://github.com/quincarter/marvel-champions-digital-game/issues/885) |
+| **LAN games**: the desktop apps host a room on your own network, with no internet | [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956) |
+| **An always-on host**: your own server runs the game, so no player's device has to | [#1396](https://github.com/quincarter/marvel-champions-digital-game/issues/1396) |
+| **Hidden information** between Civil War Competitive teams: each seat receives only what it may see | [#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924) |
 
-**Online campaigns** ([#1391](https://github.com/quincarter/marvel-champions-digital-game/issues/1391)) are planned alongside: the host's device runs the campaign, every player keeps a
-copy, and any player with the newest copy can host when you resume. Its last phase waits on accounts and on your seat
-following you.
-
-## LAN games
-
-The plan for running your own server and LAN games is on [Self-hosting and LAN games](/online/self-hosting/).
-
-A LAN room is a room server running on a computer on the same network. In the first version the Windows, macOS and
-Linux apps host and find LAN games, Android finds and joins them, and the web and iOS versions join by address where
-the platform allows.
+LAN games and the always-on host build on the room server you can already run yourself. Their plans are on
+[Run your own room server](/online/self-hosting/#lan-games-planned).
