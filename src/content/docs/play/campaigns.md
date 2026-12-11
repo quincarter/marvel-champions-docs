@@ -20,7 +20,15 @@ S.H.I.E.L.D._, _Fear No Evil_ and _Shadowland_.
 
 Each scenario has its own unlock. Playing a box's campaign doesn't open that box's scenarios for standalone play.
 
-## Campaigns online (planned)
+## Campaigns online
 
-Playing a campaign together online is planned: the host runs each scenario, and every player keeps a copy of the
-campaign. See [What's next online](/online/roadmap/).
+Play a campaign together in an [online room](/online/rooms/), each on your own device.
+
+- **Start:** the host opens a room, picks **Campaign** and one of their runs. Each player takes one of its heroes, and the
+  host opens each scenario's Briefing for the room. The number of heroes stays the same for the whole campaign.
+- **Between scenarios:** each player answers their own hero's questions, edits its deck and takes its rewards. Everyone
+  sees the group's choices before the host locks them. The host can answer for a player who is away.
+- **Another night:** every player keeps a copy of the campaign. Anyone with the newest copy can open a room from it with
+  **Continue online**, so the campaign doesn't depend on one host. The lobby shows whose copy is newest.
+
+Each player's device counts the campaign for the hero they played.

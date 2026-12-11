@@ -33,16 +33,15 @@ Todo está en **Datos guardados**, en la pantalla de título.
   sus nombres se ocultan con un HMAC, así que el servidor de sincronización no puede leerlos. Se sincronizan partidas, mazos,
   campañas, desbloqueos y preferencias, pero no las opciones propias de un dispositivo (como el tamaño de la ventana).
 
-:::danger[Antes de unirte a un espacio de sincronización que ya existe]
-Unirte a un espacio de sincronización con un código de recuperación **fusiona** lo que ya hay en este dispositivo
-(partidas, mazos, campañas, desbloqueos) con ese espacio, y los historiales fusionados no se pueden separar después.
-Antes de unirte:
+:::caution[Si este dispositivo ya tiene datos guardados]
+Al unirte a un espacio de sincronización, el juego pregunta antes si los dos lados tienen datos:
 
-- **Exporta** una copia en este dispositivo.
-- Comprueba que el código de recuperación es el de **tu** espacio, no el de un espacio de prueba antiguo ni el de otra
-  persona.
+- **Usar los datos sincronizados** elimina las partidas, campañas y mazos de este dispositivo y pone en su lugar los
+  sincronizados.
+- **Añadir los datos de este dispositivo** los fusiona con el espacio, y todos los dispositivos enlazados los reciben. Los
+  historiales fusionados no se pueden separar después, así que comprueba que es **tu** espacio y no el de otra persona.
 
-Está previsto un aviso para elegir entre fusionar y reemplazar ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159), en inglés).
+**Guardar antes una copia en un archivo** exporta este dispositivo antes de que elijas.
 :::
 
 :::caution[Guarda tu código de recuperación en privado]
@@ -69,16 +68,26 @@ almacenamiento o borrar los datos del sitio en el navegador puede eliminarlo tod
 Estas carpetas son una base de datos, no archivos para copiar a mano: copiarlas entre equipos o versiones puede
 corromperlas. Usa Exportar o la sincronización.
 
-## Cuentas (previsto)
+## Cuentas
 
-Está previsto añadir cuentas opcionales (Google, Discord, correo electrónico o llaves de acceso) junto a la
-sincronización con código de recuperación, para que puedas iniciar sesión en vez de guardar un código. Consulta
-[Lo que viene en línea](/es/online/roadmap/).
+La cuenta es opcional. Inicia sesión con Google, Discord o un código que llega a tu correo, y tus datos se sincronizan con
+la cuenta, sin un código de recuperación que guardar. Se abre con el botón **Perfil** de la pantalla de título.
 
-Nunca hará falta una cuenta: el juego se abre, se juega y guarda sin ella, y el modo de un jugador funciona sin ninguna
-conexión. Iniciar sesión es algo que un dispositivo hace una vez (después conserva su propia sesión), no en cada inicio.
+- **De momento, en el navegador.** Está previsto iniciar sesión desde las apps de escritorio y móvil ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159), en inglés);
+  mientras tanto se sincronizan con un código de recuperación.
+- **Los códigos de recuperación siguen funcionando.** Puedes seguir con uno o pasar un dispositivo de su código a tu
+  cuenta.
+- **Tus dispositivos** aparecen en la página Cuenta. Ahí puedes cambiarles el nombre o cerrar su sesión.
+- **Eliminar mi cuenta** borra la cuenta, sus dispositivos y sus datos en la nube. Los datos de tu dispositivo se quedan en
+  él.
 
-Para proteger el servidor de sincronización de los scripts, las cuentas tendrán estos límites:
+El juego se abre, se juega y guarda sin cuenta, y el modo de un jugador funciona sin ninguna conexión. Un dispositivo inicia
+sesión una vez y después la conserva.
+
+Una cuenta no está cifrada de extremo a extremo como un código de recuperación. Consulta la
+[política de privacidad](https://champions-digital-game.com/privacy/) del juego.
+
+Para proteger el servidor de sincronización de los scripts, las cuentas tienen estos límites:
 
 - **30 inicios de sesión al día desde una misma dirección de red.** Un hogar nunca se acerca, pero quienes comparten una
   dirección pública (un campus, una convención, algunas operadoras móviles) podrían llegar. Si se rechaza un inicio de

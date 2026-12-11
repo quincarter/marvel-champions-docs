@@ -32,14 +32,14 @@ Everything is under **Save data** on the Title screen.
   cannot read them. Sync carries games, decks, campaigns, unlocks and preferences, but not settings that describe one
   device (such as the window size).
 
-:::danger[Before you join an existing sync space]
-Joining a sync space with a recovery code **merges** what is already on this device (games, decks, campaign runs,
-unlocks) into that space, and the merged histories can't be separated afterwards. Before you join:
+:::caution[When this device already has saves]
+Joining a sync space asks first when both sides have saves:
 
-- **Export** a backup on this device first.
-- Check the recovery code is the one for **your** space, not an old test space or someone else's.
+- **Use the synced saves** removes this device's games, campaigns and decks and puts the synced ones in their place.
+- **Add this device's saves** merges them into the space, and every linked device gets them. Merged histories can't be
+  separated afterwards, so check that it is **your** space and not someone else's.
 
-A prompt to choose between merging and replacing is planned ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)).
+**Save a backup file first** exports this device before you choose.
 :::
 
 :::caution[Keep your recovery code private]
@@ -66,15 +66,23 @@ clearing the site's data in your browser can delete everything.
 These folders are a database, not files to copy by hand: copying them between machines or versions can corrupt them.
 Use Export or sync instead.
 
-## Accounts (planned)
+## Accounts
 
-Optional accounts (Google, Discord, email or passkeys) are planned to sit beside recovery-code sync, so you can sign in
-instead of keeping a code. See [What's next online](/online/roadmap/).
+An account is optional. Sign in with Google, Discord or a code sent to your email, and your saves sync to the account, with
+no recovery code to keep. Open it with the **Profile** button on the Title screen.
 
-An account is never required: the game opens, plays and saves without one, and single player works with no connection
-at all. Signing in is something a device does once (it then keeps its own session), not on every launch.
+- **In the browser for now.** Signing in from the desktop and phone apps is planned ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)); they sync with a
+  recovery code.
+- **Recovery codes keep working.** You can stay on one, or move a device from its code to your account.
+- **Your devices** are listed on the Account page. Rename one there, or sign it out.
+- **Delete my account** removes the account, its devices and its saves in the cloud. The saves on your device stay on it.
 
-To keep the sync server safe from scripts, accounts will have these limits:
+The game opens, plays and saves without an account, and single player works with no connection at all. A device signs in
+once and then stays signed in.
+
+An account isn't end-to-end encrypted the way a recovery code is. See the game's [privacy policy](https://champions-digital-game.com/privacy/).
+
+To keep the sync server safe from scripts, accounts have these limits:
 
 - **30 sign-ins a day from one network address.** A household never comes close, but players who share one public
   address (a campus, a convention, some mobile carriers) could. If a sign-in is refused, the Account page says so and

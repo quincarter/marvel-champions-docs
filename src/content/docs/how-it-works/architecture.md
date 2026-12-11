@@ -22,7 +22,8 @@ the client.
 | `@mc/client` | The game itself: a Phaser 4 table and Lit pages, built with Vite and packaged with Tauri (desktop) and Capacitor (Android, iOS). |
 | `@mc/ui` | Presentational Lit web components and the design tokens. No game state. |
 | `@mc/mod-sdk` | The pack schema, the DSL and the `mc-pack` CLI for community packs, published to npm. |
-| `@mc/sync-worker` | The Cloudflare Worker: device sync, shared replays, global stats and live game rooms. |
+| `@mc/sync-worker` | The Cloudflare Worker: device sync, accounts, shared replays, global stats and live game rooms. |
+| `@mc/room-server` | The same live game rooms in one Node process over SQLite, for [running your own server](/online/self-hosting/). It ships as a Docker image. |
 
 ## The engine
 
@@ -57,7 +58,8 @@ Online play is opt-in: single player never opens a connection.
 - **Epic Multiplayer** joins several tables, each with its own host and log, through a pod coordinator. **Civil War
   Competitive** runs two teams in one engine.
 
-The full design is [Live game rooms](https://github.com/quincarter/marvel-champions-digital-game/blob/main/docs/live-game-rooms.md). The plan for what comes next is
+The full design is [Live game rooms](https://github.com/quincarter/marvel-champions-digital-game/blob/main/docs/live-game-rooms.md). When the host leaves,
+another player's device takes over from the same log ([Host migration](https://github.com/quincarter/marvel-champions-digital-game/blob/main/docs/host-migration.md)). The plan for what comes next is
 [What's next online](/online/roadmap/).
 
 ## Where it runs

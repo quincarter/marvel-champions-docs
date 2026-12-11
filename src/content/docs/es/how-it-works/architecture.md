@@ -22,7 +22,8 @@ cartas ni del cliente.
 | `@mc/client` | El juego en sí: una mesa con Phaser 4 y páginas con Lit, construido con Vite y empaquetado con Tauri (escritorio) y Capacitor (Android, iOS). |
 | `@mc/ui` | Componentes web de Lit solo de presentación y los tokens de diseño. Sin estado de partida. |
 | `@mc/mod-sdk` | El esquema de los paquetes, el DSL y la herramienta `mc-pack` para los paquetes de la comunidad, publicado en npm. |
-| `@mc/sync-worker` | El Worker de Cloudflare: sincronización entre dispositivos, repeticiones compartidas, estadísticas globales y salas en vivo. |
+| `@mc/sync-worker` | El Worker de Cloudflare: sincronización entre dispositivos, cuentas, repeticiones compartidas, estadísticas globales y salas en vivo. |
+| `@mc/room-server` | Las mismas salas en vivo en un solo proceso de Node con SQLite, para [tu propio servidor](/es/online/self-hosting/). Se publica como imagen de Docker. |
 
 ## El motor
 
@@ -60,7 +61,9 @@ El juego en línea es opcional: el modo en solitario nunca abre una conexión.
 - **El Multijugador épico** une varias mesas, cada una con su anfitrión y su registro, mediante un coordinador. **Civil
   War competitivo** ejecuta dos equipos en un solo motor.
 
-El diseño completo es [Live game rooms](https://github.com/quincarter/marvel-champions-digital-game/blob/main/docs/live-game-rooms.md) (en inglés). Lo que viene está en
+El diseño completo es [Live game rooms](https://github.com/quincarter/marvel-champions-digital-game/blob/main/docs/live-game-rooms.md) (en inglés). Cuando el
+anfitrión se va, el dispositivo de otro jugador toma el relevo desde el mismo registro ([Host migration](https://github.com/quincarter/marvel-champions-digital-game/blob/main/docs/host-migration.md), en
+inglés). Lo que viene está en
 [Lo que viene en línea](/es/online/roadmap/).
 
 ## Dónde se ejecuta

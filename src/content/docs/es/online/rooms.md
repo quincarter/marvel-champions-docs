@@ -22,7 +22,7 @@ momento, con una marca de EN VIVO. Se ve con el mismo visor que las repeticiones
 - Cada jugador elige su héroe y su mazo, también mazos personalizados. El anfitrión comprueba todos los mazos al
   **empezar**.
 - El anfitrión elige juego estricto o **Control del anfitrión**, quién puede **Deshacer** y si la sala aparece en
-  **En vivo** para que cualquiera la vea.
+  **En vivo** para que cualquiera la vea. Esa lista se actualiza sola mientras la miras.
 - Todos tienen que usar la misma versión del juego. Si no, la sala dice quién tiene que actualizar. La versión web y las
   apps pueden ejecutar código distinto, así que abre la sala en el mismo tipo de versión que el anfitrión.
 
@@ -31,8 +31,27 @@ momento, con una marca de EN VIVO. Se ve con el mismo visor que las repeticiones
 - Cada jugador con asiento juega sus héroes desde su dispositivo. Una línea arriba dice de quién es el turno.
 - Puedes enviar **peticiones** al anfitrión, tomar o ceder el asiento de un jugador ausente, chatear durante la partida
   y usar **Mostrar mi mano a la mesa** para partidas de aprendizaje.
+- La sala de espera y el menú de pausa muestran el **ping** de cada jugador, para ver qué conexión va lenta.
 - Al recargar vuelves a tu sala. Si el anfitrión cierra la sala, los invitados conservan la partida como partida en
   solitario.
+
+## Cuando el anfitrión se va
+
+La partida sigue sin el anfitrión. Este puede elegir como **Coanfitriones** hasta a tres jugadores sentados, en orden.
+
+- **El anfitrión se desconecta:** la sala lo espera 60 segundos. Después, el primer coanfitrión conectado pasa a ser el
+  anfitrión. Si no hay ninguno, cualquier jugador sentado puede tomar el papel.
+- **El anfitrión tiene que irse:** **Ceder el papel de anfitrión** pasa la partida a un jugador sentado sin esperar.
+- El nuevo anfitrión necesita la misma versión del juego y los mismos mods. Un anfitrión que vuelve más tarde entra como
+  jugador.
+
+Funciona en salas estándar, épicas y competitivas del servidor oficial, pero aún no en
+[tu propio servidor](/es/online/self-hosting/#qué-saber-antes-de-jugar-en-uno).
+
+## Jugar una campaña juntos
+
+El anfitrión elige **Campaña** y una de las suyas, y cada jugador toma uno de sus héroes. Consulta
+[Campañas en línea](/es/play/campaigns/#campañas-en-línea).
 
 ## Multijugador épico y competitivo
 
@@ -50,7 +69,7 @@ jugó. Hay 49 logros multijugador por jugar juntos, épico, competitivo, ver par
 ## Cómo funciona una sala
 
 **El dispositivo del anfitrión ejecuta la única copia del motor de reglas** que decide algo. La sala, en el servidor
-del juego, ordena y reenvía el registro de la partida del anfitrión; espectadores y jugadores con asiento reproducen ese
+del juego (o en [el tuyo](/es/online/self-hosting/)), ordena y reenvía el registro de la partida del anfitrión; espectadores y jugadores con asiento reproducen ese
 registro. La jugada de un jugador con asiento es una propuesta: el motor del anfitrión la comprueba y el resultado
 llega a todos por el registro. Los detalles están en [Cómo funciona](/es/how-it-works/architecture/#salas-en-línea), y
 lo previsto en [Lo que viene en línea](/es/online/roadmap/).
