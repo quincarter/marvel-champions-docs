@@ -24,7 +24,7 @@ descargarla. La misma imagen está en dos sitios, así que usa el que prefieras:
 | Registro | Imagen |
 | --- | --- |
 | Registro de contenedores de GitHub (GHCR) | `ghcr.io/quincarter/mc-room-server` |
-| Docker Hub | `quincarter/mc-room-server` |
+| Docker Hub | `lquincarter/mc-room-server` |
 
 Los ejemplos de esta página usan GHCR. Para Docker Hub, cambia solo el nombre de la imagen. Las etiquetas son las mismas
 en los dos:

@@ -23,7 +23,7 @@ same image is in two places, so use whichever you like:
 | Registry | Image |
 | --- | --- |
 | GitHub's container registry (GHCR) | `ghcr.io/quincarter/mc-room-server` |
-| Docker Hub | `quincarter/mc-room-server` |
+| Docker Hub | `lquincarter/mc-room-server` |
 
 The examples on this page use GHCR. For Docker Hub, change only the image name. Both have the same tags:
 
