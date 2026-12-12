@@ -18,11 +18,15 @@ momento, con una marca de EN VIVO. Se ve con el mismo visor que las repeticiones
 ## Crear una sala o unirte
 
 - **Crear una sala** te da un código de 6 caracteres y un enlace para compartir. **Unirse** con el código o el enlace.
+- Una sala en [el servidor de otra persona](/es/online/self-hosting/#elegir-tu-servidor-en-el-juego) pide además la
+  contraseña de ese servidor, una vez por dispositivo. El enlace dice cuál es el servidor; si solo tienes el código,
+  elígelo antes en **Cambiar servidor**.
 - Elige tu **nombre en línea**, siéntate en un **asiento** de la sala de espera y **chatea**.
 - Cada jugador elige su héroe y su mazo, también mazos personalizados. El anfitrión comprueba todos los mazos al
   **empezar**.
 - El anfitrión elige juego estricto o **Control del anfitrión**, quién puede **Deshacer** y si la sala aparece en
-  **En vivo** para que cualquiera la vea. Esa lista se actualiza sola mientras la miras.
+  **En vivo** para que cualquiera la vea. Esa lista se actualiza sola mientras la miras y muestra cuántas
+  personas faltan en cada sala.
 - Todos tienen que usar la misma versión del juego. Si no, la sala dice quién tiene que actualizar. La versión web y las
   apps pueden ejecutar código distinto, así que abre la sala en el mismo tipo de versión que el anfitrión.
 

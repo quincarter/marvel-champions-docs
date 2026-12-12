@@ -17,10 +17,13 @@ LIVE marker. Watching uses the same viewer as replays.
 ## Host or join a room
 
 - **Host a room** to get a 6-character code and a link to share. **Join** with the code or the link.
+- A room on [someone's own server](/online/self-hosting/#choose-your-server-in-the-game) also needs that server's password,
+  once per device. The link names the server; with only the code, choose it under **Change server** first.
 - Set your **online name**, take a **seat** in the lobby, and **chat**.
 - Each player picks their own hero and deck, custom decks included. The host checks every deck at **Start**.
 - The host chooses **Strict** or **Host control** play, who may **Undo**, and whether the room is listed under
-  **Live now** for anyone to watch. That list updates by itself while you look at it.
+  **Live now** for anyone to watch. That list updates by itself while you look at it, and shows how many more players a
+  room is looking for.
 - Everyone must run the same version of the game. If you don't, the lobby says who needs to update. The web version and
   the apps can run different code, so open the room in the same kind of version as the host.
 

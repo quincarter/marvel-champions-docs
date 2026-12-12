@@ -1,6 +1,6 @@
 ---
 title: Tu propio servidor de salas
-description: Aloja tú mismo las salas en línea del juego con Docker - un archivo de Compose, docker run, HTTPS, opciones, actualizaciones y cuántas salas admite un servidor. Además, el plan para las partidas en red local.
+description: Aloja tú mismo las salas en línea del juego con Docker - un archivo de Compose, docker run, HTTPS, la contraseña, opciones, actualizaciones y cuántas salas admite un servidor. Además, el plan para las partidas en red local.
 sidebar:
   order: 3
 ---
@@ -12,6 +12,7 @@ grupo.
 - **Un servidor aloja muchas salas a la vez**, cada una con su código, sus jugadores, sus espectadores y su chat.
 - **Solo las salas pasan a tu servidor**: crearlas, unirse, ver partidas y **En vivo**. La sincronización en la nube, el
   envío de datos, las estadísticas globales y los enlaces de repeticiones siguen en el servidor oficial.
+- **Solo entra quien tiene su contraseña**, para crear salas, unirse o ver partidas.
 - El modo en solitario y sin conexión nunca depende de ningún servidor.
 
 Necesitas Docker y, para que entren amigos desde fuera de ese ordenador, un nombre de dominio.
@@ -50,6 +51,8 @@ services:
       - "127.0.0.1:8787:8787"
     environment:
       SERVER_NAME: "Mi servidor de salas"
+      # Lo que escriben los jugadores para usar el servidor, de 8 a 128 caracteres. Si no la pones, el servidor crea una.
+      # SERVER_PASSWORD: ""
     volumes:
       - room-data:/data
 
@@ -67,10 +70,13 @@ curl http://localhost:8787/health
 La respuesta muestra el nombre del servidor, su versión y cuántas salas y conexiones tiene:
 
 ```json
-{"ok":true,"server":"mc-room-server","name":"Mi servidor de salas","version":"1.7.0","protocol":1,"rooms":0,"sockets":0}
+{"ok":true,"server":"mc-room-server","name":"Mi servidor de salas","version":"1.7.0","protocol":1,"password":true,"rooms":0,"sockets":0}
 ```
 
-De momento solo llega a él este ordenador. El [paso siguiente](#abrirlo-a-los-jugadores-con-https) lo abre a los
+Esta comprobación es lo único que no pide contraseña. Para todo lo demás, los jugadores necesitan la que creó el servidor
+la primera vez que arrancó. `docker compose logs room-server` la muestra, o [elige la tuya](#la-contraseña).
+
+De momento solo llega al servidor este ordenador. El [paso siguiente](#abrirlo-a-los-jugadores-con-https) lo abre a los
 jugadores.
 
 ## O con docker run
@@ -85,6 +91,8 @@ docker run -d --name mc-room-server --restart unless-stopped \
   ghcr.io/quincarter/mc-room-server:latest
 ```
 
+`docker logs mc-room-server` muestra la contraseña que creó. Para elegir la tuya, añade `-e SERVER_PASSWORD="..."`.
+
 ## Abrirlo a los jugadores con HTTPS
 
 La versión web y las apps de móvil solo abren conexiones seguras, así que los jugadores necesitan una dirección
@@ -98,6 +106,8 @@ services:
     restart: unless-stopped
     environment:
       SERVER_NAME: "Mi servidor de salas"
+      # Lo que escriben los jugadores para usar el servidor, de 8 a 128 caracteres. Si no la pones, el servidor crea una.
+      # SERVER_PASSWORD: ""
       TRUST_PROXY: "true"
     volumes:
       - room-data:/data
@@ -137,16 +147,22 @@ como `127.0.0.1:8787:8787`.
 
 ## Elegir tu servidor en el juego
 
-1. Abre **Opciones › Más › Servidor de salas** y elige **Personalizado**.
-2. Escribe la dirección, por ejemplo `salas.ejemplo.com`, y pulsa **Comprobar**. El juego muestra el nombre y la versión
-   del servidor.
-3. Pulsa **Guardar**.
+1. Abre **Jugar en línea** y pulsa **Cambiar servidor**. También está en **Opciones › Más › Servidor de salas**.
+2. Elige **Personalizado**, escribe la dirección, por ejemplo `salas.ejemplo.com`, y pulsa **Comprobar**. El juego muestra
+   el nombre y la versión del servidor.
+3. Escribe la **Contraseña del servidor** y pulsa **Guardar**.
 
-Todos los que jueguen juntos hacen lo mismo, antes de abrir el enlace de una sala. El enlace todavía no dice en qué
-servidor está la sala ([#1456](https://github.com/quincarter/marvel-champions-digital-game/issues/1456)).
+Cada dispositivo pide la contraseña una sola vez. Guarda una clave que le da el servidor, no la contraseña.
 
-Tu servidor funciona por su cuenta. No se conecta al servidor oficial ni a los servidores de otras personas. Tus salas aparecen en **En vivo** solo para quienes usan tu servidor.
-**Oficial** te devuelve al servidor oficial con un toque.
+**Tus amigos pueden ahorrárselo con un enlace.** El enlace que copias en la sala de espera dice cuál es tu servidor, así
+que el juego les pide la contraseña y los lleva a la sala. Quien se une solo con el código elige antes el servidor.
+
+Tu servidor funciona por su cuenta. No se conecta al servidor oficial ni a los servidores de otras personas. Tus salas
+aparecen en **En vivo** solo para quienes usan tu servidor. Para ver las oficiales junto a las tuyas, pulsa **Ver también
+las oficiales**: cada sala lleva entonces una etiqueta, **Oficial** o **Autoalojado**. Al unirte a una sala oficial usas
+el servidor oficial solo para esa sala, y las que tú creas siguen en el tuyo.
+
+**Oficial**, en **Cambiar servidor**, te devuelve al servidor oficial.
 
 ## Opciones del servidor
 
@@ -155,6 +171,7 @@ Ponlas en `environment`, en el archivo de Compose, o con `-e` en `docker run`.
 | Variable | Por defecto | Qué hace |
 | --- | --- | --- |
 | `SERVER_NAME` | `Room server` | El nombre que el juego muestra para tu servidor. |
+| `SERVER_PASSWORD` | la crea el servidor | Lo que escriben los jugadores para usar tu servidor, de 8 a 128 caracteres ([más](#la-contraseña)). |
 | `TRUST_PROXY` | desactivado | Pon `true` detrás de tu propio proxy inverso (ver arriba). |
 | `ROOMS_PER_IP_PER_DAY` | `20` | Salas que puede crear una dirección de red en 24 horas. |
 | `ROOM_LOOKUPS_PER_IP_PER_HOUR` | `60` | Códigos de sala que puede consultar una dirección de red en una hora. Unirse con un código es una consulta. |
@@ -164,6 +181,8 @@ Ponlas en `environment`, en el archivo de Compose, o con `-e` en `docker run`.
 | `SEND_BUFFER_BYTES` | `268435456` (256 MiB) | Memoria para los mensajes que esperan a conexiones lentas, entre todas las salas. |
 | `ALLOWED_ORIGINS` | los sitios y apps del juego | Qué páginas web pueden usar el servidor. No lo cambies salvo que también alojes el juego. |
 | `PORT` | `8787` | El puerto dentro del contenedor. |
+| `ADMIN_PORT` | desactivado | Pon `8788` para abrir el [panel de administración](#ver-quién-está-conectado). |
+| `ADMIN_TRUST_PROXY` | desactivado | Pon `true` solo si un proxy inverso tuyo es la única entrada al panel de administración. |
 
 ### Ponle nombre a tu servidor
 
@@ -176,9 +195,31 @@ Ponlas en `environment`, en el archivo de Compose, o con `-e` en `docker run`.
 
 Vuelve a ejecutar `docker compose up -d` para aplicar un cambio.
 
+### La contraseña
+
+Todos los servidores tienen una contraseña. Sin ella nadie puede crear salas en el tuyo, unirse, ver partidas ni ver la
+lista.
+
+- **Si no pones `SERVER_PASSWORD`**, el servidor crea una la primera vez que arranca, la guarda y la muestra en el
+  registro: `docker compose logs room-server`.
+- **¿Eliges la tuya?** Si se puede llegar a tu servidor desde internet, que sea larga, por ejemplo cuatro o cinco
+  palabras. En un archivo de Compose, escribe `$` como `$$`.
+- **Para cambiarla**, cambia `SERVER_PASSWORD` y ejecuta `docker compose up -d`. A todos se les pide la nueva, también a
+  quienes están en plena partida. Sus salas y asientos los esperan.
+- **Diez contraseñas incorrectas en 15 minutos** hacen esperar a una dirección de red antes de volver a probar. Quienes
+  ya están dentro no lo notan.
+
+### Cuando todos cuentan como una sola dirección
+
+El servidor cuenta las contraseñas incorrectas y las salas por dirección de red. Algunas instalaciones ocultan de dónde
+viene una conexión, y entonces todos comparten esos límites: Docker Desktop en Windows y macOS, Docker sin root y un
+proxy inverso sin `TRUST_PROXY`. Docker Engine en Linux muestra las direcciones reales, igual que un proxy que las ve él
+mismo.
+
 ### Dónde están los datos
 
-El único volumen es `/data`. Contiene un archivo, `rooms.sqlite`, con las salas abiertas.
+El único volumen es `/data`. Contiene las salas abiertas (`rooms.sqlite`), la contraseña y la clave con la que entran los
+jugadores (`access.json`) y los usuarios del panel de administración (`admin.sqlite`).
 
 ### Muchas mesas en un mismo lugar
 
@@ -194,6 +235,34 @@ cuentan como la misma dirección de red. Sube los dos límites que cuentan por d
 ```
 
 El servidor no organiza torneos ni eliminatorias.
+
+## Ver quién está conectado
+
+El servidor tiene un panel de administración que muestra las salas abiertas, quién está en ellas, sus dispositivos, su
+ping y sus direcciones IP, y cuánto tiempo lleva en marcha el servidor. Está apagado hasta que le das un puerto. Añade
+estas líneas a tu archivo de Compose y deja como está el puerto de los jugadores:
+
+```yaml
+services:
+  room-server:
+    environment:
+      ADMIN_PORT: 8788
+    ports:
+      - "127.0.0.1:8788:8788"
+```
+
+Ejecuta `docker compose up -d` y abre `http://localhost:8788` en ese ordenador. El usuario es `admin`. El primer arranque
+muestra en el registro una contraseña de un solo uso (`docker compose logs room-server`), y el panel te pide que la
+cambies. Si la pierdes, esto crea otra:
+
+```sh
+docker compose exec room-server node room-server.mjs reset-admin
+```
+
+:::caution[No pongas el panel en internet]
+Los jugadores nunca lo necesitan. Para abrirlo desde otro ordenador, usa una VPN o un túnel SSH:
+`ssh -L 8788:localhost:8788 tu-servidor`.
+:::
 
 ## Actualizarlo
 
@@ -213,14 +282,18 @@ mismo comando. El volumen conserva las salas.
 
 ## Hacer una copia
 
-Una sala dura solo mientras alguien la usa, así que hay poco que perder. Si aun así quieres una copia, para antes el
-servidor:
+Las salas duran solo mientras alguien las usa, pero conviene guardar la contraseña y el acceso de los jugadores. Copia
+todo el volumen de datos con el servidor parado. `<proyecto>` es el nombre de la carpeta donde está tu archivo de Compose
+(`docker volume ls` lo muestra):
 
 ```sh
 docker compose stop room-server
-docker compose cp room-server:/data/rooms.sqlite ./rooms.sqlite
+docker run --rm -v <proyecto>_room-data:/data -v "$PWD/room-backup":/backup alpine cp -a /data/. /backup/
 docker compose start room-server
 ```
+
+Guarda la copia en privado, porque contiene la contraseña. Un servidor que arranca sin `access.json` vuelve a pedir la
+contraseña a todos, y crea una nueva si no pusiste ninguna.
 
 ## Qué saber antes de jugar en uno
 
