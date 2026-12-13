@@ -47,7 +47,7 @@ nothing in the game is lost.
 - **Without it, or on someone's own server:** press **Move to another device** in the Pause menu. It shows a code, a link and a
   QR code for the other device. They work once, for five minutes. Don't share them: anyone who has one can take your seat.
 
-Both devices need the same version of the game. If you are the host, your hero can move, but the game still runs on the
+Both devices need the same version of the game and the same mods. If you are the host, your hero can move, but the game still runs on the
 first device, so keep it open.
 
 ## When the host leaves
@@ -61,8 +61,8 @@ The game goes on without the host. The host can name up to three seated players 
 
 This works on the official server, but not yet on
 [your own server](/online/self-hosting/#what-to-know-before-you-play-on-one). It isn't ready for Epic rooms
-either: they have no co-hosts and no **Hand over hosting**, a table whose host disconnects may have to wait for them, and the
-whole game waits for the organizer.
+either: they have no co-hosts and no **Hand over hosting**, a table whose host disconnects may have to wait for them, and
+nobody can take over for the organizer.
 
 ## Play a campaign together
 

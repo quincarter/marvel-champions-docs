@@ -53,7 +53,7 @@ nada de la partida.
   enlace y un código QR para el otro dispositivo. Sirven una sola vez, durante cinco minutos. No los compartas: cualquiera
   que tenga uno puede quedarse con tu asiento.
 
-Los dos dispositivos necesitan la misma versión del juego. Si eres el anfitrión, tu héroe puede pasar, pero la partida sigue
+Los dos dispositivos necesitan la misma versión del juego y los mismos mods. Si eres el anfitrión, tu héroe puede pasar, pero la partida sigue
 funcionando en el primer dispositivo, así que mantenlo abierto.
 
 ## Cuando el anfitrión se va
@@ -70,7 +70,7 @@ La partida sigue sin el anfitrión. Este puede elegir como **Coanfitriones** has
 Funciona en el servidor oficial, pero aún no en
 [tu propio servidor](/es/online/self-hosting/#qué-saber-antes-de-jugar-en-uno). Tampoco está listo para las salas épicas: no
 tienen coanfitriones ni **Ceder el papel de anfitrión**, una mesa cuyo anfitrión se desconecta puede tener que esperarlo, y
-toda la partida espera al organizador.
+nadie puede tomar el papel del organizador.
 
 ## Jugar una campaña juntos
 
