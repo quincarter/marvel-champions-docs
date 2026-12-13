@@ -86,19 +86,24 @@ Esta comprobación es lo único que no pide contraseña.
 El mismo servidor en un solo comando, útil para una prueba rápida:
 
 ```sh
-docker run -d --name mc-room-server --restart unless-stopped \
-  -p 127.0.0.1:8787:8787 \
-  -p 127.0.0.1:8788:8788 \
-  -e ADMIN_PORT=8788 \
-  -v mc-room-data:/data \
-  ghcr.io/quincarter/mc-room-server:latest
+docker run -d --name mc-room-server --restart unless-stopped -p 127.0.0.1:8787:8787 -p 127.0.0.1:8788:8788 -e ADMIN_PORT=8788 -v mc-room-data:/data ghcr.io/quincarter/mc-room-server:latest
 ```
 
 `docker logs mc-room-server` muestra su registro, con la contraseña de un solo uso.
 
+Un contenedor creado así conserva sus puertos y variables. Para cambiar algo, elimínalo con `docker rm -f mc-room-server` y
+repite el comando con el cambio. El volumen conserva los datos.
+
 ## Configurarlo
 
-Abre `http://localhost:8788` en el mismo ordenador e inicia sesión como `admin` con la contraseña de un solo uso del
+Si el servidor está en otra máquina, como un NAS o una máquina en la nube, ejecuta antes esto en tu propio ordenador, con el
+nombre de tu servidor, y déjalo abierto. Trae el panel a tu ordenador sin ponerlo en la red:
+
+```sh
+ssh -L 8788:localhost:8788 tu-servidor
+```
+
+Abre `http://localhost:8788` e inicia sesión como `admin` con la contraseña de un solo uso del
 registro. La primera vez, el panel te guía por la configuración:
 
 1. **Cuenta:** tu propia contraseña para el panel, de 12 caracteres como mínimo.
@@ -120,9 +125,10 @@ Hasta ahora solo llega al servidor este ordenador. Lo que sigue depende de dónd
 
 1. En el archivo de Compose, cambia `"127.0.0.1:8787:8787"` por `"8787:8787"`. Deja como está la línea del panel de
    administración.
-2. Ejecuta `docker compose up -d`. Si el ordenador tiene un cortafuegos, deja pasar el puerto 8787.
+2. Ejecuta `docker compose up -d`. Si el ordenador tiene un cortafuegos, deja pasar el puerto 8787. Con `docker run`, vuelve
+   a crear el contenedor con `-p 8787:8787`.
 3. En el panel, elige **Solo gente de mi red de casa** y escribe la dirección del ordenador en tu red con el puerto, por
-   ejemplo `192.168.1.20:8787`.
+   ejemplo `http://192.168.1.20:8787`.
 
 Para esto los jugadores necesitan la **app de escritorio**. La versión web y las apps de móvil solo abren conexiones
 seguras, también en casa.
@@ -183,8 +189,9 @@ como `127.0.0.1:8787:8787`.
 ## Elegir tu servidor en el juego
 
 1. Abre **Jugar en línea** y pulsa **Cambiar servidor**. También está en **Opciones › Más › Servidor de salas**.
-2. Elige **Personalizado**, escribe la dirección, por ejemplo `salas.ejemplo.com`, y pulsa **Comprobar**. El juego muestra
-   el nombre y la versión del servidor.
+2. Elige **Personalizado**, escribe la dirección, por ejemplo `salas.ejemplo.com`, y pulsa **Comprobar**. Una dirección de
+   casa se escribe con `http://` delante y con el puerto, por ejemplo `http://192.168.1.20:8787`. El juego muestra el nombre
+   y la versión del servidor.
 3. Escribe la **Contraseña del servidor** y pulsa **Guardar**.
 
 Cada dispositivo pide la contraseña una sola vez. Guarda una clave que le da el servidor, no la contraseña.
@@ -214,7 +221,8 @@ el servidor oficial solo para esa sala, y las que tú creas siguen en el tuyo.
 
 El nombre del servidor, su dirección y la contraseña de los jugadores están en **Ajustes**, en el
 [panel de administración](#el-panel-de-administración). Todo lo demás son variables de entorno: en `environment`, en el
-archivo de Compose, o con `-e` en `docker run`. Vuelve a ejecutar `docker compose up -d` para aplicar un cambio.
+archivo de Compose, o con `-e` en `docker run`. Para aplicar un cambio, vuelve a ejecutar
+`docker compose up -d` o [vuelve a crear el contenedor](#o-con-docker-run).
 
 | Variable | Por defecto | Qué hace |
 | --- | --- | --- |
@@ -230,7 +238,7 @@ archivo de Compose, o con `-e` en `docker run`. Vuelve a ejecutar `docker compos
 | `SEND_BUFFER_BYTES` | `268435456` (256 MiB) | Memoria para los mensajes que esperan a conexiones lentas, entre todas las salas. |
 | `ALLOWED_ORIGINS` | los sitios y apps del juego | Qué páginas web pueden usar el servidor. No lo cambies salvo que también alojes el juego. |
 | `PORT` | `8787` | El puerto dentro del contenedor. |
-| `ADMIN_TRUST_PROXY` | desactivado | Pon `true` solo si un proxy inverso tuyo es la única entrada al panel de administración. |
+| `ADMIN_TRUST_PROXY` | desactivado | Pon `true` solo si un proxy inverso tuyo es la única entrada al panel de administración. El proxy tiene que pasar la cabecera `Host` del navegador, con su puerto (Caddy lo hace; nginx necesita `proxy_set_header Host $http_host`). |
 
 Un nombre o una contraseña puestos como variable tienen prioridad sobre los del panel. El panel los muestra entonces
 bloqueados y dice qué variable los fija.
@@ -323,6 +331,18 @@ docker compose stop room-server
 docker run --rm -v <proyecto>_room-data:/data -v "$PWD/room-backup":/backup alpine cp -a /data/. /backup/
 docker compose start room-server
 ```
+
+Para recuperar la copia, también en una máquina nueva después de su primer arranque, sustituye con ella el contenido del
+volumen:
+
+```sh
+docker compose stop room-server
+docker run --rm -v <proyecto>_room-data:/data -v "$PWD/room-backup":/backup alpine sh -c "rm -rf /data/* && cp -a /backup/. /data/"
+docker compose start room-server
+```
+
+Con `docker run`, el volumen es `mc-room-data`, y el servidor se para y se inicia con `docker stop mc-room-server` y
+`docker start mc-room-server`.
 
 Guarda la copia en privado, porque contiene la contraseña. Un servidor que arranca sin `access.json` vuelve a pedir la
 contraseña a todos, y crea una nueva si no pusiste ninguna.

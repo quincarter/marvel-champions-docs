@@ -82,19 +82,24 @@ This check is the one thing that needs no password.
 The same server as one command, handy for a quick try:
 
 ```sh
-docker run -d --name mc-room-server --restart unless-stopped \
-  -p 127.0.0.1:8787:8787 \
-  -p 127.0.0.1:8788:8788 \
-  -e ADMIN_PORT=8788 \
-  -v mc-room-data:/data \
-  ghcr.io/quincarter/mc-room-server:latest
+docker run -d --name mc-room-server --restart unless-stopped -p 127.0.0.1:8787:8787 -p 127.0.0.1:8788:8788 -e ADMIN_PORT=8788 -v mc-room-data:/data ghcr.io/quincarter/mc-room-server:latest
 ```
 
 `docker logs mc-room-server` shows its log, with the one-time password.
 
+A container made this way keeps its ports and variables. To change one, remove it with `docker rm -f mc-room-server` and
+run the command again with the change. The volume keeps the data.
+
 ## Set it up
 
-Open `http://localhost:8788` on the same computer and sign in as `admin` with the one-time password from the log. The
+If the server runs on another machine, such as a NAS or a cloud machine, first run this on your own computer, with your
+server's name, and leave it open. It brings the panel to your computer without putting it on the network:
+
+```sh
+ssh -L 8788:localhost:8788 your-server
+```
+
+Open `http://localhost:8788` and sign in as `admin` with the one-time password from the log. The
 first sign-in takes you through the setup:
 
 1. **Account:** your own password for the panel, at least 12 characters.
@@ -115,9 +120,10 @@ So far only this computer can reach the server. Where your players are decides w
 ### On your home network
 
 1. In the compose file, change `"127.0.0.1:8787:8787"` to `"8787:8787"`. Leave the admin panel's line as it is.
-2. Run `docker compose up -d`. If the computer has a firewall, let port 8787 in.
+2. Run `docker compose up -d`. If the computer has a firewall, let port 8787 in. With `docker run`, make the container
+   again with `-p 8787:8787`.
 3. In the panel, choose **Only people on my home network** and enter the computer's address on your network with the port,
-   such as `192.168.1.20:8787`.
+   such as `http://192.168.1.20:8787`.
 
 Players need the **desktop app** for this. The browser version and the phone apps only open secure connections, at home
 too.
@@ -176,8 +182,8 @@ directly, anyone can claim any address and get around the limits. That is why th
 ## Choose your server in the game
 
 1. Open **Play online** and press **Change server**. It is in **Settings › More › Room server** too.
-2. Choose **Custom**, type the address, such as `rooms.example.com`, and press **Check**. The game shows the server's
-   name and version.
+2. Choose **Custom**, type the address, such as `rooms.example.com`, and press **Check**. Type a home address with
+   `http://` in front and the port, such as `http://192.168.1.20:8787`. The game shows the server's name and version.
 3. Type the **Server password** and press **Save**.
 
 A device asks for the password once. It keeps a key the server gave it, not the password.
@@ -205,8 +211,8 @@ official server for that room only, and the rooms you host stay on yours.
 ## Settings
 
 The server's name, its address and the players' password are under **Settings** in the [admin panel](#the-admin-panel).
-Everything else is an environment variable: under `environment` in the compose file, or with `-e` in `docker run`. Run
-`docker compose up -d` again to apply a change.
+Everything else is an environment variable: under `environment` in the compose file, or with `-e` in `docker run`. To
+apply a change, run `docker compose up -d` again, or [make the container again](#or-with-docker-run).
 
 | Variable | Default | What it does |
 | --- | --- | --- |
@@ -222,7 +228,7 @@ Everything else is an environment variable: under `environment` in the compose f
 | `SEND_BUFFER_BYTES` | `268435456` (256 MiB) | Memory for messages waiting on slow connections, all rooms together. |
 | `ALLOWED_ORIGINS` | the game's sites and apps | Which web pages may use the server. Leave it alone unless you host the game too. |
 | `PORT` | `8787` | The port inside the container. |
-| `ADMIN_TRUST_PROXY` | off | Set `true` only if a reverse proxy of yours is the only way to the admin panel. |
+| `ADMIN_TRUST_PROXY` | off | Set `true` only if a reverse proxy of yours is the only way to the admin panel. The proxy has to pass on the browser's `Host` header, port included (Caddy does; nginx needs `proxy_set_header Host $http_host`). |
 
 A name or password set as a variable wins over the panel's. The panel then shows it as locked and names the variable.
 
@@ -312,6 +318,17 @@ docker compose stop room-server
 docker run --rm -v <project>_room-data:/data -v "$PWD/room-backup":/backup alpine cp -a /data/. /backup/
 docker compose start room-server
 ```
+
+To put the copy back, also on a new machine after the first start there, replace the volume's contents with it:
+
+```sh
+docker compose stop room-server
+docker run --rm -v <project>_room-data:/data -v "$PWD/room-backup":/backup alpine sh -c "rm -rf /data/* && cp -a /backup/. /data/"
+docker compose start room-server
+```
+
+With `docker run`, the volume is `mc-room-data`, and you stop and start the server with `docker stop mc-room-server` and
+`docker start mc-room-server`.
 
 Keep the copy private, since it holds the password. A server that starts without `access.json` asks everyone for the
 password again, and makes a new password if you didn't set one.

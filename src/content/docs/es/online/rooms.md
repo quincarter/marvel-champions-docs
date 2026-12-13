@@ -66,8 +66,8 @@ La partida sigue sin el anfitrión. Este puede elegir como **Coanfitriones** has
 - El nuevo anfitrión necesita la misma versión del juego y los mismos mods. Un anfitrión que vuelve más tarde entra como
   jugador.
 
-Funciona en salas estándar, épicas y competitivas del servidor oficial, pero aún no en
-[tu propio servidor](/es/online/self-hosting/#qué-saber-antes-de-jugar-en-uno).
+Funciona en salas estándar y competitivas del servidor oficial. Aún no funciona en las épicas, donde la partida espera a que
+vuelva su organizador, ni en [tu propio servidor](/es/online/self-hosting/#qué-saber-antes-de-jugar-en-uno).
 
 ## Jugar una campaña juntos
 

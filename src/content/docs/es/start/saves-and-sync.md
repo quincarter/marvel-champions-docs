@@ -95,4 +95,4 @@ Para proteger el servidor de sincronización de los scripts, las cuentas tienen 
   guardados y la sincronización con código de recuperación siguen funcionando.
 - **120 consultas por hora de la lista de dispositivos desde una misma dirección de red** (la lista de tus dispositivos
   en la página Cuenta). Si se superan, la lista indica que lo intentes más tarde.
-- **20 dispositivos por cuenta.** Para añadir otro, cierra la sesión de un dispositivo antiguo desde la página Cuenta.
+- **20 dispositivos por cuenta.** Al iniciar sesión en uno más, se cierra la del dispositivo que lleva más tiempo sin usarse.

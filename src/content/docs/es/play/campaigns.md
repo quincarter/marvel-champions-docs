@@ -25,7 +25,7 @@ Cada escenario tiene su propio desbloqueo. Jugar la campaña de una caja no abre
 Jugad una campaña juntos en una [sala en línea](/es/online/rooms/), cada uno en su dispositivo.
 
 - **Empezar:** el anfitrión crea una sala, elige **Campaña** y una de las suyas. Cada jugador toma uno de sus héroes, y el
-  anfitrión abre la preparación de cada escenario para la sala. El número de héroes es el mismo durante toda la campaña.
+  anfitrión abre el informe de cada escenario para la sala. El número de héroes es el mismo durante toda la campaña.
 - **Entre escenarios:** cada jugador responde a las preguntas de su héroe, edita su mazo y recoge sus recompensas. Todos
   ven las decisiones de grupo antes de que el anfitrión las cierre. El anfitrión puede responder por un jugador ausente.
 - **Otra noche:** cada jugador guarda una copia de la campaña. Cualquiera que tenga la más reciente puede abrir una sala

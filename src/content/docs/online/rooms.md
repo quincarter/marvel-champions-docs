@@ -59,8 +59,8 @@ The game goes on without the host. The host can name up to three seated players 
 - **The host has to go:** **Hand over hosting** passes the game to a seated player without the wait.
 - The new host needs the same version of the game and the same mods. A host who comes back later joins as a player.
 
-This works in Standard, Epic and Competitive rooms on the official server, but not yet on
-[your own server](/online/self-hosting/#what-to-know-before-you-play-on-one).
+This works in Standard and Competitive rooms on the official server. It doesn't yet in Epic rooms, where the game waits for
+its organizer to come back, or on [your own server](/online/self-hosting/#what-to-know-before-you-play-on-one).
 
 ## Play a campaign together
 
