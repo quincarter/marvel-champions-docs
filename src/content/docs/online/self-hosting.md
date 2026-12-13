@@ -1,65 +1,383 @@
 ---
-title: Self-hosting and LAN games
-description: Running your own room server with Docker, pointing the game at it, LAN games without the internet, and an always-on headless host. Planned, not yet released.
+title: Run your own room server
+description: Host the game's online rooms yourself with Docker - a compose file, docker run, the first-time setup, your home network or HTTPS, settings, the admin panel and updates. Plus the plan for LAN games.
 sidebar:
   order: 3
 ---
 
-:::caution[Planned]
-Nothing on this page is in a release yet. It describes the plan in the [#973](https://github.com/quincarter/marvel-champions-digital-game/issues/973) epic, and each section links its
-issue. This page changes as the work lands.
+Online rooms run on the game's official server unless you choose another one. You can run the same server yourself, on
+a home server, a NAS, a Raspberry Pi or a small cloud machine, and play with your group there.
+
+- **One server runs many rooms at the same time**, each with its own code, players, watchers and chat.
+- **Only rooms move to your server**: hosting, joining, watching and **Live now**. Cloud sync, sending saves, global
+  stats and replay links keep using the official server.
+- **Only people with its password get in**, to host, join or watch.
+- Single player and offline play never depend on any server.
+
+You need Docker. For friends outside your home, or anyone who plays in a browser or on a phone, you also need a domain name.
+
+## The image
+
+Every game release from v1.7.0 on publishes a Docker image. It is free, and you don't need an account to download it. The
+same image is in two places, so use whichever you like:
+
+| Registry | Image |
+| --- | --- |
+| GitHub's container registry (GHCR) | `ghcr.io/quincarter/mc-room-server` |
+| Docker Hub | `lquincarter/mc-room-server` |
+
+The examples on this page use GHCR. For Docker Hub, change only the image name. Both have the same tags:
+
+| Tag | What you get |
+| --- | --- |
+| `latest` | The newest full release of the game. |
+| `1.7.0` (a game version, without the `v`) | The server built from that release. It never changes to another version. |
+
+It runs on 64-bit Intel and AMD machines and on 64-bit ARM, such as a Raspberry Pi 4 or 5 with a 64-bit system.
+
+## Start it with Docker Compose
+
+This is the way to run it that we recommend: one file describes the server, and updating is one command. Save this as
+`docker-compose.yml`:
+
+```yaml
+services:
+  room-server:
+    image: ghcr.io/quincarter/mc-room-server:latest
+    restart: unless-stopped
+    ports:
+      # This computer only, until you let players in.
+      - "127.0.0.1:8787:8787"
+      # The admin panel. Keep it off the internet.
+      - "127.0.0.1:8788:8788"
+    environment:
+      ADMIN_PORT: 8788
+    volumes:
+      - room-data:/data
+
+volumes:
+  room-data:
+```
+
+Start it and read its log:
+
+```sh
+docker compose up -d
+docker compose logs room-server
+```
+
+The log has a one-time password for the admin panel, which you need in the [next step](#set-it-up).
+
+To check that the server answers, run `curl http://localhost:8787/health`. It shows the server's name, its version, and
+how many rooms and connections it has:
+
+```json
+{"ok":true,"server":"mc-room-server","name":"Room server","version":"1.7.0","protocol":1,"password":true,"rooms":0,"sockets":0}
+```
+
+This check is the one thing that needs no password.
+
+## Or with docker run
+
+The same server as one command, handy for a quick try:
+
+```sh
+docker run -d --name mc-room-server --restart unless-stopped -p 127.0.0.1:8787:8787 -p 127.0.0.1:8788:8788 -e ADMIN_PORT=8788 -v mc-room-data:/data ghcr.io/quincarter/mc-room-server:latest
+```
+
+`docker logs mc-room-server` shows its log, with the one-time password.
+
+A container made this way keeps its ports and variables. To change one, remove it with `docker rm -f mc-room-server` and
+run the command again with the change. The volume keeps the data.
+
+## Set it up
+
+If the server runs on another machine, such as a NAS or a cloud machine, first run this on your own computer, with your
+server's name, and leave it open. It brings the panel to your computer without putting it on the network:
+
+```sh
+ssh -L 8788:localhost:8788 your-server
+```
+
+Open `http://localhost:8788` and sign in as `admin` with the one-time password from the log. The
+first sign-in takes you through the setup:
+
+1. **Account:** your own password for the panel, at least 12 characters.
+2. **Name:** what players see when they add your server, up to 40 characters.
+3. **Network:** who will connect, **Friends over the internet** or **Only people on my home network**, and the address they
+   use. You can fill in the address later, once you have [let players in](#let-players-in).
+4. **Access:** the password players type. Keep the one the server made, or type your own.
+5. **Invite:** a message with the address and the password, ready to copy and send to your friends.
+
+After the first step you can press **Skip setup**. Everything is under **Settings** in the panel too, and changes there work
+at once. Until you have chosen your own password, every start of the server prints a new one-time password, and the one
+before it stops working.
+
+## Let players in
+
+So far only this computer can reach the server. Where your players are decides what comes next.
+
+### On your home network
+
+1. In the compose file, change `"127.0.0.1:8787:8787"` to `"8787:8787"`. Leave the admin panel's line as it is.
+2. Run `docker compose up -d`. If the computer has a firewall, let port 8787 in. With `docker run`, make the container
+   again with `-p 8787:8787`.
+3. In the panel, choose **Only people on my home network** and enter the computer's address on your network with the port,
+   such as `http://192.168.1.20:8787`.
+
+Players need the **desktop app** for this. The browser version and the phone apps only open secure connections, at home
+too.
+
+### Over the internet, with HTTPS
+
+The browser version and the phone apps need an `https://` address. A reverse proxy gives the server one. With [Caddy](https://caddyserver.com/), which gets the certificate for you, replace the
+compose file with this one and put a `Caddyfile` beside it, with your own domain name:
+
+```yaml title="docker-compose.yml"
+services:
+  room-server:
+    image: ghcr.io/quincarter/mc-room-server:latest
+    restart: unless-stopped
+    ports:
+      # The admin panel only. Caddy reaches the players' port by itself.
+      - "127.0.0.1:8788:8788"
+    environment:
+      ADMIN_PORT: 8788
+      TRUST_PROXY: "true"
+    volumes:
+      - room-data:/data
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy-data:/data
+
+volumes:
+  room-data:
+  caddy-data:
+```
+
+```txt title="Caddyfile"
+rooms.example.com {
+  reverse_proxy room-server:8787
+}
+```
+
+If you started with `docker run`, remove that container first with `docker rm -f mc-room-server`. To keep its data, write
+the `room-data` volume at the end of the compose file like this:
+
+```yaml
+volumes:
+  room-data:
+    external: true
+    name: mc-room-data
+  caddy-data:
+```
+
+Point the domain at the machine, open ports 80 and 443, and run `docker compose up -d` again. Check
+`https://rooms.example.com/health` in a browser. In the panel, choose **Friends over the internet** and enter
+`https://rooms.example.com`.
+
+Another reverse proxy or a Cloudflare Tunnel works too, as long as it passes WebSocket connections through and adds the player's
+address to the `X-Forwarded-For` header. Caddy does both by itself. nginx needs these lines:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+```
+
+:::caution[Keep the proxy the only way in]
+`TRUST_PROXY` makes the server believe the player addresses the proxy reports. If port 8787 can also be reached
+directly, anyone can claim any address and get around the limits. That is why this file does not publish port 8787. If your proxy runs outside Compose, publish the port as `127.0.0.1:8787:8787`.
 :::
 
-Today every online room runs on the game's official server, on Cloudflare. The plan is to let anyone run the same
-room server themselves, on a home server, a NAS, a Raspberry Pi or a computer on the same Wi-Fi.
+## Choose your server in the game
 
-## The portable room server ([#1393](https://github.com/quincarter/marvel-champions-digital-game/issues/1393))
+1. Open **Play online** and press **Change server**. It is in **Settings › More › Room server** too.
+2. Choose **Custom**, type the address, such as `rooms.example.com`, and press **Check**. Type a home address with
+   `http://` in front and the port, such as `http://192.168.1.20:8787`. The game shows the server's name and version.
+3. Type the **Server password** and press **Save**.
 
-The official room logic packaged as one program, `@mc/room-server`, that runs in Node or Bun with SQLite for storage
-and plain WebSockets. It speaks the same protocol as the official server, so the game can't tell them apart. It hosts
-many rooms, cleans up idle ones, and has health and admin endpoints (version, build, room count). It refuses a game
-build that doesn't match, the same way the official server does.
+A device asks for the password once. It keeps a key the server gave it, not the password.
 
-## Run it with Docker ([#1394](https://github.com/quincarter/marvel-champions-digital-game/issues/1394))
+On Android 17 or later, the app asks to use your local network when the address leads to a computer on your Wi-Fi. Allow
+it, or the phone can't reach the server from home.
 
-- A Docker image for amd64 and arm64 (Raspberry Pi included), published to GitHub's container registry with every
-  game release and tagged with the game's version, so a server always matches a game build.
-- A `docker-compose.yml` with a volume for storage and the port, so `docker compose up` gives you a working server.
-- A setup guide: run it, put it behind a reverse proxy for HTTPS, and back up the volume.
+**Friends can skip this with a link.** The join link you copy in the lobby names your server, and so does a game's watch
+link. The game asks whether to use the server, and for its password, and then opens the room or the game. Someone who joins
+with only the code chooses the server first.
 
-:::note
-Whoever runs a server can read the room logs on it: the games played there, the chat and the online names.
+A link to a server that a friend isn't using yet also makes it the one their rooms use, until they change it back on
+**Play online**. Opening a watch link in a computer's browser offers the desktop app first, because a server on a home
+network may only open there.
+
+Games on your server get no **Watch live** button on Discord, so your address doesn't end up on anyone's profile.
+
+Your server works on its own. It doesn't connect to the official server or to other people's servers. Your
+rooms appear under **Live now** only for players on your server. To see the official rooms beside yours, press
+**Official rooms too**: each room then has a badge, **Official** or **Self-hosted**. Joining an official room uses the
+official server for that room only, and the rooms you host stay on yours.
+
+**Official**, under **Change server**, takes you back.
+
+## Settings
+
+The server's name, its address and the players' password are under **Settings** in the [admin panel](#the-admin-panel).
+Everything else is an environment variable: under `environment` in the compose file, or with `-e` in `docker run`. To
+apply a change, run `docker compose up -d` again, or [make the container again](#or-with-docker-run).
+
+| Variable | Default | What it does |
+| --- | --- | --- |
+| `SERVER_NAME` | set in the panel | The name the game shows for your server. |
+| `SERVER_PASSWORD` | set in the panel | What players type to use your server, 8 to 128 characters ([more](#the-password)). |
+| `ADMIN_PORT` | off | The admin panel's port inside the container, `8788` in the files above. |
+| `TRUST_PROXY` | off | Set `true` behind your own reverse proxy (see above). |
+| `ROOMS_PER_IP_PER_DAY` | `20` | Rooms one network address may create in 24 hours. |
+| `ROOM_LOOKUPS_PER_IP_PER_HOUR` | `60` | Room codes one network address may look up in an hour. Joining by code is one lookup. |
+| `MAX_ROOM_PARTICIPANTS` | `25` | People one room holds, watchers included. |
+| `MAX_ROOM_MESSAGE_BYTES` | `65536` | The largest single room message. |
+| `MAX_ROOM_LOG_BYTES` | `8388608` (8 MiB) | The largest game one table holds. |
+| `SEND_BUFFER_BYTES` | `268435456` (256 MiB) | Memory for messages waiting on slow connections, all rooms together. |
+| `ALLOWED_ORIGINS` | the game's sites and apps | Which web pages may use the server. Leave it alone unless you host the game too. |
+| `PORT` | `8787` | The port inside the container. |
+| `ADMIN_TRUST_PROXY` | off | Set `true` only if a reverse proxy of yours is the only way to the admin panel. The proxy has to pass on the browser's `Host` header, port included (Caddy does; nginx needs `proxy_set_header Host $http_host`). |
+
+A name or password set as a variable wins over the panel's. The panel then shows it as locked and names the variable.
+
+### The password
+
+Every server has a password. Without it nobody can host, join, watch or list rooms on yours. The server makes one at its
+first start and keeps it.
+
+- **Choosing your own?** It needs at least 8 characters. If the internet can reach your server, take a long one, such as
+  four or five words.
+- **To change it**, open **Settings** in the panel. Everyone is asked for the new one, also players in the middle of a game.
+  Their rooms and seats wait for them.
+- **Ten wrong passwords in 15 minutes** make a network address wait before it can try again. Players who are already in
+  don't notice.
+- **Without the panel**, set `SERVER_PASSWORD`, or leave it out and read the one the server made in its log. In a compose
+  file, write a `$` as `$$`.
+
+### When everyone counts as one address
+
+The server counts wrong passwords and rooms by network address. Some setups hide where a connection came from, so
+everyone shares those limits: Docker Desktop on Windows and macOS, rootless Docker, and a reverse proxy without
+`TRUST_PROXY`. Docker Engine on Linux shows the real addresses, and so does a proxy that sees them itself.
+
+### Where the data is
+
+The only volume is `/data`. It holds the open rooms (`rooms.sqlite`), the password and the key behind every player's
+sign-in (`access.json`), the server's name and address (`settings.json`), and the admin panel's users (`admin.sqlite`).
+
+### Many tables in one place
+
+A game night, a club or a tournament usually shares one internet connection, so every player counts as the same network
+address. Add these two lines to raise the limits that count by address:
+
+```yaml
+    environment:
+      ROOMS_PER_IP_PER_DAY: "200"
+      ROOM_LOOKUPS_PER_IP_PER_HOUR: "1000"
+```
+
+The server doesn't run tournaments or brackets itself.
+
+## The admin panel
+
+The panel is there when `ADMIN_PORT` is set, as in the files above. It speaks English and Spanish.
+
+- **Overview**, **People** and **Rooms** show the open rooms, who is in them, their devices, pings and IP addresses, and how
+  long the server has been running.
+- **Settings** has the server's name, how players reach it, their password, and the message to send them.
+
+If you lose your own password, this prints a new one-time password for `admin`:
+
+```sh
+docker compose exec room-server node room-server.mjs reset-admin
+```
+
+With `docker run`, it is `docker exec mc-room-server node room-server.mjs reset-admin`.
+
+:::caution[Keep the panel off the internet]
+Players never need it. To open it from another computer, use the SSH tunnel from [the setup](#set-it-up), not a wider port.
 :::
 
-## Point the game at your server ([#1395](https://github.com/quincarter/marvel-champions-digital-game/issues/1395))
+## Update it
 
-**Settings › Online › Server** chooses the official server (the default) or a custom address. The game checks the
-address before saving it and shows the server's name, version and build. Hosting, joining, watching and **Live now**
-then all use that server. Rooms there are listed only on that server. One tap goes back to the official server, and
-single player and offline play never depend on it.
+```sh
+docker compose pull
+docker compose up -d
+```
 
-Self-hosted servers won't check accounts at first; moving your seat to another device there uses a claim code
-([#886](https://github.com/quincarter/marvel-champions-digital-game/issues/886)).
+Rooms that are open stay open: players reconnect when the server is back.
 
-## LAN games ([#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956))
+A room's players all need the host's version of the game. If your group updates together, `latest` is fine. If not, use
+your group's version as the tag (`mc-room-server:1.7.0`) and change it when you all update. The game warns you when the
+server's version differs from yours.
 
-A LAN room is that same server running inside the desktop app, on the host's computer, so friends on the same network
-can play with no internet at all.
+With `docker run`, pull the new image, remove the old container with `docker rm -f mc-room-server`, and run the same
+command again. The volume keeps the rooms.
 
-- **Windows, macOS and Linux** apps host LAN games and find them automatically: a **LAN games** list shows every room
-  on the network, live, with no setup.
-- **Android** finds and joins LAN games.
-- **Web and iOS** join by typing the host's address where the platform allows. Browsers can't discover devices on the
-  network, and a secure web page can't open a plain connection to a local address, so this is limited at first.
-- Others join from the list, a code or a QR code.
+## Back it up
 
-If the host leaves a LAN game, the room goes with them; at first everyone keeps playing their own copy as a
-single-player game.
+Rooms last only while people use them, but the password and everyone's sign-in are worth keeping. Copy the whole data
+volume while the server is stopped. Run this in the folder your compose file is in:
 
-## An always-on headless host ([#1396](https://github.com/quincarter/marvel-champions-digital-game/issues/1396))
+```sh
+docker compose stop room-server
+docker run --rm --volumes-from "$(docker compose ps -aq room-server)" -v "${PWD}/room-backup:/backup" alpine cp -a /data/. /backup/
+docker compose start room-server
+```
 
-On a self-hosted server, the server itself can run the rules engine and be the room's host, so every player is just a
-seat and the game keeps going when anyone's phone locks or drops. The game moves onto the server with host migration
-([#884](https://github.com/quincarter/marvel-champions-digital-game/issues/884)). This can't run on the official server: the engine doesn't fit Cloudflare's free plan.
+To put the copy back, run this in the same folder. It replaces everything the server has now. On a new machine, copy
+`room-backup` beside the compose file and start the server once first. If that file has `external: true`, run
+`docker volume create mc-room-data` before you start it. If the copy is missing, the command stops and deletes
+nothing.
 
-It is also what lets Civil War Competitive hide everything from everyone, host included ([#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924)).
+```sh
+docker compose stop room-server
+docker run --rm --volumes-from "$(docker compose ps -aq room-server)" -v "${PWD}/room-backup:/backup" alpine sh -c "ls /backup/* && rm -rf /data/* && cp -a /backup/. /data/ && chown -R 1000:1000 /data"
+docker compose start room-server
+```
+
+With `docker run`, write `--volumes-from mc-room-server` in both commands, and stop and start the server with
+`docker stop mc-room-server` and `docker start mc-room-server`.
+
+Keep the copy private, since it holds the password. A server that starts without `access.json` asks everyone for the
+password again, and makes a new password if you didn't set one.
+
+## What to know before you play on one
+
+- **The owner can read the rooms.** Whoever runs a server can read the games played there, the chat and the online
+  names. Play on a server run by someone you trust.
+- **No change of host yet.** On the official server, another player takes over when the host leaves. On your own server
+  the game waits for the host to come back. If the host closes the room, each player keeps the game as a single-player
+  save.
+- **Accounts aren't checked there.** Signing in and cloud sync stay with the official server.
+
+## LAN games (planned)
+
+You can already play at home with [a server on your network](#on-your-home-network). What comes next needs no Docker.
+Planned in [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956): the Windows, macOS and Linux apps run this same server on the host's computer, so friends on the
+same network can play with no internet at all.
+
+- Desktop apps host LAN games and find them automatically. Android finds and joins them.
+- The web and iOS versions join by address where the platform allows. Browsers can't discover devices on the network, and
+  a secure page can't open a plain connection to a local address, so this is limited at first.
+- If the host leaves, the room goes with them, and everyone keeps their own copy as a single-player game.
+
+## An always-on host (planned)
+
+Planned in [#1396](https://github.com/quincarter/marvel-champions-digital-game/issues/1396): your server runs the rules engine and hosts the game itself, so every player is just a seat and the
+game goes on when anyone's phone locks. It is also what would let Civil War Competitive hide everything from everyone,
+host included ([#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924)). The official server can't do this: the engine doesn't fit Cloudflare's free plan.

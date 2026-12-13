@@ -8,7 +8,7 @@ sidebar:
 
 The game isn't on Google Play. Every release has an Android app, an `.apk` file you download and install yourself,
 which Android calls installing from an **unknown source**. It is free, it needs no account, and it works on phones and
-tablets running **Android 7.0 or later**.
+tablets running **Android 8.0 or later**.
 
 If you'd rather not, the game also plays in Chrome: open
 [the game's site](https://marvel.champions-digital-game.com/) and choose **Add to Home screen** from the menu. The app

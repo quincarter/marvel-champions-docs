@@ -16,7 +16,8 @@ every platform. Every pack in it is reviewed and played before it is published, 
 - The store keeps the last catalog it saw, so installed packs work offline.
 - A pack that needs a newer version of the game, or fails its checks, is skipped, and the store says why.
 
-Installed packs are not part of an export and are not synced. On a new device, install them again from the store.
+Installed packs are not synced. An export only lists them, and importing it on another device offers to install the missing
+ones again.
 
 ## Asking for a mod
 
