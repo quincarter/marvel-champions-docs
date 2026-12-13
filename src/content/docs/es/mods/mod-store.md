@@ -18,7 +18,8 @@ de quien lo creó.
 - Un paquete que necesita una versión más reciente del juego, o que no pasa sus comprobaciones, se omite, y la tienda
   dice por qué.
 
-Los paquetes instalados no se exportan ni se sincronizan. En un dispositivo nuevo, vuelve a instalarlos desde la tienda.
+Los paquetes instalados no se sincronizan. Una exportación solo los enumera, y al importarla en otro dispositivo el juego
+ofrece volver a instalar los que faltan.
 
 ## Pedir un mod
 

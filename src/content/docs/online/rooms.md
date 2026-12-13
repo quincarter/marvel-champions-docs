@@ -55,7 +55,7 @@ first device, so keep it open.
 The game goes on without the host. The host can name up to three seated players as **Co-hosts**, in order.
 
 - **The host disconnects:** the room waits 60 seconds for them. Then the first co-host who is connected becomes the host.
-  With no co-host there, any seated player can take over.
+  With no co-host there, any seated player can take over. In a Competitive room, the host's teammates come first.
 - **The host has to go:** **Hand over hosting** passes the game to a seated player without the wait.
 - The new host needs the same version of the game and the same mods. A host who comes back later joins as a player.
 

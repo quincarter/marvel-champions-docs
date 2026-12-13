@@ -61,7 +61,8 @@ funcionando en el primer dispositivo, así que mantenlo abierto.
 La partida sigue sin el anfitrión. Este puede elegir como **Coanfitriones** hasta a tres jugadores sentados, en orden.
 
 - **El anfitrión se desconecta:** la sala lo espera 60 segundos. Después, el primer coanfitrión conectado pasa a ser el
-  anfitrión. Si no hay ninguno, cualquier jugador sentado puede tomar el papel.
+  anfitrión. Si no hay ninguno, cualquier jugador sentado puede tomar el papel. En una sala competitiva, primero
+  van los compañeros de equipo del anfitrión.
 - **El anfitrión tiene que irse:** **Ceder el papel de anfitrión** pasa la partida a un jugador sentado sin esperar.
 - El nuevo anfitrión necesita la misma versión del juego y los mismos mods. Un anfitrión que vuelve más tarde entra como
   jugador.

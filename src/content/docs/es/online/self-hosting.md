@@ -190,7 +190,17 @@ Apunta el dominio a la máquina, abre los puertos 80 y 443 y vuelve a ejecutar `
 
 Otro proxy inverso o un túnel de Cloudflare también sirven, siempre que dejen pasar las conexiones WebSocket y añadan la
 dirección del jugador a la cabecera `X-Forwarded-For`. Caddy hace las dos cosas por su cuenta. nginx necesita
-`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`.
+estas líneas:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+```
 
 :::caution[Que el proxy sea la única entrada]
 Con `TRUST_PROXY`, el servidor se fía de las direcciones de los jugadores que le indica el proxy. Si también se puede
@@ -345,7 +355,8 @@ docker compose start room-server
 ```
 
 Para recuperar la copia, ejecuta esto en la misma carpeta. Sustituye todo lo que el servidor tiene ahora. En una máquina
-nueva, copia antes `room-backup` junto al archivo de Compose e inicia el servidor una vez. Si falta la copia, el comando se
+nueva, copia antes `room-backup` junto al archivo de Compose e inicia el servidor una vez. Si ese archivo tiene
+`external: true`, ejecuta `docker volume create mc-room-data` antes de iniciarlo. Si falta la copia, el comando se
 detiene y no borra nada.
 
 ```sh

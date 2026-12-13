@@ -184,8 +184,17 @@ Point the domain at the machine, open ports 80 and 443, and run `docker compose 
 `https://rooms.example.com`.
 
 Another reverse proxy or a Cloudflare Tunnel works too, as long as it passes WebSocket connections through and adds the player's
-address to the `X-Forwarded-For` header. Caddy does both by itself. nginx needs
-`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`.
+address to the `X-Forwarded-For` header. Caddy does both by itself. nginx needs these lines:
+
+```nginx
+location / {
+    proxy_pass http://127.0.0.1:8787;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+}
+```
 
 :::caution[Keep the proxy the only way in]
 `TRUST_PROXY` makes the server believe the player addresses the proxy reports. If port 8787 can also be reached
@@ -331,7 +340,8 @@ docker compose start room-server
 ```
 
 To put the copy back, run this in the same folder. It replaces everything the server has now. On a new machine, copy
-`room-backup` beside the compose file and start the server once first. If the copy is missing, the command stops and deletes
+`room-backup` beside the compose file and start the server once first. If that file has `external: true`, run
+`docker volume create mc-room-data` before you start it. If the copy is missing, the command stops and deletes
 nothing.
 
 ```sh
