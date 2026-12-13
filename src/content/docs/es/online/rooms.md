@@ -15,6 +15,10 @@ estadísticas globales y ver partidas en directo.
 Abre el enlace para ver una partida, o el botón para verla en vivo de su tarjeta de Discord, y sigue cada jugada en el
 momento, con una marca de EN VIVO. Se ve con el mismo visor que las repeticiones.
 
+Una partida en [el servidor de otra persona](/es/online/self-hosting/#elegir-tu-servidor-en-el-juego) funciona igual: su
+enlace dice cuál es el servidor, y el juego pide la contraseña de ese servidor antes de abrirla. Esas partidas no tienen
+botón en Discord.
+
 ## Crear una sala o unirte
 
 - **Crear una sala** te da un código de 6 caracteres y un enlace para compartir. **Unirse** con el código o el enlace.
@@ -38,6 +42,19 @@ momento, con una marca de EN VIVO. Se ve con el mismo visor que las repeticiones
 - La sala de espera y el menú de pausa muestran el **ping** de cada jugador, para ver qué conexión va lenta.
 - Al recargar vuelves a tu sala. Si el anfitrión cierra la sala, los invitados conservan la partida como partida en
   solitario.
+
+## Pasar a otro dispositivo
+
+Puedes seguir desde tu teléfono, tableta u ordenador en plena partida. El dispositivo anterior pasa a mirar, y no se pierde
+nada de la partida.
+
+- **Con la sincronización en la nube activada:** abre **Jugar en línea** en el otro dispositivo y pulsa **Continuar aquí**.
+- **Sin ella, o en el servidor de otra persona:** pulsa **Pasar a otro dispositivo** en el menú de pausa. Muestra un código, un
+  enlace y un código QR para el otro dispositivo. Sirven una sola vez, durante cinco minutos. No los compartas: cualquiera
+  que tenga uno puede quedarse con tu asiento.
+
+Los dos dispositivos necesitan la misma versión del juego. Si eres el anfitrión, tu héroe puede pasar, pero la partida sigue
+funcionando en el primer dispositivo, así que mantenlo abierto.
 
 ## Cuando el anfitrión se va
 

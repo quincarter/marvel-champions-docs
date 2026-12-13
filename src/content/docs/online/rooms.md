@@ -14,6 +14,9 @@ devices, sending saves to another device, sharing anonymous results to the globa
 Open a game's watch link, or the **Watch live** button on its Discord card, to follow every move as it happens, with a
 LIVE marker. Watching uses the same viewer as replays.
 
+A game on [someone's own server](/online/self-hosting/#choose-your-server-in-the-game) works the same way: its link names
+the server, and the game asks for that server's password before it opens. Those games have no button on Discord.
+
 ## Host or join a room
 
 - **Host a room** to get a 6-character code and a link to share. **Join** with the code or the link.
@@ -34,6 +37,18 @@ LIVE marker. Watching uses the same viewer as replays.
   **Show my hand** for teaching games.
 - The lobby and the Pause menu show each player's **ping**, so you can see whose connection is slow.
 - A reload puts you back in your room. If the host closes the room, guests keep the game as a single-player save.
+
+## Move to another device
+
+You can carry on from your phone, tablet or computer in the middle of a game. The old device switches to watching, and
+nothing in the game is lost.
+
+- **With cloud sync on:** open **Play online** on the other device and press **Continue here**.
+- **Without it, or on someone's own server:** press **Move to another device** in the Pause menu. It shows a code, a link and a
+  QR code for the other device. They work once, for five minutes. Don't share them: anyone who has one can take your seat.
+
+Both devices need the same version of the game. If you are the host, your hero can move, but the game still runs on the
+first device, so keep it open.
 
 ## When the host leaves
 

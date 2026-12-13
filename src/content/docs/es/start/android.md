@@ -8,7 +8,7 @@ sidebar:
 
 El juego no está en Google Play. Cada versión trae una app para Android, un archivo `.apk` que descargas e instalas
 tú mismo, lo que Android llama instalar desde un **origen desconocido**. Es gratis, no necesita cuenta y funciona en
-teléfonos y tabletas con **Android 7.0 o posterior**.
+teléfonos y tabletas con **Android 8.0 o posterior**.
 
 Si prefieres no hacerlo, el juego también funciona en Chrome: abre
 [la web del juego](https://marvel.champions-digital-game.com/) y elige **Añadir a pantalla de inicio** en el menú. Pero

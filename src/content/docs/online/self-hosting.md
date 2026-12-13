@@ -1,6 +1,6 @@
 ---
 title: Run your own room server
-description: Host the game's online rooms yourself with Docker - a compose file, docker run, HTTPS, the password, settings, updates, and how many rooms one server holds. Plus the plan for LAN games.
+description: Host the game's online rooms yourself with Docker - a compose file, docker run, the first-time setup, your home network or HTTPS, settings, the admin panel and updates. Plus the plan for LAN games.
 sidebar:
   order: 3
 ---
@@ -14,7 +14,7 @@ a home server, a NAS, a Raspberry Pi or a small cloud machine, and play with you
 - **Only people with its password get in**, to host, join or watch.
 - Single player and offline play never depend on any server.
 
-You need Docker, and for friends outside that computer, a domain name.
+You need Docker. For friends outside your home, or anyone who plays in a browser or on a phone, you also need a domain name.
 
 ## The image
 
@@ -37,7 +37,7 @@ It runs on 64-bit Intel and AMD machines and on 64-bit ARM, such as a Raspberry 
 
 ## Start it with Docker Compose
 
-This is the way to run it that we recommend: your settings stay in one file, and updating is one command. Save this as
+This is the way to run it that we recommend: one file describes the server, and updating is one command. Save this as
 `docker-compose.yml`:
 
 ```yaml
@@ -46,11 +46,12 @@ services:
     image: ghcr.io/quincarter/mc-room-server:latest
     restart: unless-stopped
     ports:
+      # This computer only, until you let players in.
       - "127.0.0.1:8787:8787"
+      # The admin panel. Keep it off the internet.
+      - "127.0.0.1:8788:8788"
     environment:
-      SERVER_NAME: "My room server"
-      # What players type to use this server, 8 to 128 characters. Left out, the server makes one.
-      # SERVER_PASSWORD: ""
+      ADMIN_PORT: 8788
     volumes:
       - room-data:/data
 
@@ -58,23 +59,23 @@ volumes:
   room-data:
 ```
 
-Start it, then check that it answers:
+Start it and read its log:
 
 ```sh
 docker compose up -d
-curl http://localhost:8787/health
+docker compose logs room-server
 ```
 
-The answer shows the server's name, its version, and how many rooms and connections it has:
+The log has a one-time password for the admin panel, which you need in the [next step](#set-it-up).
+
+To check that the server answers, run `curl http://localhost:8787/health`. It shows the server's name, its version, and
+how many rooms and connections it has:
 
 ```json
-{"ok":true,"server":"mc-room-server","name":"My room server","version":"1.7.0","protocol":1,"password":true,"rooms":0,"sockets":0}
+{"ok":true,"server":"mc-room-server","name":"Room server","version":"1.7.0","protocol":1,"password":true,"rooms":0,"sockets":0}
 ```
 
-This check is the one thing that needs no password. For everything else, players need the one the server made at its
-first start. `docker compose logs room-server` shows it, or [choose your own](#the-password).
-
-For now only this computer can reach the server. The [next step](#let-players-in-over-https) opens it to players.
+This check is the one thing that needs no password.
 
 ## Or with docker run
 
@@ -83,17 +84,47 @@ The same server as one command, handy for a quick try:
 ```sh
 docker run -d --name mc-room-server --restart unless-stopped \
   -p 127.0.0.1:8787:8787 \
-  -e SERVER_NAME="My room server" \
+  -p 127.0.0.1:8788:8788 \
+  -e ADMIN_PORT=8788 \
   -v mc-room-data:/data \
   ghcr.io/quincarter/mc-room-server:latest
 ```
 
-`docker logs mc-room-server` shows the password it made. To choose your own, add `-e SERVER_PASSWORD="..."`.
+`docker logs mc-room-server` shows its log, with the one-time password.
 
-## Let players in over HTTPS
+## Set it up
 
-The browser version and the phone apps only open secure connections, so players need an `https://` address. A reverse
-proxy gives the server one. With [Caddy](https://caddyserver.com/), which gets the certificate for you, replace the
+Open `http://localhost:8788` on the same computer and sign in as `admin` with the one-time password from the log. The
+first sign-in takes you through the setup:
+
+1. **Account:** your own password for the panel, at least 12 characters.
+2. **Name:** what players see when they add your server, up to 40 characters.
+3. **Network:** who will connect, **Friends over the internet** or **Only people on my home network**, and the address they
+   use. You can fill in the address later, once you have [let players in](#let-players-in).
+4. **Access:** the password players type. Keep the one the server made, or type your own.
+5. **Invite:** a message with the address and the password, ready to copy and send to your friends.
+
+After the first step you can press **Skip setup**. Everything is under **Settings** in the panel too, and changes there work
+at once. Until you have chosen your own password, every start of the server prints a new one-time password, and the one
+before it stops working.
+
+## Let players in
+
+So far only this computer can reach the server. Where your players are decides what comes next.
+
+### On your home network
+
+1. In the compose file, change `"127.0.0.1:8787:8787"` to `"8787:8787"`. Leave the admin panel's line as it is.
+2. Run `docker compose up -d`. If the computer has a firewall, let port 8787 in.
+3. In the panel, choose **Only people on my home network** and enter the computer's address on your network with the port,
+   such as `192.168.1.20:8787`.
+
+Players need the **desktop app** for this. The browser version and the phone apps only open secure connections, at home
+too.
+
+### Over the internet, with HTTPS
+
+The browser version and the phone apps need an `https://` address. A reverse proxy gives the server one. With [Caddy](https://caddyserver.com/), which gets the certificate for you, replace the
 compose file with this one and put a `Caddyfile` beside it, with your own domain name:
 
 ```yaml title="docker-compose.yml"
@@ -101,10 +132,11 @@ services:
   room-server:
     image: ghcr.io/quincarter/mc-room-server:latest
     restart: unless-stopped
+    ports:
+      # The admin panel only. Caddy reaches the players' port by itself.
+      - "127.0.0.1:8788:8788"
     environment:
-      SERVER_NAME: "My room server"
-      # What players type to use this server, 8 to 128 characters. Left out, the server makes one.
-      # SERVER_PASSWORD: ""
+      ADMIN_PORT: 8788
       TRUST_PROXY: "true"
     volumes:
       - room-data:/data
@@ -131,14 +163,14 @@ rooms.example.com {
 ```
 
 Point the domain at the machine, open ports 80 and 443, and run `docker compose up -d` again. Check
-`https://rooms.example.com/health` in a browser.
+`https://rooms.example.com/health` in a browser. In the panel, choose **Friends over the internet** and enter
+`https://rooms.example.com`.
 
 Another reverse proxy or a Cloudflare Tunnel works too, as long as it passes WebSocket connections through.
 
 :::caution[Keep the proxy the only way in]
 `TRUST_PROXY` makes the server believe the player addresses the proxy reports. If port 8787 can also be reached
-directly, anyone can claim any address and get around the limits. That is why the room server publishes no port in this
-file. If your proxy runs outside Compose, publish the port as `127.0.0.1:8787:8787`.
+directly, anyone can claim any address and get around the limits. That is why this file does not publish port 8787. If your proxy runs outside Compose, publish the port as `127.0.0.1:8787:8787`.
 :::
 
 ## Choose your server in the game
@@ -150,8 +182,18 @@ file. If your proxy runs outside Compose, publish the port as `127.0.0.1:8787:87
 
 A device asks for the password once. It keeps a key the server gave it, not the password.
 
-**Friends can skip this with a join link.** The link you copy in the lobby names your server, so the game asks them for
-its password and takes them to the room. Someone who joins with only the code chooses the server first.
+On Android 17 or later, the app asks to use your local network when the address leads to a computer on your Wi-Fi. Allow
+it, or the phone can't reach the server from home.
+
+**Friends can skip this with a link.** The join link you copy in the lobby names your server, and so does a game's watch
+link. The game asks whether to use the server, and for its password, and then opens the room or the game. Someone who joins
+with only the code chooses the server first.
+
+A link to a server that a friend isn't using yet also makes it the one their rooms use, until they change it back on
+**Play online**. Opening a watch link in a computer's browser offers the desktop app first, because a server on a home
+network may only open there.
+
+Games on your server get no **Watch live** button on Discord, so your address doesn't end up on anyone's profile.
 
 Your server works on its own. It doesn't connect to the official server or to other people's servers. Your
 rooms appear under **Live now** only for players on your server. To see the official rooms beside yours, press
@@ -162,12 +204,15 @@ official server for that room only, and the rooms you host stay on yours.
 
 ## Settings
 
-Set these under `environment` in the compose file, or with `-e` in `docker run`.
+The server's name, its address and the players' password are under **Settings** in the [admin panel](#the-admin-panel).
+Everything else is an environment variable: under `environment` in the compose file, or with `-e` in `docker run`. Run
+`docker compose up -d` again to apply a change.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `SERVER_NAME` | `Room server` | The name the game shows for your server. |
-| `SERVER_PASSWORD` | made by the server | What players type to use your server, 8 to 128 characters ([more](#the-password)). |
+| `SERVER_NAME` | set in the panel | The name the game shows for your server. |
+| `SERVER_PASSWORD` | set in the panel | What players type to use your server, 8 to 128 characters ([more](#the-password)). |
+| `ADMIN_PORT` | off | The admin panel's port inside the container, `8788` in the files above. |
 | `TRUST_PROXY` | off | Set `true` behind your own reverse proxy (see above). |
 | `ROOMS_PER_IP_PER_DAY` | `20` | Rooms one network address may create in 24 hours. |
 | `ROOM_LOOKUPS_PER_IP_PER_HOUR` | `60` | Room codes one network address may look up in an hour. Joining by code is one lookup. |
@@ -177,32 +222,23 @@ Set these under `environment` in the compose file, or with `-e` in `docker run`.
 | `SEND_BUFFER_BYTES` | `268435456` (256 MiB) | Memory for messages waiting on slow connections, all rooms together. |
 | `ALLOWED_ORIGINS` | the game's sites and apps | Which web pages may use the server. Leave it alone unless you host the game too. |
 | `PORT` | `8787` | The port inside the container. |
-| `ADMIN_PORT` | off | Set `8788` to open the [admin panel](#see-who-is-on-it). |
 | `ADMIN_TRUST_PROXY` | off | Set `true` only if a reverse proxy of yours is the only way to the admin panel. |
 
-### Name your server
-
-`SERVER_NAME` is the name players see when they add your server, up to 40 characters of it:
-
-```yaml
-    environment:
-      SERVER_NAME: "Friday Game Night"
-```
-
-Run `docker compose up -d` again to apply a change.
+A name or password set as a variable wins over the panel's. The panel then shows it as locked and names the variable.
 
 ### The password
 
-Every server has a password. Without it nobody can host, join, watch or list rooms on yours.
+Every server has a password. Without it nobody can host, join, watch or list rooms on yours. The server makes one at its
+first start and keeps it.
 
-- **Leave `SERVER_PASSWORD` out** and the server makes one at its first start, keeps it, and prints it in the log:
-  `docker compose logs room-server`.
-- **Choosing your own?** If the internet can reach your server, take a long one, such as four or five words. In a compose
-  file, write a `$` as `$$`.
-- **To change it**, change `SERVER_PASSWORD` and run `docker compose up -d`. Everyone is asked for the new one, also
-  players in the middle of a game. Their rooms and seats wait for them.
+- **Choosing your own?** It needs at least 8 characters. If the internet can reach your server, take a long one, such as
+  four or five words.
+- **To change it**, open **Settings** in the panel. Everyone is asked for the new one, also players in the middle of a game.
+  Their rooms and seats wait for them.
 - **Ten wrong passwords in 15 minutes** make a network address wait before it can try again. Players who are already in
   don't notice.
+- **Without the panel**, set `SERVER_PASSWORD`, or leave it out and read the one the server made in its log. In a compose
+  file, write a `$` as `$$`.
 
 ### When everyone counts as one address
 
@@ -213,45 +249,36 @@ everyone shares those limits: Docker Desktop on Windows and macOS, rootless Dock
 ### Where the data is
 
 The only volume is `/data`. It holds the open rooms (`rooms.sqlite`), the password and the key behind every player's
-sign-in (`access.json`), and the admin panel's users (`admin.sqlite`).
+sign-in (`access.json`), the server's name and address (`settings.json`), and the admin panel's users (`admin.sqlite`).
 
 ### Many tables in one place
 
 A game night, a club or a tournament usually shares one internet connection, so every player counts as the same network
-address. Raise the two limits that count by address:
+address. Add these two lines to raise the limits that count by address:
 
 ```yaml
     environment:
-      SERVER_NAME: "Friday game night"
-      TRUST_PROXY: "true"
       ROOMS_PER_IP_PER_DAY: "200"
       ROOM_LOOKUPS_PER_IP_PER_HOUR: "1000"
 ```
 
 The server doesn't run tournaments or brackets itself.
 
-## See who is on it
+## The admin panel
 
-The server has an admin panel that shows the open rooms, who is in them, their devices, pings and IP addresses, and how
-long the server has been running. It is off until you give it a port. Add these lines to your compose file, and leave the
-players' port as it is:
+The panel is there when `ADMIN_PORT` is set, as in the files above. It speaks English and Spanish.
 
-```yaml
-services:
-  room-server:
-    environment:
-      ADMIN_PORT: 8788
-    ports:
-      - "127.0.0.1:8788:8788"
-```
+- **Overview**, **People** and **Rooms** show the open rooms, who is in them, their devices, pings and IP addresses, and how
+  long the server has been running.
+- **Settings** has the server's name, how players reach it, their password, and the message to send them.
 
-Run `docker compose up -d`, then open `http://localhost:8788` on that computer. The user name is `admin`. The first start
-prints a one-time password in the log (`docker compose logs room-server`), and the panel asks you to replace it. This
-makes a new one if you lose it:
+If you lose your own password, this prints a new one-time password for `admin`:
 
 ```sh
 docker compose exec room-server node room-server.mjs reset-admin
 ```
+
+With `docker run`, it is `docker exec mc-room-server node room-server.mjs reset-admin`.
 
 :::caution[Keep the panel off the internet]
 Players never need it. To open it from another computer, use a VPN or an SSH tunnel:
@@ -300,6 +327,7 @@ password again, and makes a new password if you didn't set one.
 
 ## LAN games (planned)
 
+You can already play at home with [a server on your network](#on-your-home-network). What comes next needs no Docker.
 Planned in [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956): the Windows, macOS and Linux apps run this same server on the host's computer, so friends on the
 same network can play with no internet at all.
 
