@@ -20,6 +20,8 @@ This is the installed apps only (Windows, macOS, Linux, Steam Deck, Android, iPh
 - **Decks**: building, editing and importing from a file.
 - **Your saves, stats, unlocks and achievements.** They live on the device (see [Saves and sync](/start/saves-and-sync/)),
   so **Continue** picks up a game you started on the ground.
+- **[LAN games](/online/lan-games/)** with people on the same network, such as a home Wi-Fi with no internet. The desktop
+  apps host; desktop and Android find the game and join.
 - **Mod Store packs you have already installed.** The store keeps the last list it saw and shows it with an
   **Offline** banner.
 

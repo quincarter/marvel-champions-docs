@@ -15,8 +15,8 @@ grupo.
 - **Solo entra quien tiene su contraseña**, para crear salas, unirse o ver partidas.
 - El modo en solitario y sin conexión nunca depende de ningún servidor.
 
-Necesitas Docker. Para amigos de fuera de tu casa, o para quien juegue en el navegador o en el móvil, también necesitas un
-nombre de dominio.
+Necesitas Docker. Para amigos de fuera de tu casa, o para quien juegue en un iPhone, en Firefox o en Safari, también necesitas
+un nombre de dominio.
 
 ## La imagen
 
@@ -130,8 +130,12 @@ Hasta ahora solo llega al servidor este ordenador. Lo que sigue depende de dónd
 3. En el panel, elige **Solo gente de mi red de casa** y escribe la dirección del ordenador en tu red con el puerto, por
    ejemplo `http://192.168.1.20:8787`.
 
-Para esto los jugadores necesitan la **app de escritorio**. La versión web y las apps de móvil solo abren conexiones
-seguras, también en casa.
+Para esto los jugadores necesitan la **app de escritorio**, la **app de Android** o el sitio web en **Chrome o Edge**, que
+pide permiso para usar su red local: hay que pulsar **Permitir**. Firefox y Safari solo abren conexiones seguras, también
+en casa.
+
+Para jugar juntos de vez en cuando quizá no necesites un servidor: la app de escritorio puede crear una
+[partida LAN](/es/online/lan-games/).
 
 ### Por internet, con HTTPS
 
@@ -380,16 +384,10 @@ contraseña a todos, y crea una nueva si no pusiste ninguna.
   partida en solitario.
 - **Ahí no se comprueban cuentas.** Iniciar sesión y la sincronización en la nube siguen en el servidor oficial.
 
-## Partidas en red local (previsto)
+## Partidas LAN
 
-Ya puedes jugar en casa con [un servidor en tu red](#en-tu-red-de-casa). Lo que viene no necesita Docker. Previsto en [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956) (en inglés): las apps de Windows, macOS y Linux ejecutan este mismo servidor en el ordenador del
-anfitrión, para que los amigos de la misma red jueguen sin internet.
-
-- Las apps de escritorio alojan partidas en red local y las encuentran solas. Android las encuentra y se une.
-- Las versiones web e iOS se unen escribiendo la dirección donde la plataforma lo permite. Los navegadores no pueden
-  descubrir dispositivos de la red, y una página segura no puede abrir una conexión simple a una dirección local, así que
-  al principio esto es limitado.
-- Si el anfitrión se va, la sala se va con él, y cada jugador conserva su copia como partida en solitario.
+Para jugar en tu propia red quizá no necesites este servidor. Las apps de Windows, macOS y Linux pueden crear una partida,
+sin Docker, sin internet y sin contraseña. Consulta [Partidas LAN](/es/online/lan-games/).
 
 ## Un anfitrión siempre encendido (previsto)
 

@@ -30,6 +30,8 @@ the server, and the game asks for that server's password before it opens. Those 
 - Everyone must run the same version of the game. If you don't, the lobby says who needs to update. The web version and
   the apps can run different code, so open the room in the same kind of version as the host.
 
+To play on one network with no internet, host a [LAN game](/online/lan-games/) instead.
+
 ## Playing together
 
 - Seated players play their own heroes from their own devices. A line at the top says whose turn it is.
