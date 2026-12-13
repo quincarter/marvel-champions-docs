@@ -183,7 +183,9 @@ Point the domain at the machine, open ports 80 and 443, and run `docker compose 
 `https://rooms.example.com/health` in a browser. In the panel, choose **Friends over the internet** and enter
 `https://rooms.example.com`.
 
-Another reverse proxy or a Cloudflare Tunnel works too, as long as it passes WebSocket connections through.
+Another reverse proxy or a Cloudflare Tunnel works too, as long as it passes WebSocket connections through and adds the player's
+address to the `X-Forwarded-For` header. Caddy does both by itself. nginx needs
+`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`.
 
 :::caution[Keep the proxy the only way in]
 `TRUST_PROXY` makes the server believe the player addresses the proxy reports. If port 8787 can also be reached
@@ -298,8 +300,7 @@ docker compose exec room-server node room-server.mjs reset-admin
 With `docker run`, it is `docker exec mc-room-server node room-server.mjs reset-admin`.
 
 :::caution[Keep the panel off the internet]
-Players never need it. To open it from another computer, use a VPN or an SSH tunnel:
-`ssh -L 8788:localhost:8788 your-server`.
+Players never need it. To open it from another computer, use the SSH tunnel from [the setup](#set-it-up), not a wider port.
 :::
 
 ## Update it
@@ -321,27 +322,26 @@ command again. The volume keeps the rooms.
 ## Back it up
 
 Rooms last only while people use them, but the password and everyone's sign-in are worth keeping. Copy the whole data
-volume while the server is stopped. `<project>` is the name of the folder your compose file is in (`docker volume ls`
-shows it):
+volume while the server is stopped. Run this in the folder your compose file is in:
 
 ```sh
 docker compose stop room-server
-docker run --rm -v <project>_room-data:/data -v "${PWD}/room-backup:/backup" alpine cp -a /data/. /backup/
+docker run --rm --volumes-from "$(docker compose ps -aq room-server)" -v "${PWD}/room-backup:/backup" alpine cp -a /data/. /backup/
 docker compose start room-server
 ```
 
-To put the copy back, run this in the folder that holds `room-backup`. It replaces everything the server has now. On a new
-machine, copy `room-backup` there and start the server once first. If the copy is missing, the command stops and deletes
+To put the copy back, run this in the same folder. It replaces everything the server has now. On a new machine, copy
+`room-backup` beside the compose file and start the server once first. If the copy is missing, the command stops and deletes
 nothing.
 
 ```sh
 docker compose stop room-server
-docker run --rm -v <project>_room-data:/data -v "${PWD}/room-backup:/backup" alpine sh -c "ls /backup/* && rm -rf /data/* && cp -a /backup/. /data/ && chown -R 1000:1000 /data"
+docker run --rm --volumes-from "$(docker compose ps -aq room-server)" -v "${PWD}/room-backup:/backup" alpine sh -c "ls /backup/* && rm -rf /data/* && cp -a /backup/. /data/ && chown -R 1000:1000 /data"
 docker compose start room-server
 ```
 
-With `docker run`, the volume is `mc-room-data`, and you stop and start the server with `docker stop mc-room-server` and
-`docker start mc-room-server`.
+With `docker run`, write `--volumes-from mc-room-server` in both commands, and stop and start the server with
+`docker stop mc-room-server` and `docker start mc-room-server`.
 
 Keep the copy private, since it holds the password. A server that starts without `access.json` asks everyone for the
 password again, and makes a new password if you didn't set one.

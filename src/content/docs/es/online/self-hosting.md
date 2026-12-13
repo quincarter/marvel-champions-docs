@@ -188,7 +188,9 @@ Apunta el dominio a la máquina, abre los puertos 80 y 443 y vuelve a ejecutar `
 `https://salas.ejemplo.com/health` en un navegador. En el panel, elige **Amigos por internet** y escribe
 `https://salas.ejemplo.com`.
 
-Otro proxy inverso o un túnel de Cloudflare también sirven, siempre que dejen pasar las conexiones WebSocket.
+Otro proxy inverso o un túnel de Cloudflare también sirven, siempre que dejen pasar las conexiones WebSocket y añadan la
+dirección del jugador a la cabecera `X-Forwarded-For`. Caddy hace las dos cosas por su cuenta. nginx necesita
+`proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`.
 
 :::caution[Que el proxy sea la única entrada]
 Con `TRUST_PROXY`, el servidor se fía de las direcciones de los jugadores que le indica el proxy. Si también se puede
@@ -311,8 +313,8 @@ docker compose exec room-server node room-server.mjs reset-admin
 Con `docker run`, es `docker exec mc-room-server node room-server.mjs reset-admin`.
 
 :::caution[No pongas el panel en internet]
-Los jugadores nunca lo necesitan. Para abrirlo desde otro ordenador, usa una VPN o un túnel SSH:
-`ssh -L 8788:localhost:8788 tu-servidor`.
+Los jugadores nunca lo necesitan. Para abrirlo desde otro ordenador, usa el túnel SSH de [la configuración](#configurarlo),
+no un puerto más abierto.
 :::
 
 ## Actualizarlo
@@ -334,27 +336,26 @@ mismo comando. El volumen conserva las salas.
 ## Hacer una copia
 
 Las salas duran solo mientras alguien las usa, pero conviene guardar la contraseña y el acceso de los jugadores. Copia
-todo el volumen de datos con el servidor parado. `<proyecto>` es el nombre de la carpeta donde está tu archivo de Compose
-(`docker volume ls` lo muestra):
+todo el volumen de datos con el servidor parado. Ejecuta esto en la carpeta donde está tu archivo de Compose:
 
 ```sh
 docker compose stop room-server
-docker run --rm -v <proyecto>_room-data:/data -v "${PWD}/room-backup:/backup" alpine cp -a /data/. /backup/
+docker run --rm --volumes-from "$(docker compose ps -aq room-server)" -v "${PWD}/room-backup:/backup" alpine cp -a /data/. /backup/
 docker compose start room-server
 ```
 
-Para recuperar la copia, ejecuta esto en la carpeta que contiene `room-backup`. Sustituye todo lo que el servidor tiene
-ahora. En una máquina nueva, copia antes `room-backup` allí e inicia el servidor una vez. Si falta la copia, el comando se
+Para recuperar la copia, ejecuta esto en la misma carpeta. Sustituye todo lo que el servidor tiene ahora. En una máquina
+nueva, copia antes `room-backup` junto al archivo de Compose e inicia el servidor una vez. Si falta la copia, el comando se
 detiene y no borra nada.
 
 ```sh
 docker compose stop room-server
-docker run --rm -v <proyecto>_room-data:/data -v "${PWD}/room-backup:/backup" alpine sh -c "ls /backup/* && rm -rf /data/* && cp -a /backup/. /data/ && chown -R 1000:1000 /data"
+docker run --rm --volumes-from "$(docker compose ps -aq room-server)" -v "${PWD}/room-backup:/backup" alpine sh -c "ls /backup/* && rm -rf /data/* && cp -a /backup/. /data/ && chown -R 1000:1000 /data"
 docker compose start room-server
 ```
 
-Con `docker run`, el volumen es `mc-room-data`, y el servidor se para y se inicia con `docker stop mc-room-server` y
-`docker start mc-room-server`.
+Con `docker run`, escribe `--volumes-from mc-room-server` en los dos comandos, y para e inicia el servidor con
+`docker stop mc-room-server` y `docker start mc-room-server`.
 
 Guarda la copia en privado, porque contiene la contraseña. Un servidor que arranca sin `access.json` vuelve a pedir la
 contraseña a todos, y crea una nueva si no pusiste ninguna.
