@@ -60,9 +60,9 @@ The game goes on without the host. The host can name up to three seated players 
 - The new host needs the same version of the game and the same mods. A host who comes back later joins as a player.
 
 This works on the official server, but not yet on
-[your own server](/online/self-hosting/#what-to-know-before-you-play-on-one). In an Epic room, a player at the table takes
-over when its host disconnects, but there are no co-hosts and no **Hand over hosting** yet, and if the organizer disconnects,
-the game waits for them.
+[your own server](/online/self-hosting/#what-to-know-before-you-play-on-one). It isn't ready for Epic rooms
+either: they have no co-hosts and no **Hand over hosting**, a table whose host disconnects may have to wait for them, and the
+whole game waits for the organizer.
 
 ## Play a campaign together
 

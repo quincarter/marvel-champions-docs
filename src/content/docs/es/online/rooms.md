@@ -68,9 +68,9 @@ La partida sigue sin el anfitrión. Este puede elegir como **Coanfitriones** has
   jugador.
 
 Funciona en el servidor oficial, pero aún no en
-[tu propio servidor](/es/online/self-hosting/#qué-saber-antes-de-jugar-en-uno). En una sala épica, un jugador de la mesa toma
-el papel cuando su anfitrión se desconecta, pero aún no hay coanfitriones ni **Ceder el papel de anfitrión**, y si se
-desconecta el organizador, la partida lo espera.
+[tu propio servidor](/es/online/self-hosting/#qué-saber-antes-de-jugar-en-uno). Tampoco está listo para las salas épicas: no
+tienen coanfitriones ni **Ceder el papel de anfitrión**, una mesa cuyo anfitrión se desconecta puede tener que esperarlo, y
+toda la partida espera al organizador.
 
 ## Jugar una campaña juntos
 
