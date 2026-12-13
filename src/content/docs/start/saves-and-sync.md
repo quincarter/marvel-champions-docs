@@ -17,7 +17,8 @@ network, and only when you turn them on.
 - Campaign runs
 - Unlocks, points, achievements and guide preferences
 - Settings (window, resolution, power, volume)
-- Installed Mod Store packs (kept apart: not exported and not synced, so install them again on a new device)
+- Installed Mod Store packs (kept apart and not synced: an export only lists them, and importing it on another device offers
+  to install the missing ones again)
 
 ## Keeping a copy
 

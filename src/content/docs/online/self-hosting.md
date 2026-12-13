@@ -168,6 +168,17 @@ rooms.example.com {
 }
 ```
 
+If you started with `docker run`, remove that container first with `docker rm -f mc-room-server`. To keep its data, write
+the `room-data` volume at the end of the compose file like this:
+
+```yaml
+volumes:
+  room-data:
+    external: true
+    name: mc-room-data
+  caddy-data:
+```
+
 Point the domain at the machine, open ports 80 and 443, and run `docker compose up -d` again. Check
 `https://rooms.example.com/health` in a browser. In the panel, choose **Friends over the internet** and enter
 `https://rooms.example.com`.
@@ -315,15 +326,17 @@ shows it):
 
 ```sh
 docker compose stop room-server
-docker run --rm -v <project>_room-data:/data -v "$PWD/room-backup":/backup alpine cp -a /data/. /backup/
+docker run --rm -v <project>_room-data:/data -v "${PWD}/room-backup:/backup" alpine cp -a /data/. /backup/
 docker compose start room-server
 ```
 
-To put the copy back, also on a new machine after the first start there, replace the volume's contents with it:
+To put the copy back, run this in the folder that holds `room-backup`. It replaces everything the server has now. On a new
+machine, copy `room-backup` there and start the server once first. If the copy is missing, the command stops and deletes
+nothing.
 
 ```sh
 docker compose stop room-server
-docker run --rm -v <project>_room-data:/data -v "$PWD/room-backup":/backup alpine sh -c "rm -rf /data/* && cp -a /backup/. /data/"
+docker run --rm -v <project>_room-data:/data -v "${PWD}/room-backup:/backup" alpine sh -c "ls /backup/* && rm -rf /data/* && cp -a /backup/. /data/ && chown -R 1000:1000 /data"
 docker compose start room-server
 ```
 

@@ -17,8 +17,8 @@ dispositivo, compartir resultados) sí usan la red, y solo cuando las activas.
 - Las campañas
 - Desbloqueos, puntos, logros y preferencias de la guía
 - Las opciones (ventana, resolución, energía, volumen)
-- Los paquetes instalados de la Tienda de mods (aparte: no se exportan ni se sincronizan, así que vuelve a instalarlos
-  en un dispositivo nuevo)
+- Los paquetes instalados de la Tienda de mods (aparte y sin sincronizar: una exportación solo los enumera, y al importarla
+  en otro dispositivo el juego ofrece volver a instalar los que faltan)
 
 ## Hacer una copia
 

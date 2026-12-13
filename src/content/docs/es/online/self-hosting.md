@@ -173,6 +173,17 @@ salas.ejemplo.com {
 }
 ```
 
+Si empezaste con `docker run`, elimina antes ese contenedor con `docker rm -f mc-room-server`. Para conservar sus datos,
+escribe así el volumen `room-data` al final del archivo de Compose:
+
+```yaml
+volumes:
+  room-data:
+    external: true
+    name: mc-room-data
+  caddy-data:
+```
+
 Apunta el dominio a la máquina, abre los puertos 80 y 443 y vuelve a ejecutar `docker compose up -d`. Comprueba
 `https://salas.ejemplo.com/health` en un navegador. En el panel, elige **Amigos por internet** y escribe
 `https://salas.ejemplo.com`.
@@ -328,16 +339,17 @@ todo el volumen de datos con el servidor parado. `<proyecto>` es el nombre de la
 
 ```sh
 docker compose stop room-server
-docker run --rm -v <proyecto>_room-data:/data -v "$PWD/room-backup":/backup alpine cp -a /data/. /backup/
+docker run --rm -v <proyecto>_room-data:/data -v "${PWD}/room-backup:/backup" alpine cp -a /data/. /backup/
 docker compose start room-server
 ```
 
-Para recuperar la copia, también en una máquina nueva después de su primer arranque, sustituye con ella el contenido del
-volumen:
+Para recuperar la copia, ejecuta esto en la carpeta que contiene `room-backup`. Sustituye todo lo que el servidor tiene
+ahora. En una máquina nueva, copia antes `room-backup` allí e inicia el servidor una vez. Si falta la copia, el comando se
+detiene y no borra nada.
 
 ```sh
 docker compose stop room-server
-docker run --rm -v <proyecto>_room-data:/data -v "$PWD/room-backup":/backup alpine sh -c "rm -rf /data/* && cp -a /backup/. /data/"
+docker run --rm -v <proyecto>_room-data:/data -v "${PWD}/room-backup:/backup" alpine sh -c "ls /backup/* && rm -rf /data/* && cp -a /backup/. /data/ && chown -R 1000:1000 /data"
 docker compose start room-server
 ```
 
