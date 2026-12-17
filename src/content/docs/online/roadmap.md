@@ -1,8 +1,8 @@
 ---
 title: What's next online
-description: What online play got in v1.7.0, and the plan for finding a game, LAN games, an always-on host and hidden information.
+description: What online play got in v1.7.0, and the plan for finding a game, an always-on host and hidden information.
 sidebar:
-  order: 2
+  order: 4
 ---
 
 This is the plan for online play as of December 2026. Each item links its GitHub issue, where the details and progress
@@ -19,6 +19,11 @@ are. Plans change: the issue is the source of truth.
   [#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454), [#1456](https://github.com/quincarter/marvel-champions-digital-game/issues/1456)).
 - **Live now** updates by itself ([#1392](https://github.com/quincarter/marvel-champions-digital-game/issues/1392)), and the lobby shows everyone's ping ([#1419](https://github.com/quincarter/marvel-champions-digital-game/issues/1419)).
 
+## Added after v1.7.0
+
+- **[LAN games](/online/lan-games/)**: the desktop apps host a room on your own network, with no internet
+  ([#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956)).
+
 ## Why it's shaped this way
 
 - **The server can't run the game.** On the free Cloudflare plan the game's server has too little time per request to
@@ -34,9 +39,8 @@ are. Plans change: the issue is the source of truth.
 | --- | --- |
 | **Signing in from the apps**: accounts on desktop, Android and iOS, and passkeys | [#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159) |
 | **Find a game**: public rooms with filters and quick match; signing in is needed to list a room, not to browse or join | [#885](https://github.com/quincarter/marvel-champions-digital-game/issues/885) |
-| **LAN games**: the desktop apps host a room on your own network, with no internet | [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956) |
 | **An always-on host**: your own server runs the game, so no player's device has to | [#1396](https://github.com/quincarter/marvel-champions-digital-game/issues/1396) |
 | **Hidden information** between Civil War Competitive teams: each seat receives only what it may see | [#924](https://github.com/quincarter/marvel-champions-digital-game/issues/924) |
 
-LAN games and the always-on host build on the room server you can already run yourself. Their plans are on
-[Run your own room server](/online/self-hosting/#lan-games-planned).
+The always-on host builds on the room server you can already run yourself. Its plan is on
+[Run your own room server](/online/self-hosting/#an-always-on-host-planned).

@@ -1,6 +1,6 @@
 ---
 title: Run your own room server
-description: Host the game's online rooms yourself with Docker - a compose file, docker run, the first-time setup, your home network or HTTPS, settings, the admin panel and updates. Plus the plan for LAN games.
+description: Host the game's online rooms yourself with Docker - a compose file, docker run, the first-time setup, your home network or HTTPS, settings, the admin panel and updates.
 sidebar:
   order: 3
 ---
@@ -14,7 +14,8 @@ a home server, a NAS, a Raspberry Pi or a small cloud machine, and play with you
 - **Only people with its password get in**, to host, join or watch.
 - Single player and offline play never depend on any server.
 
-You need Docker. For friends outside your home, or anyone who plays in a browser or on a phone, you also need a domain name.
+You need Docker. For friends outside your home, or anyone who plays on an iPhone, in Firefox or in Safari, you also
+need a domain name.
 
 ## The image
 
@@ -125,8 +126,10 @@ So far only this computer can reach the server. Where your players are decides w
 3. In the panel, choose **Only people on my home network** and enter the computer's address on your network with the port,
    such as `http://192.168.1.20:8787`.
 
-Players need the **desktop app** for this. The browser version and the phone apps only open secure connections, at home
-too.
+Players need the **desktop app**, the **Android app**, or the website in **Chrome or Edge**, which asks to use their local
+network: press **Allow**. Firefox and Safari only open secure connections, at home too.
+
+To play together now and then, you may not need a server: the desktop app can host a [LAN game](/online/lan-games/).
 
 ### Over the internet, with HTTPS
 
@@ -365,16 +368,10 @@ password again, and makes a new password if you didn't set one.
   save.
 - **Accounts aren't checked there.** Signing in and cloud sync stay with the official server.
 
-## LAN games (planned)
+## LAN games
 
-You can already play at home with [a server on your network](#on-your-home-network). What comes next needs no Docker.
-Planned in [#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956): the Windows, macOS and Linux apps run this same server on the host's computer, so friends on the
-same network can play with no internet at all.
-
-- Desktop apps host LAN games and find them automatically. Android finds and joins them.
-- The web and iOS versions join by address where the platform allows. Browsers can't discover devices on the network, and
-  a secure page can't open a plain connection to a local address, so this is limited at first.
-- If the host leaves, the room goes with them, and everyone keeps their own copy as a single-player game.
+For a game on your own network you may not need this server at all. The Windows, macOS and Linux apps can host one, with no
+Docker, internet or password. See [LAN games](/online/lan-games/).
 
 ## An always-on host (planned)
 

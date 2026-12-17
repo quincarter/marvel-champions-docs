@@ -34,6 +34,8 @@ botón en Discord.
 - Todos tienen que usar la misma versión del juego. Si no, la sala dice quién tiene que actualizar. La versión web y las
   apps pueden ejecutar código distinto, así que abre la sala en el mismo tipo de versión que el anfitrión.
 
+Para jugar en una misma red sin internet, crea una [partida LAN](/es/online/lan-games/).
+
 ## Jugar juntos
 
 - Cada jugador con asiento juega sus héroes desde su dispositivo. Una línea arriba dice de quién es el turno.

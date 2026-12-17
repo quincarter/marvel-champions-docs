@@ -21,6 +21,8 @@ Esto vale solo para las apps instaladas (Windows, macOS, Linux, Steam Deck, Andr
 - **Tus partidas guardadas, estadísticas, desbloqueos y logros.** Se guardan en el dispositivo (consulta
   [Partidas guardadas y sincronización](/es/start/saves-and-sync/)), así que **Continuar** retoma una partida que
   empezaste en tierra.
+- **Las [partidas LAN](/es/online/lan-games/)** con quienes estén en la misma red, por ejemplo una wifi de casa sin
+  internet. Las apps de escritorio las crean; las de escritorio y Android las encuentran y se unen.
 - **Los paquetes de la Tienda de mods que ya tienes instalados.** La tienda guarda la última lista que vio y la muestra
   con un aviso de **Sin conexión**.
 
