@@ -19,7 +19,7 @@ is worth it if you play away from Wi-Fi, though: it plays single player with no 
 
 - **The download.** On the
   [latest release](https://github.com/quincarter/marvel-champions-digital-game/releases/latest), the Android app is
-  `MarvelChampions-<version>-Android.apk`, about 50 MB. The card pictures, the music and the art download the first
+  `MarvelChampions-<version>-Android.apk`, about 80 MB. The card pictures, the music and the art download the first
   time you open the game, about 1.4 GB in all (music and art are optional), so keep about 3 GB free and open it on
   Wi-Fi the first time. On mobile data the game asks first, and offers **Wait for Wi-Fi**.
 - **English or Spanish.** One app has both: the game asks for your language the first time it opens, and you can

@@ -24,7 +24,7 @@ English and Spanish. File names start with `MarvelChampions-<version>-`.
 | Android | `-Android.apk` ([Install on Android](/start/android/)) |
 | iPhone and iPad | `-iOS-unsigned.ipa`, sideloaded ([Install on iPhone and iPad](/start/ios/)) |
 
-The installers hold only the game, so they are small: about 50 MB each. The Linux `.AppImage` is about 200 MB, because
+The installers hold only the game, so they are small: about 75 to 120 MB. The Linux `.AppImage` is about 260 MB, because
 it brings its own WebKit. The card pictures, the music and the art download the first time you open the app.
 
 A release also lists `-EN-` and `-ES-` copies of each installer. They are there so versions up to v1.9.0 find their

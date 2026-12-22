@@ -19,7 +19,7 @@ la app merece la pena si juegas sin wifi: juega en solitario sin ninguna conexi�
 
 - **La descarga.** En la
   [última versión](https://github.com/quincarter/marvel-champions-digital-game/releases/latest), la app para Android es
-  `MarvelChampions-<versión>-Android.apk`, de unos 50 MB. Las imágenes de las cartas, la música y el arte se
+  `MarvelChampions-<versión>-Android.apk`, de unos 80 MB. Las imágenes de las cartas, la música y el arte se
   descargan la primera vez que abres el juego, unos 1,4 GB en total (la música y el arte son opcionales), así que deja
   unos 3 GB libres y ábrelo con wifi la primera vez. Con datos móviles, el juego pregunta antes y ofrece **Esperar al
   wifi**.

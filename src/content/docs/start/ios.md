@@ -16,7 +16,7 @@ menu.
 ## Before you start
 
 - **The download.** On the [latest release](https://github.com/quincarter/marvel-champions-digital-game/releases/latest),
-  the iPhone and iPad app is `MarvelChampions-<version>-iOS-unsigned.ipa`, about 50 MB, one app for both English and
+  the iPhone and iPad app is `MarvelChampions-<version>-iOS-unsigned.ipa`, about 75 MB, one app for both English and
   Spanish. The first time it opens, the game asks for your language and downloads the card pictures, and the music
   and art if you want them: about 1.4 GB in all, so use Wi-Fi and keep about 3 GB free on the device. See
   [First launch](/start/install/#first-launch).
