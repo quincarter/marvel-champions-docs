@@ -13,9 +13,8 @@ música, lo cambia. En un teléfono o una tableta puedes añadirla a tu pantalla
 
 ## Las apps
 
-Cada versión en la [página de versiones](https://github.com/quincarter/marvel-champions-digital-game/releases/latest) tiene instaladores. Los nombres de archivo empiezan por
-`MarvelChampions-<versión>-EN-` para las cartas en inglés o `-ES-` para las cartas en español. Un instalador en
-español reemplaza la app en inglés y conserva tus partidas guardadas.
+Cada versión en la [página de versiones](https://github.com/quincarter/marvel-champions-digital-game/releases/latest) tiene instaladores, uno por sistema para
+inglés y español. Los nombres de archivo empiezan por `MarvelChampions-<versión>-`.
 
 | Sistema | Archivo |
 | --- | --- |
@@ -25,11 +24,41 @@ español reemplaza la app en inglés y conserva tus partidas guardadas.
 | Android | `-Android.apk` ([Instalar en Android](/es/start/android/)) |
 | iPhone y iPad | `-iOS-unsigned.ipa`, con instalación manual ([Instalar en iPhone y iPad](/es/start/ios/)) |
 
-Las apps juegan en solitario sin ninguna conexión a internet, también en modo avión: las imágenes de las cartas, la
-música y el arte vienen con la instalación. Consulta [Jugar sin conexión](/es/start/offline/).
+Los instaladores solo llevan el juego, así que son pequeños: de unos 75 a 120 MB. El `.AppImage` de Linux ocupa unos
+260 MB, porque trae su propio WebKit. Las imágenes de las cartas, la música y el arte se descargan la primera vez que
+abres la app.
+
+Cada versión también incluye copias `-EN-` y `-ES-` de cada instalador. Están ahí para que las versiones hasta la
+v1.9.0 encuentren su actualización; no las necesitas. Hasta la v1.9.0 había un instalador por idioma, de unos 1,3 a
+1,6 GB cada uno, con todo dentro.
+
+### Primer inicio
+
+La primera vez que se abre, la app te pide el idioma, inglés o español. Luego muestra lo que hay que descargar, cada
+parte con su tamaño y el espacio libre que queda en el dispositivo:
+
+| Parte | Tamaño |
+| --- | --- |
+| Cartas en tu idioma | unos 450 MB en inglés, unos 520 MB en español |
+| Música (opcional) | unos 700 MB |
+| Arte de héroes, escenarios y cómics (opcional) | unos 230 MB |
+
+En total son unos 1,4 GB, así que usa wifi y deja unos 3 GB libres para las descargas. Elige **Descargar** y luego
+**Jugar ya** para empezar antes de que termine: las cartas se descargan primero, y una barra fina muestra el progreso
+mientras el resto sigue en segundo plano. En Android, la app pregunta antes de usar datos móviles y ofrece **Esperar al
+wifi**.
+
+Más adelante, **Opciones → Más → Contenido descargado** descarga o quita cada parte, y puede repetir el primer inicio.
+
+Con las descargas hechas, las apps juegan en solitario sin ninguna conexión a internet, también en modo avión. Incluso
+sin nada descargado, el modo en solitario sigue funcionando: las cartas muestran sus marcos sencillos generados y no
+hay música. Consulta [Jugar sin conexión](/es/start/offline/).
+
+### Actualizaciones
 
 Las apps de escritorio, Android e iOS buscan una versión más reciente al arrancar y muestran un aviso de actualización
-en la pantalla de título. Las apps de escritorio se actualizan solas desde ese aviso.
+en la pantalla de título. Las apps de escritorio se actualizan solas desde ese aviso. Una actualización es pequeña,
+solo el instalador nuevo, y conserva todo lo que descargaste.
 
 ### macOS: «no se puede abrir»
 
@@ -68,8 +97,9 @@ Steam antes (el script se ofrece a hacerlo).
   [MarvelChampions-Linux-Install-for-Steam.tar.gz](https://github.com/quincarter/marvel-champions-digital-game/releases/latest/download/MarvelChampions-Linux-Install-for-Steam.tar.gz),
   descomprímelo y ejecuta `install-for-steam.sh`.
 
-Todos los scripts aceptan `--help`, `--language es` para las cartas en español y `--uninstall` (`-?`,
-`-Language es` y `-Uninstall` en Windows). Una vez instalado así, el aviso de actualización de la pantalla de título
+Todos los scripts aceptan `--help` y `--uninstall` (`-?` y `-Uninstall` en Windows). El juego te pide el idioma la
+primera vez que se abre; `--language es` (`-Language es` en Windows) solo sirve para las versiones hasta la v1.9.0,
+que tenían un instalador por idioma. Una vez instalado así, el aviso de actualización de la pantalla de título
 tiene un botón **Actualizar** que ejecuta el script por ti, también en el modo juego de una Steam Deck.
 
 ## Opciones de inicio en Linux

@@ -22,7 +22,7 @@ official Rules Reference, not as a card browser.
   [Campaigns](/play/campaigns/).
 - **Community content** from the in-game Mod Store. See [The Mod Store](/mods/mod-store/).
 
-The game is in English and Spanish, with Spanish card scans in the Spanish builds.
+The game is in English and Spanish, with Spanish card scans when you play in Spanish.
 
 ## Where things live
 

@@ -13,9 +13,8 @@ button switches it. On a phone or tablet you can add it to your Home Screen.
 
 ## The apps
 
-Every release on the [releases page](https://github.com/quincarter/marvel-champions-digital-game/releases/latest) has installers. File names start with
-`MarvelChampions-<version>-EN-` for English cards or `-ES-` for Spanish cards. A Spanish installer replaces the English
-app, and your saves carry over.
+Every release on the [releases page](https://github.com/quincarter/marvel-champions-digital-game/releases/latest) has installers, one per system for both
+English and Spanish. File names start with `MarvelChampions-<version>-`.
 
 | System | File |
 | --- | --- |
@@ -25,11 +24,39 @@ app, and your saves carry over.
 | Android | `-Android.apk` ([Install on Android](/start/android/)) |
 | iPhone and iPad | `-iOS-unsigned.ipa`, sideloaded ([Install on iPhone and iPad](/start/ios/)) |
 
-The apps play single player with no internet at all, airplane mode included: card pictures, music and art come with
-the install. See [Play offline](/start/offline/).
+The installers hold only the game, so they are small: about 75 to 120 MB. The Linux `.AppImage` is about 260 MB, because
+it brings its own WebKit. The card pictures, the music and the art download the first time you open the app.
+
+A release also lists `-EN-` and `-ES-` copies of each installer. They are there so versions up to v1.9.0 find their
+update; you don't need them. Up to v1.9.0 there was one installer per language, about 1.3 to 1.6 GB each, with
+everything inside.
+
+### First launch
+
+The first time the app opens, it asks for your language, English or Spanish. Then it lists what to download, each part
+with its size and the free space left on the device:
+
+| Part | Size |
+| --- | --- |
+| Cards in your language | about 450 MB in English, about 520 MB in Spanish |
+| Music (optional) | about 700 MB |
+| Hero, scenario and comic art (optional) | about 230 MB |
+
+That is about 1.4 GB in all, so use Wi-Fi and keep about 3 GB free for the downloads. Choose **Download**, then
+**Play now** to start before it finishes: the cards download first, and a thin bar shows the progress while the rest
+carries on in the background. On Android the app asks before it uses mobile data, and offers **Wait for Wi-Fi**.
+
+Later, **Settings → More → Downloaded media** downloads or removes each part, and can run the first launch again.
+
+Once the downloads are done, the apps play single player with no internet at all, airplane mode included. Even with
+nothing downloaded, single player still works: the cards show their plain generated frames, and there is no music. See
+[Play offline](/start/offline/).
+
+### Updates
 
 The desktop, Android and iOS apps check for a newer release when they start and show an **Update available** banner on
-the Title screen. Desktop apps update themselves from that banner.
+the Title screen. Desktop apps update themselves from that banner. An update is small, just the new installer, and
+keeps everything you downloaded.
 
 ### macOS: "can't be opened"
 
@@ -66,8 +93,9 @@ release, and running it again updates the game and the same Steam entry. Close S
   [MarvelChampions-Linux-Install-for-Steam.tar.gz](https://github.com/quincarter/marvel-champions-digital-game/releases/latest/download/MarvelChampions-Linux-Install-for-Steam.tar.gz),
   extract it and run `install-for-steam.sh`.
 
-Every script takes `--help`, `--language es` for the Spanish cards and `--uninstall` (`-?`, `-Language es` and
-`-Uninstall` on Windows). Once installed this way, the Title screen's update banner has an **Update** button that runs
+Every script takes `--help` and `--uninstall` (`-?` and `-Uninstall` on Windows). The game asks for your language the
+first time it opens; `--language es` (`-Language es` on Windows) only matters for releases up to v1.9.0, which had one
+installer per language. Once installed this way, the Title screen's update banner has an **Update** button that runs
 the script for you, which also works in Game Mode on a Steam Deck.
 
 ## Linux launch options

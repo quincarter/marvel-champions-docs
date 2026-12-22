@@ -16,8 +16,10 @@ desde el menú Compartir.
 ## Antes de empezar
 
 - **La descarga.** En la [última versión](https://github.com/quincarter/marvel-champions-digital-game/releases/latest),
-  la app para iPhone y iPad es `MarvelChampions-<versión>-ES-iOS-unsigned.ipa` (cartas en inglés: `-EN-`). Ocupa
-  unos 1,3 GB, así que usa wifi y deja unos 4 GB libres en el dispositivo mientras se instala.
+  la app para iPhone y iPad es `MarvelChampions-<versión>-iOS-unsigned.ipa`, de unos 75 MB, una sola app para español
+  e inglés. La primera vez que se abre, el juego te pide el idioma y descarga las imágenes de las cartas, y la música y
+  el arte si los quieres: unos 1,4 GB en total, así que usa wifi y deja unos 3 GB libres en el dispositivo. Consulta
+  [Primer inicio](/es/start/install/#primer-inicio).
 - **Un Apple ID.** El tuyo de siempre sirve. Hay quien crea un segundo Apple ID gratuito solo para esto; cualquiera de
   los dos vale. Tu contraseña solo va a Apple, a través de la herramienta que elijas abajo.
 - **iOS 16 o posterior**, con el modo de desarrollador activado una vez (paso a paso abajo). En un iPhone más antiguo, juega
@@ -89,8 +91,7 @@ SideStore instala y renueva apps en el propio iPhone. Prepararlo la primera vez 
    termine.
 2. Activa la app de VPN de SideStore (si su guía te hace usar una).
 3. En SideStore, abre **My Apps**, toca **+** arriba y elige el `.ipa` en Descargas.
-4. Espera mientras SideStore lo firma y lo instala; con un archivo de este tamaño tarda unos minutos. El juego
-   aparece en tu pantalla de inicio.
+4. Espera mientras SideStore lo firma y lo instala. El juego aparece en tu pantalla de inicio.
 5. Después puedes borrar el `.ipa` de Archivos para liberar espacio.
 
 ### Cada 7 días
@@ -128,7 +129,7 @@ plano siempre que los dos estén en la misma wifi.
    **My Apps**, toca **+** y elige el `.ipa`.
    **Desde el ordenador:** mantén pulsada Mayúsculas (Windows) u Opción (Mac) al hacer clic en el icono de AltServer,
    elige **Sideload .ipa** → tu iPhone, y elige el `.ipa`.
-3. Espera unos minutos mientras lo firma y lo instala.
+3. Espera mientras lo firma y lo instala.
 
 ### Cada 7 días
 
@@ -164,7 +165,7 @@ en Start, y deja el ayudante de Sideloadly abierto en el ordenador, en la misma 
 
 Cuando sale una versión nueva, la pantalla de título del juego lo avisa y enlaza la página de la versión. Descarga el
 nuevo `-iOS-unsigned.ipa` e instálalo igual, **con la misma herramienta y el mismo Apple ID**. Sustituye al anterior
-y conserva tus partidas. Instalar una versión nueva también reinicia sus 7 días.
+y conserva tus partidas y todo lo que descargaste. Instalar una versión nueva también reinicia sus 7 días.
 
 ## Con una cuenta de desarrollador de pago
 
