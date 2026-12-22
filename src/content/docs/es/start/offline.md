@@ -6,9 +6,13 @@ sidebar:
 ---
 
 Las apps instaladas juegan en solitario **sin ninguna conexión a internet**. Pon tu tableta, teléfono, portátil o Steam
-Deck en modo avión y juega: todas las imágenes de las cartas, la música y el resto del arte del juego vienen con la app
-al instalarla, así que no hay que descargar nada mientras juegas. La única excepción son los paquetes de la
-[Tienda de mods](/es/mods/mod-store/), que se instalan aparte.
+Deck en modo avión y juega. Las imágenes de las cartas, la música y el resto del arte del juego se descargan una vez,
+la primera vez que abres la app ([Primer inicio](/es/start/install/#primer-inicio)); después, no hay que descargar
+nada mientras juegas. La otra única excepción son los paquetes de la [Tienda de mods](/es/mods/mod-store/), que se
+instalan aparte.
+
+Incluso sin nada descargado, el modo en solitario sigue funcionando: las cartas muestran sus marcos sencillos generados
+y no hay música.
 
 Esto vale solo para las apps instaladas (Windows, macOS, Linux, Steam Deck, Android, iPhone y iPad; consulta
 [Instalar el juego](/es/start/install/)). La versión del navegador se carga desde internet, así que necesita conexión.
@@ -30,6 +34,8 @@ Esto vale solo para las apps instaladas (Windows, macOS, Linux, Steam Deck, Andr
 
 - Las [salas en línea](/es/online/rooms/): jugar con amigos o ver una partida. **Jugar en línea** te avisa de que no
   hay conexión y todo lo demás funciona como siempre.
+- **Descargar las imágenes de las cartas, la música y el arte**, en el primer inicio o más adelante desde
+  **Opciones → Más → Contenido descargado**.
 - **Instalar o actualizar** paquetes de la Tienda de mods.
 - **Sincronizar entre dispositivos**, enviar a otro dispositivo, las repeticiones compartidas y las estadísticas
   globales. La sincronización espera: el indicador muestra **Sin conexión, cambios en espera**, y tus cambios se suben
@@ -39,7 +45,9 @@ Esto vale solo para las apps instaladas (Windows, macOS, Linux, Steam Deck, Andr
 
 ## Antes de volar
 
-1. Instala o actualiza la app mientras tienes conexión.
+1. Instala o actualiza la app mientras tienes conexión, ábrela y deja que terminen sus descargas. **Opciones → Más →
+   Contenido descargado** muestra lo que hay en el dispositivo; descarga ahí la música y el arte si los quieres en el
+   viaje.
 2. Instala los paquetes de la Tienda de mods que quieras jugar y comprueba que cargan.
 3. Opcional: si sincronizas entre dispositivos, sincroniza una vez para tener tus últimas partidas en el dispositivo
    que te llevas.

@@ -19,10 +19,12 @@ la app merece la pena si juegas sin wifi: juega en solitario sin ninguna conexi�
 
 - **La descarga.** En la
   [última versión](https://github.com/quincarter/marvel-champions-digital-game/releases/latest), la app para Android es
-  `MarvelChampions-<versión>-ES-Android.apk` (cartas en inglés: `-EN-`). Ocupa unos 1,3 GB, porque trae todas las
-  imágenes de las cartas, la música y el arte, así que usa wifi y deja unos 4 GB libres mientras se instala.
-- **Cartas en español o en inglés.** Las dos son la misma app: instalar una encima de la otra cambia las cartas y
-  conserva tus partidas.
+  `MarvelChampions-<versión>-Android.apk`, de unos 50 MB. Las imágenes de las cartas, la música y el arte se
+  descargan la primera vez que abres el juego, unos 1,4 GB en total (la música y el arte son opcionales), así que deja
+  unos 3 GB libres y ábrelo con wifi la primera vez. Con datos móviles, el juego pregunta antes y ofrece **Esperar al
+  wifi**.
+- **Español o inglés.** Una sola app trae los dos: el juego te pide el idioma la primera vez que se abre, y puedes
+  cambiarlo después en **Opciones**.
 
 ## Instalar el juego
 
@@ -32,10 +34,12 @@ la app merece la pena si juegas sin wifi: juega en solitario sin ninguna conexi�
 2. Toca la descarga terminada, o ábrela desde **Descargas** en la app **Archivos**.
 3. La primera vez, Android dice que tu navegador no puede instalar apps. Toca **Ajustes**, activa **Permitir de esta
    fuente** y vuelve atrás. (Puedes desactivarlo de nuevo cuando el juego esté instalado.)
-4. Toca **Instalar**. Con un archivo de este tamaño tarda un minuto o dos.
+4. Toca **Instalar**.
 5. Si **Google Play Protect** dice que no reconoce la app, toca **Más detalles** y luego **Instalar de todas formas**.
    Lo dice de cualquier app que no venga de Google Play.
 6. Toca **Abrir**. El juego está en tu pantalla de inicio y en el cajón de aplicaciones como **Marvel Champions**.
+7. Elige tu idioma y lo que quieres descargar, y toca **Descargar**. **Jugar ya** empieza una partida antes de que
+   termine la descarga; el resto sigue en segundo plano. Consulta [Primer inicio](/es/start/install/#primer-inicio).
 
 Después puedes borrar el `.apk` de Descargas para liberar espacio.
 
@@ -43,8 +47,8 @@ Después puedes borrar el `.apk` de Descargas para liberar espacio.
 
 Cuando sale una versión nueva, la pantalla de título del juego muestra **Actualización disponible** con un enlace
 **Descargar**. Descarga el nuevo `-Android.apk` e instálalo igual: se instala encima del anterior y **conserva tus
-partidas**. Todas las versiones van firmadas con la misma clave, y eso es lo que permite a Android actualizarla sin
-borrar nada.
+partidas** y todo lo que descargaste. Todas las versiones van firmadas con la misma clave, y eso es lo que permite a
+Android actualizarla sin borrar nada.
 
 No desinstales el juego para actualizarlo: al desinstalarlo se borran sus partidas. Si tienes que hacerlo, guarda
 antes una copia con **Datos guardados → Exportar** o con la sincronización
@@ -58,8 +62,10 @@ antes una copia con **Datos guardados → Exportar** o con la sincronización
   una app con el mismo nombre firmada con otra clave, como una versión que compilaste tú. Exporta antes tus partidas
   ([Partidas guardadas y sincronización](/es/start/saves-and-sync/)), desinstálala, instala la versión publicada e
   impórtalas.
-- **«No hay suficiente espacio»:** la instalación necesita sitio para el `.apk` y para la app ya desempaquetada.
-  Libera unos 4 GB y vuelve a intentarlo.
+- **«No hay suficiente espacio»:** la instalación necesita sitio para el `.apk` y para la app ya desempaquetada, y las
+  descargas del primer inicio, unos 1,4 GB más. Libera unos 3 GB y vuelve a intentarlo. Para ahorrar espacio, no
+  descargues la música ni el arte: son opcionales, y **Opciones → Más → Contenido descargado** también los quita más
+  adelante.
 - **No hay botón Instalar, o la opción está en gris:** el dispositivo lo gestiona tu trabajo o tu centro de estudios,
   o tiene un control parental que bloquea los orígenes desconocidos. Juega en Chrome.
 - **¿Sigues atascado?** Pregunta en el [Discord de la comunidad](https://discord.gg/tCy5tqu46j) o

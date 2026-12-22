@@ -22,7 +22,7 @@ un motor de reglas que sigue la Guía de referencia oficial, no como un catálog
   [Campañas](/es/play/campaigns/).
 - **Contenido de la comunidad** desde la Tienda de mods del juego. Consulta [La Tienda de mods](/es/mods/mod-store/).
 
-El juego está en inglés y en español, con las cartas escaneadas en español en las versiones en español.
+El juego está en inglés y en español, con las cartas escaneadas en español cuando juegas en español.
 
 ## Dónde está cada cosa
 
