@@ -23,7 +23,7 @@ cartas ni del cliente.
 | `@mc/ui` | Componentes web de Lit solo de presentación y los tokens de diseño. Sin estado de partida. |
 | `@mc/mod-sdk` | El esquema de los paquetes, el DSL y la herramienta `mc-pack` para los paquetes de la comunidad, publicado en npm. |
 | `@mc/sync-worker` | El Worker de Cloudflare: sincronización entre dispositivos, cuentas, repeticiones compartidas, estadísticas globales y salas en vivo. |
-| `@mc/room-server` | Las mismas salas en vivo en un solo proceso de Node con SQLite, para [tu propio servidor](/es/online/self-hosting/). Se publica como imagen de Docker. |
+| `@mc/room-server` | Las mismas salas en vivo en un solo proceso de Node con SQLite, para [tu propio servidor](/es/online/self-hosting/). Se publica como imagen de Docker y como descargas para Windows, macOS y Linux. |
 
 ## El motor
 

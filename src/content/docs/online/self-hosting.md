@@ -1,6 +1,6 @@
 ---
 title: Run your own room server
-description: Host the game's online rooms yourself with Docker - a compose file, docker run, the first-time setup, your home network or HTTPS, settings, the admin panel and updates.
+description: Host the game's online rooms yourself with Docker or a download for Windows, macOS or Linux - a compose file, docker run, the first-time setup, your home network or HTTPS, settings, the admin panel and updates.
 sidebar:
   order: 3
 ---
@@ -14,7 +14,7 @@ a home server, a NAS, a Raspberry Pi or a small cloud machine, and play with you
 - **Only people with its password get in**, to host, join or watch.
 - Single player and offline play never depend on any server.
 
-You need Docker. For friends outside your home, or anyone who plays on an iPhone, in Firefox or in Safari, you also
+You need Docker, or [the download for your system](#without-docker). For friends outside your home, or anyone who plays on an iPhone, in Firefox or in Safari, you also
 need a domain name.
 
 ## The image
@@ -91,6 +91,54 @@ docker run -d --name mc-room-server --restart unless-stopped -p 127.0.0.1:8787:8
 A container made this way keeps its ports and variables. To change one, remove it with `docker rm -f mc-room-server` and
 run the command again with the change. The volume keeps the data.
 
+## Without Docker
+
+From v1.10.0 on, every release also has the room server for Windows, macOS and Linux as one download that needs nothing else
+installed. It is the same server with the same admin panel. Take your file from the
+[latest release](https://github.com/quincarter/marvel-champions-digital-game/releases/latest):
+
+| System | File | Start it with |
+| --- | --- | --- |
+| Windows (64-bit Intel or AMD) | `RoomServer-<version>-Windows-x64.zip` | `Start room server.cmd` |
+| macOS (Apple silicon and Intel) | `RoomServer-<version>-macOS.tar.gz` | `Start room server.command` |
+| Linux (64-bit Intel, AMD and ARM) | `RoomServer-<version>-Linux.tar.gz` | `./start-room-server` |
+
+1. Unpack the whole file.
+2. Start the server from the unpacked folder: double-click the start file on Windows and macOS, or run it in a terminal on
+   Linux.
+3. The window shows the password for your players, the admin panel's address and a one-time password for the panel. Go on
+   with [Set it up](#set-it-up).
+4. Keep the window open while people play. Closing it, or pressing Ctrl+C, stops the server.
+
+The first time, your system may ask about it:
+
+- **Windows** may say it protected your PC, because the start file isn't signed. Choose **More info**, then **Run anyway**.
+- **macOS** may say it can't check the file. Open System Settings, then **Privacy & Security**, and choose **Open Anyway**. It
+  may ask again for `node`, which runs the server.
+- **The firewall** may ask about **Node.js**. Allow it on private networks, or nobody else can reach the server.
+
+The server keeps its data in a folder of yours, not in its own. The first line in the window names it:
+
+| System | Data folder |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\Marvel Champions Room Server` |
+| macOS | `~/Library/Application Support/Marvel Champions Room Server` |
+| Linux | `~/.local/share/marvel-champions-room-server` |
+
+- **To update**, stop the server, unpack the new download and start that one. Your data stays.
+- **To back it up**, stop the server and copy the data folder. Keep the copy private, since it holds the password.
+- **To start it with the computer**, add the start file to your system's startup programs, or make a systemd user service on
+  Linux.
+
+If you lose your password for the panel, stop the server and run this in a terminal, in the server's folder. It prints a new
+one-time password for `admin`:
+
+| System | Command |
+| --- | --- |
+| Windows | `cmd /c "Start room server.cmd" reset-admin` |
+| macOS | `"./Start room server.command" reset-admin` |
+| Linux | `./start-room-server reset-admin` |
+
 ## Set it up
 
 If the server runs on another machine, such as a NAS or a cloud machine, first run this on your own computer, with your
@@ -100,8 +148,8 @@ server's name, and leave it open. It brings the panel to your computer without p
 ssh -L 8788:localhost:8788 your-server
 ```
 
-Open `http://localhost:8788` and sign in as `admin` with the one-time password from the log. The
-first sign-in takes you through the setup:
+Open `http://localhost:8788` and sign in as `admin` with the one-time password from the log, or from
+the window [without Docker](#without-docker). The first sign-in takes you through the setup:
 
 1. **Account:** your own password for the panel, at least 12 characters.
 2. **Name:** what players see when they add your server, up to 40 characters.
@@ -116,9 +164,17 @@ before it stops working.
 
 ## Let players in
 
-So far only this computer can reach the server. Where your players are decides what comes next.
+With Docker, so far only this computer can reach the server. Where your players are decides what comes next.
 
 ### On your home network
+
+[Without Docker](#without-docker), the server is on your network already: choose **Only people on my home network** in the
+panel. It then shows up by itself in **Play online**, under **LAN games**, in the desktop and Android apps on your network.
+**Use** asks for the server's password, and from then on that player's rooms are on your server. To turn this off, use **Find on
+home network** under **Network** in the panel. If the computer has a firewall, let
+TCP port 8787 and UDP port 47624 in.
+
+With Docker, games can't find the server by themselves, so players type its address:
 
 1. In the compose file, change `"127.0.0.1:8787:8787"` to `"8787:8787"`. Leave the admin panel's line as it is.
 2. Run `docker compose up -d`. If the computer has a firewall, let port 8787 in. With `docker run`, make the container
@@ -199,6 +255,9 @@ location / {
 }
 ```
 
+[Without Docker](#without-docker), run the proxy on the same computer and have it pass connections to `localhost:8787`. Before
+you start the server, set the variables `TRUST_PROXY` to `true` and `HOST` to `127.0.0.1`.
+
 :::caution[Keep the proxy the only way in]
 `TRUST_PROXY` makes the server believe the player addresses the proxy reports. If port 8787 can also be reached
 directly, anyone can claim any address and get around the limits. That is why this file does not publish port 8787. If your proxy runs outside Compose, publish the port as `127.0.0.1:8787:8787`.
@@ -236,7 +295,8 @@ official server for that room only, and the rooms you host stay on yours.
 ## Settings
 
 The server's name, its address and the players' password are under **Settings** in the [admin panel](#the-admin-panel).
-Everything else is an environment variable: under `environment` in the compose file, or with `-e` in `docker run`. To
+Everything else is an environment variable: under `environment` in the compose file, or with `-e` in `docker run`.
+[Without Docker](#without-docker), set it before you start the server. To
 apply a change, run `docker compose up -d` again, or [make the container again](#or-with-docker-run).
 
 | Variable | Default | What it does |
@@ -303,7 +363,7 @@ The panel is there when `ADMIN_PORT` is set, as in the files above. It speaks En
   long the server has been running.
 - **Settings** has the server's name, how players reach it, their password, and the message to send them.
 
-If you lose your own password, this prints a new one-time password for `admin`:
+If you lose your own password, this prints ([without Docker](#without-docker), use the download's own command) a new one-time password for `admin`:
 
 ```sh
 docker compose exec room-server node room-server.mjs reset-admin
@@ -316,6 +376,8 @@ Players never need it. To open it from another computer, use the SSH tunnel from
 :::
 
 ## Update it
+
+This is for Docker. The downloads have [their own way](#without-docker).
 
 ```sh
 docker compose pull
@@ -332,6 +394,8 @@ With `docker run`, pull the new image, remove the old container with `docker rm 
 command again. The volume keeps the rooms.
 
 ## Back it up
+
+This is for Docker. The downloads have [their own way](#without-docker).
 
 Rooms last only while people use them, but the password and everyone's sign-in are worth keeping. Copy the whole data
 volume while the server is stopped. Run this in the folder your compose file is in:
