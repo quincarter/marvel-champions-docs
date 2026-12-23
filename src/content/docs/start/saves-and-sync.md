@@ -72,8 +72,8 @@ Use Export or sync instead.
 An account is optional. Sign in with Google, Discord or a code sent to your email, and your saves sync to the account, with
 no recovery code to keep. Open it with the **Profile** button on the Title screen.
 
-- **In the browser for now.** Signing in from the desktop and phone apps is planned ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)); they sync with a
-  recovery code.
+- **In the browser and in every app.** The Windows, macOS, Linux, Android and iOS apps open your browser to sign in, and
+  then bring you back.
 - **Recovery codes keep working.** You can stay on one, or move a device from its code to your account.
 - **Your devices** are listed on the Account page. Rename one there, or sign it out.
 - **Delete my account** removes the account, its devices and its saves in the cloud. The saves on your device stay on it.

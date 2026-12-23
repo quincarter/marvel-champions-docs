@@ -73,8 +73,8 @@ corromperlas. Usa Exportar o la sincronización.
 La cuenta es opcional. Inicia sesión con Google, Discord o un código que llega a tu correo, y tus datos se sincronizan con
 la cuenta, sin un código de recuperación que guardar. Se abre con el botón **Perfil** de la pantalla de título.
 
-- **De momento, en el navegador.** Está previsto iniciar sesión desde las apps de escritorio y móvil ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159), en inglés);
-  mientras tanto se sincronizan con un código de recuperación.
+- **En el navegador y en todas las apps.** Las apps de Windows, macOS, Linux, Android e iOS abren tu navegador para iniciar
+  sesión y después te devuelven al juego.
 - **Los códigos de recuperación siguen funcionando.** Puedes seguir con uno o pasar un dispositivo de su código a tu
   cuenta.
 - **Tus dispositivos** aparecen en la página Cuenta. Ahí puedes cambiarles el nombre o cerrar su sesión.
