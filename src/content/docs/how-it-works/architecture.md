@@ -23,7 +23,7 @@ the client.
 | `@mc/ui` | Presentational Lit web components and the design tokens. No game state. |
 | `@mc/mod-sdk` | The pack schema, the DSL and the `mc-pack` CLI for community packs, published to npm. |
 | `@mc/sync-worker` | The Cloudflare Worker: device sync, accounts, shared replays, global stats and live game rooms. |
-| `@mc/room-server` | The same live game rooms in one Node process over SQLite, for [running your own server](/online/self-hosting/). It ships as a Docker image. |
+| `@mc/room-server` | The same live game rooms in one Node process over SQLite, for [running your own server](/online/self-hosting/). It ships as a Docker image and as downloads for Windows, macOS and Linux. |
 
 ## The engine
 

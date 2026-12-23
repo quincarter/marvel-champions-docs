@@ -1,6 +1,6 @@
 ---
 title: Tu propio servidor de salas
-description: Aloja tú mismo las salas en línea del juego con Docker - un archivo de Compose, docker run, la primera configuración, tu red de casa o HTTPS, las opciones, el panel de administración y las actualizaciones. Además, el plan para las partidas en red local.
+description: Aloja tú mismo las salas en línea del juego con Docker o con una descarga para Windows, macOS o Linux - un archivo de Compose, docker run, la primera configuración, tu red de casa o HTTPS, las opciones, el panel de administración y las actualizaciones. Además, el plan para las partidas en red local.
 sidebar:
   order: 3
 ---
@@ -15,7 +15,7 @@ grupo.
 - **Solo entra quien tiene su contraseña**, para crear salas, unirse o ver partidas.
 - El modo en solitario y sin conexión nunca depende de ningún servidor.
 
-Necesitas Docker. Para amigos de fuera de tu casa, o para quien juegue en un iPhone, en Firefox o en Safari, también necesitas
+Necesitas Docker o [la descarga para tu sistema](#sin-docker). Para amigos de fuera de tu casa, o para quien juegue en un iPhone, en Firefox o en Safari, también necesitas
 un nombre de dominio.
 
 ## La imagen
@@ -94,6 +94,55 @@ docker run -d --name mc-room-server --restart unless-stopped -p 127.0.0.1:8787:8
 Un contenedor creado así conserva sus puertos y variables. Para cambiar algo, elimínalo con `docker rm -f mc-room-server` y
 repite el comando con el cambio. El volumen conserva los datos.
 
+## Sin Docker
+
+A partir de la v1.10.0, cada versión incluye también el servidor de salas para Windows, macOS y Linux en una sola descarga, que
+no necesita instalar nada más. Es el mismo servidor, con el mismo panel de administración. Descarga tu archivo de la
+[última versión](https://github.com/quincarter/marvel-champions-digital-game/releases/latest):
+
+| Sistema | Archivo | Se inicia con |
+| --- | --- | --- |
+| Windows (Intel o AMD de 64 bits) | `RoomServer-<versión>-Windows-x64.zip` | `Start room server.cmd` |
+| macOS (Apple silicon e Intel) | `RoomServer-<versión>-macOS.tar.gz` | `Start room server.command` |
+| Linux (Intel, AMD y ARM de 64 bits) | `RoomServer-<versión>-Linux.tar.gz` | `./start-room-server` |
+
+1. Descomprime el archivo entero.
+2. Inicia el servidor desde la carpeta que se crea: haz doble clic en el archivo de inicio en Windows y macOS, o ejecútalo en
+   una terminal en Linux.
+3. La ventana muestra la contraseña para tus jugadores, la dirección del panel de administración y una contraseña de un solo uso
+   para el panel. Continúa en [Configurarlo](#configurarlo).
+4. Deja la ventana abierta mientras se juega. Al cerrarla, o al pulsar Ctrl+C, el servidor se para.
+
+La primera vez, es posible que tu sistema pregunte:
+
+- **Windows** puede decir que protegió tu PC, porque el archivo de inicio no está firmado. Elige **Más información** y después
+  **Ejecutar de todas formas**.
+- **macOS** puede decir que no puede comprobar el archivo. Abre Ajustes del Sistema, entra en **Privacidad y seguridad** y elige
+  **Abrir igualmente**. Puede volver a preguntar por `node`, que es lo que ejecuta el servidor.
+- **El cortafuegos** puede preguntar por **Node.js**. Permítelo en redes privadas, o nadie más podrá llegar al servidor.
+
+El servidor guarda sus datos en una carpeta tuya, no en la suya. La primera línea de la ventana dice cuál es:
+
+| Sistema | Carpeta de datos |
+| --- | --- |
+| Windows | `%LOCALAPPDATA%\Marvel Champions Room Server` |
+| macOS | `~/Library/Application Support/Marvel Champions Room Server` |
+| Linux | `~/.local/share/marvel-champions-room-server` |
+
+- **Para actualizarlo**, detén el servidor, descomprime la nueva descarga e inicia esa. Tus datos se conservan.
+- **Para hacer una copia**, detén el servidor y copia la carpeta de datos. Guárdala en privado, porque contiene la contraseña.
+- **Para que arranque con el ordenador**, añade el archivo de inicio a los programas de inicio de tu sistema, o crea un servicio
+  de usuario de systemd en Linux.
+
+Si pierdes tu contraseña del panel, detén el servidor y ejecuta esto en una terminal, en la carpeta del servidor. La ventana
+muestra entonces otra de un solo uso para `admin`:
+
+| Sistema | Comando |
+| --- | --- |
+| Windows | `cmd /c "Start room server.cmd" reset-admin` |
+| macOS | `"./Start room server.command" reset-admin` |
+| Linux | `./start-room-server reset-admin` |
+
 ## Configurarlo
 
 Si el servidor está en otra máquina, como un NAS o una máquina en la nube, ejecuta antes esto en tu propio ordenador, con el
@@ -104,7 +153,7 @@ ssh -L 8788:localhost:8788 tu-servidor
 ```
 
 Abre `http://localhost:8788` e inicia sesión como `admin` con la contraseña de un solo uso del
-registro. La primera vez, el panel te guía por la configuración:
+registro, o de la ventana si lo ejecutas [sin Docker](#sin-docker). La primera vez, el panel te guía por la configuración:
 
 1. **Cuenta:** tu propia contraseña para el panel, de 12 caracteres como mínimo.
 2. **Nombre:** lo que ven los jugadores cuando añaden tu servidor, hasta 40 caracteres.
@@ -119,9 +168,17 @@ solo uso, y la anterior deja de servir.
 
 ## Dejar entrar a los jugadores
 
-Hasta ahora solo llega al servidor este ordenador. Lo que sigue depende de dónde estén tus jugadores.
+Con Docker, hasta ahora solo llega al servidor este ordenador. Lo que sigue depende de dónde estén tus jugadores.
 
 ### En tu red de casa
+
+[Sin Docker](#sin-docker), el servidor ya está en tu red: elige **Solo gente de mi red de casa** en el panel. Entonces aparece
+solo en **Jugar en línea**, en **Partidas LAN**, en las apps de escritorio y de Android de tu red. **Usar** pide la contraseña del
+servidor, y desde ese momento las salas de ese jugador están en tu servidor. Para desactivarlo, usa **Encontrar en la red de
+casa**, en **Red**, dentro del panel. Si el ordenador tiene un cortafuegos, deja
+pasar el puerto TCP 8787 y el puerto UDP 47624.
+
+Con Docker, el juego no puede encontrar el servidor solo, así que los jugadores escriben su dirección:
 
 1. En el archivo de Compose, cambia `"127.0.0.1:8787:8787"` por `"8787:8787"`. Deja como está la línea del panel de
    administración.
@@ -206,6 +263,9 @@ location / {
 }
 ```
 
+[Sin Docker](#sin-docker), ejecuta el proxy en el mismo ordenador y haz que pase las conexiones a `localhost:8787`. Antes de
+iniciar el servidor, pon la variable `TRUST_PROXY` en `true` y `HOST` en `127.0.0.1`.
+
 :::caution[Que el proxy sea la única entrada]
 Con `TRUST_PROXY`, el servidor se fía de las direcciones de los jugadores que le indica el proxy. Si también se puede
 llegar directamente al puerto 8787, cualquiera puede hacerse pasar por otra dirección y saltarse los límites. Por eso este
@@ -248,7 +308,8 @@ el servidor oficial solo para esa sala, y las que tú creas siguen en el tuyo.
 
 El nombre del servidor, su dirección y la contraseña de los jugadores están en **Ajustes**, en el
 [panel de administración](#el-panel-de-administración). Todo lo demás son variables de entorno: en `environment`, en el
-archivo de Compose, o con `-e` en `docker run`. Para aplicar un cambio, vuelve a ejecutar
+archivo de Compose, o con `-e` en `docker run`. [Sin Docker](#sin-docker), ponlas
+antes de iniciar el servidor. Para aplicar un cambio, vuelve a ejecutar
 `docker compose up -d` o [vuelve a crear el contenedor](#o-con-docker-run).
 
 | Variable | Por defecto | Qué hace |
@@ -318,7 +379,7 @@ El panel está disponible cuando pones `ADMIN_PORT`, como en los archivos de arr
   direcciones IP, y cuánto tiempo lleva en marcha el servidor.
 - **Ajustes** tiene el nombre del servidor, cómo llegan los jugadores, su contraseña y el mensaje para enviarles.
 
-Si pierdes tu propia contraseña, esto muestra otra de un solo uso para `admin`:
+Si pierdes tu propia contraseña, esto muestra ([sin Docker](#sin-docker), usa el comando de la descarga) otra de un solo uso para `admin`:
 
 ```sh
 docker compose exec room-server node room-server.mjs reset-admin
@@ -332,6 +393,8 @@ no un puerto más abierto.
 :::
 
 ## Actualizarlo
+
+Esto es para Docker. Las descargas tienen [su propia forma](#sin-docker).
 
 ```sh
 docker compose pull
@@ -348,6 +411,8 @@ Con `docker run`, descarga la imagen nueva, elimina el contenedor anterior con `
 mismo comando. El volumen conserva las salas.
 
 ## Hacer una copia
+
+Esto es para Docker. Las descargas tienen [su propia forma](#sin-docker).
 
 Las salas duran solo mientras alguien las usa, pero conviene guardar la contraseña y el acceso de los jugadores. Copia
 todo el volumen de datos con el servidor parado. Ejecuta esto en la carpeta donde está tu archivo de Compose:
