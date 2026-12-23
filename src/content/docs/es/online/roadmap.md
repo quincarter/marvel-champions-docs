@@ -24,10 +24,10 @@ GitHub (en inglés), donde están los detalles y el avance. Los planes cambian: 
 
 ### Añadido en la v1.9.0
 
-- **Buscar partida**: busca y filtra en **En vivo**, o pulsa **Partida rápida** para conseguir asiento en una sala abierta
+- **[Buscar partida](/es/online/rooms/#buscar-partida)**: busca y filtra en **En vivo**, o pulsa **Partida rápida** para conseguir asiento en una sala abierta
   que encaje. Para publicar una sala en el servidor oficial hace falta una cuenta; para ver las salas y unirse, no
   ([#885](https://github.com/quincarter/marvel-champions-digital-game/issues/885), [#1598](https://github.com/quincarter/marvel-champions-digital-game/issues/1598), [#1599](https://github.com/quincarter/marvel-champions-digital-game/issues/1599)).
-- **Sacar a alguien de tu sala**, y no dejarle volver si así lo quieres ([#1598](https://github.com/quincarter/marvel-champions-digital-game/issues/1598)).
+- **[Sacar a alguien de tu sala](/es/online/rooms/#sacar-a-alguien-de-tu-sala)**, y no dejarle volver si así lo quieres ([#1598](https://github.com/quincarter/marvel-champions-digital-game/issues/1598)).
 
 ### Añadido en la v1.8.0
 
@@ -35,7 +35,7 @@ GitHub (en inglés), donde están los detalles y el avance. Los planes cambian: 
   ([#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956)).
 - **[Cuentas](/es/start/saves-and-sync/#cuentas) en todas las apps**: inicia sesión también en Windows, macOS, Linux,
   Android e iOS ([#1482](https://github.com/quincarter/marvel-champions-digital-game/issues/1482)).
-- **¿Todos a punto?**: el anfitrión pregunta si todos están listos ([#1490](https://github.com/quincarter/marvel-champions-digital-game/issues/1490)).
+- **[¿Todos a punto?](/es/online/rooms/#todos-a-punto)**: el anfitrión pregunta si todos están listos ([#1490](https://github.com/quincarter/marvel-champions-digital-game/issues/1490)).
 - **Tu servidor, tus reglas**: quién puede entrar, nombres y contraseñas de las salas, límites para las salas nuevas, y tu
   propio logotipo y fondo ([#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454)).
 

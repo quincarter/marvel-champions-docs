@@ -24,10 +24,10 @@ and progress are. Plans change: the issue is the source of truth.
 
 ### Added in v1.9.0
 
-- **Find a game**: search and filter **Live now**, or press **Quick match** to get a seat in an open room that fits.
+- **[Find a game](/online/rooms/#find-a-game)**: search and filter **Live now**, or press **Quick match** to get a seat in an open room that fits.
   Listing a room on the official server needs an account; browsing and joining don't
   ([#885](https://github.com/quincarter/marvel-champions-digital-game/issues/885), [#1598](https://github.com/quincarter/marvel-champions-digital-game/issues/1598), [#1599](https://github.com/quincarter/marvel-champions-digital-game/issues/1599)).
-- **Remove someone from your room**, and keep them out if you want to ([#1598](https://github.com/quincarter/marvel-champions-digital-game/issues/1598)).
+- **[Remove someone from your room](/online/rooms/#remove-someone-from-your-room)**, and keep them out if you want to ([#1598](https://github.com/quincarter/marvel-champions-digital-game/issues/1598)).
 
 ### Added in v1.8.0
 
@@ -35,7 +35,7 @@ and progress are. Plans change: the issue is the source of truth.
   ([#956](https://github.com/quincarter/marvel-champions-digital-game/issues/956)).
 - **[Accounts](/start/saves-and-sync/#accounts) in every app**: sign in on Windows, macOS, Linux, Android and iOS too
   ([#1482](https://github.com/quincarter/marvel-champions-digital-game/issues/1482)).
-- **Ready check**: the host asks whether everyone is ready ([#1490](https://github.com/quincarter/marvel-champions-digital-game/issues/1490)).
+- **[Ready check](/online/rooms/#ready-check)**: the host asks whether everyone is ready ([#1490](https://github.com/quincarter/marvel-champions-digital-game/issues/1490)).
 - **Your server, your rules**: who can join, room names and passwords, limits for new rooms, and your own logo and
   background ([#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454)).
 

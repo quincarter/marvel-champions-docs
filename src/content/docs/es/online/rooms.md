@@ -1,6 +1,6 @@
 ---
 title: Salas en línea
-description: Ver una partida en vivo, crear salas y unirte a ellas, jugar juntos cada uno en su dispositivo, Multijugador épico y Civil War competitivo.
+description: Ver una partida en vivo, crear salas y unirte a ellas, buscar partida en En vivo o con Partida rápida, jugar juntos cada uno en su dispositivo, Multijugador épico y Civil War competitivo.
 sidebar:
   order: 1
 ---
@@ -29,12 +29,65 @@ botón en Discord.
 - Cada jugador elige su héroe y su mazo, también mazos personalizados. El anfitrión comprueba todos los mazos al
   **empezar**.
 - El anfitrión elige juego estricto o **Control del anfitrión**, quién puede **Deshacer** y si la sala aparece en
-  **En vivo** para que cualquiera la vea. Esa lista se actualiza sola mientras la miras y muestra cuántas
-  personas faltan en cada sala.
+  [**En vivo**](#buscar-partida) para que cualquiera la encuentre.
+- ¿No sabes si están todos? Pregunta [si están a punto](#todos-a-punto).
 - Todos tienen que usar la misma versión del juego. Si no, la sala dice quién tiene que actualizar. La versión web y las
   apps pueden ejecutar código distinto, así que abre la sala en el mismo tipo de versión que el anfitrión.
 
 Para jugar en una misma red sin internet, crea una [partida LAN](/es/online/lan-games/).
+
+## Buscar partida
+
+**Jugar en línea** tiene dos formas de encontrar una sala sin código. Ninguna necesita una cuenta.
+
+### En vivo
+
+**En vivo** muestra las salas cuyos anfitriones han querido publicarlas. Se actualiza sola mientras la miras y dice cuántas
+personas faltan en cada sala. Pulsa **Unirse**, o **Mirar** para seguir la partida.
+
+- **Busca** por escenario, nombre de la sala o anfitrión. No importan las pequeñas erratas.
+- **Filtros** acorta la lista: **Con asientos libres**, **Sin empezar**, **Misma versión que la mía**, dificultad, modo e
+  idioma. **Misma versión que la mía** está activado al principio, porque solo puedes jugar en una sala con tu versión. La
+  página dice cuántas salas ocultan los filtros.
+- **Oculta una sala o a un anfitrión** desde el menú **⋯** de la sala. Con la sincronización en la nube activada, siguen
+  ocultos también en tus otros dispositivos. **Mostrar ocultas**, en **Filtros**, los recupera.
+- **Denunciar**, en el mismo menú, abre una incidencia de GitHub con los datos de la sala ya escritos. La incidencia es
+  pública, y para enviarla necesitas una cuenta de GitHub.
+
+Para publicar tu propia sala, activa **Mostrar en En vivo** en la sala de espera. En el servidor oficial hace falta una
+[cuenta](/es/start/saves-and-sync/#cuentas). Cualquiera podrá ver entonces el nombre de la sala, el escenario y los
+asientos, y unirse.
+
+### Partida rápida
+
+1. Pulsa **Partida rápida** en **Jugar en línea**.
+2. Elige un escenario, una dificultad y un modo, o deja cualquiera de ellos sin concretar.
+3. Pulsa **Buscar asiento**. El juego te sienta en una sala abierta que encaje, primero en las más llenas, para que las
+   partidas empiecen antes.
+
+Si no encaja ninguna, el juego te ofrece crear una sala publicada con lo que elegiste. La partida rápida solo mira salas
+publicadas con tu misma versión que no han empezado. Deja fuera las salas con contraseña, aquellas en las que el anfitrión
+aprueba cada asiento, las que ocultaste y las campañas.
+
+## ¿Todos a punto?
+
+El anfitrión puede pulsar **¿Todos a punto?** en la sala de espera, o en el menú de pausa durante una partida. A los demás jugadores con asiento les
+sale un aviso con **A punto** y **Aún no**, y tienen 30 segundos para responder. El anfitrión ve cada respuesta en cuanto
+llega y puede volver a preguntar.
+
+Es solo una pregunta: nada empieza por sí solo, y el anfitrión puede empezar sin esperarla.
+
+## Sacar a alguien de tu sala
+
+El anfitrión puede sacar a cualquiera, antes o durante la partida: pulsa **Sacar** junto a su nombre en la sala de espera, o en
+**Sala** en el menú de pausa. En una sala épica solo puede hacerlo el organizador. El juego pregunta antes:
+
+- **Sacar:** sale de la sala y su asiento queda libre. Puede volver con el enlace o el código.
+- **Sacar y no dejar volver:** además no puede volver a esta sala, ni mirarla, con otro nombre desde el mismo dispositivo,
+  cuenta o red. Puede que otras personas de esa red tampoco puedan entrar.
+
+Si cambias de idea, pulsa **Dejar volver a los jugadores sacados** en **Ajustes de la mesa**, en la sala de espera. Durante una
+partida, el héroe del jugador que sacaste sigue en juego: toma su asiento o dáselo a otra persona.
 
 ## Jugar juntos
 
