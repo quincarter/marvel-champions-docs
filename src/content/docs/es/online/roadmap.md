@@ -1,14 +1,23 @@
 ---
 title: Lo que viene en línea
-description: Lo que el juego en línea ya tiene, lo que llega en la próxima versión, y el plan para un anfitrión siempre encendido, información oculta y llaves de acceso.
+description: Lo que el juego en línea ya tiene y el plan para un anfitrión siempre encendido, información oculta y llaves de acceso.
 sidebar:
   order: 4
 ---
 
-Este es el plan para el juego en línea a diciembre de 2026, después de la v1.10.0. Cada punto enlaza su incidencia de
+Este es el plan para el juego en línea a diciembre de 2026, después de la v1.11.0. Cada punto enlaza su incidencia de
 GitHub (en inglés), donde están los detalles y el avance. Los planes cambian: la incidencia manda.
 
 ## Ya en el juego
+
+### Añadido en la v1.11.0
+
+- **Salas guardadas y copias de seguridad** en el panel de administración del servidor: copia las salas cada día o cuando
+  quieras, y restáuralas en el mismo servidor o en otro ([#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454)).
+- **Más en la página Cuenta** ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)):
+  - Exportar tus datos, o importar un archivo de guardado a tu cuenta.
+  - Añadir y quitar formas de iniciar sesión, y ver cuánto espacio en la nube ocupan tus datos.
+  - Mover partidas a otra cuenta, para dos personas cuyos datos se mezclaron en una sola.
 
 ### Añadido en la v1.10.0
 
@@ -49,17 +58,6 @@ GitHub (en inglés), donde están los detalles y el avance. Los planes cambian: 
 - **[Tu propio servidor de salas](/es/online/self-hosting/)** con Docker y un panel de administración, y enlaces que llevan a
   tus amigos hasta él ([#1393](https://github.com/quincarter/marvel-champions-digital-game/issues/1393), [#1394](https://github.com/quincarter/marvel-champions-digital-game/issues/1394), [#1395](https://github.com/quincarter/marvel-champions-digital-game/issues/1395), [#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454), [#1456](https://github.com/quincarter/marvel-champions-digital-game/issues/1456)).
 - **En vivo** se actualiza sola ([#1392](https://github.com/quincarter/marvel-champions-digital-game/issues/1392)) y la sala de espera muestra el ping de cada jugador ([#1419](https://github.com/quincarter/marvel-champions-digital-game/issues/1419)).
-
-## En la próxima versión
-
-Esto ya está terminado y previsto para la v1.11.0:
-
-- **Salas guardadas y copias de seguridad** en el panel de administración del servidor: copia las salas cada día o cuando
-  quieras, y restáuralas en el mismo servidor o en otro ([#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454)).
-- **Más en la página Cuenta** ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)):
-  - Exportar tus datos, o importar un archivo de guardado a tu cuenta.
-  - Añadir y quitar formas de iniciar sesión, y ver cuánto espacio en la nube ocupan tus datos.
-  - Mover partidas a otra cuenta, para dos personas cuyos datos se mezclaron en una sola.
 
 ## Qué está previsto
 

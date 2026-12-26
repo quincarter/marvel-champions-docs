@@ -1,14 +1,23 @@
 ---
 title: What's next online
-description: What online play has today, what comes in the next release, and the plan for an always-on host, hidden information and passkeys.
+description: What online play has today, and the plan for an always-on host, hidden information and passkeys.
 sidebar:
   order: 4
 ---
 
-This is the plan for online play as of December 2026, after v1.10.0. Each item links its GitHub issue, where the details
+This is the plan for online play as of December 2026, after v1.11.0. Each item links its GitHub issue, where the details
 and progress are. Plans change: the issue is the source of truth.
 
 ## In the game now
+
+### Added in v1.11.0
+
+- **Stored rooms and backups** in the room server's admin panel: back the rooms up every day or when you want, and
+  restore them on the same server or another one ([#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454)).
+- **More on the Account page** ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)):
+  - Export your data, or import a save file into your account.
+  - Add and remove ways to sign in, and see how much cloud space your saves use.
+  - Move games to another account, for two people whose saves got mixed in one.
 
 ### Added in v1.10.0
 
@@ -48,17 +57,6 @@ and progress are. Plans change: the issue is the source of truth.
 - **[Your own room server](/online/self-hosting/)** with Docker and an admin panel, and links that take friends to it
   ([#1393](https://github.com/quincarter/marvel-champions-digital-game/issues/1393), [#1394](https://github.com/quincarter/marvel-champions-digital-game/issues/1394), [#1395](https://github.com/quincarter/marvel-champions-digital-game/issues/1395), [#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454), [#1456](https://github.com/quincarter/marvel-champions-digital-game/issues/1456)).
 - **Live now** updates by itself ([#1392](https://github.com/quincarter/marvel-champions-digital-game/issues/1392)), and the lobby shows everyone's ping ([#1419](https://github.com/quincarter/marvel-champions-digital-game/issues/1419)).
-
-## Coming in the next release
-
-These are finished and planned for v1.11.0:
-
-- **Stored rooms and backups** in the room server's admin panel: back the rooms up every day or when you want, and
-  restore them on the same server or another one ([#1454](https://github.com/quincarter/marvel-champions-digital-game/issues/1454)).
-- **More on the Account page** ([#1159](https://github.com/quincarter/marvel-champions-digital-game/issues/1159)):
-  - Export your data, or import a save file into your account.
-  - Add and remove ways to sign in, and see how much cloud space your saves use.
-  - Move games to another account, for two people whose saves got mixed in one.
 
 ## What's planned
 
