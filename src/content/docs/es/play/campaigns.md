@@ -11,10 +11,33 @@ S.H.I.E.L.D._, _Fear No Evil_ y _Shadowland_.
 
 - **El registro de campaña** pasa de un escenario al siguiente: mejoras, obligaciones, decisiones y todo lo que lleva
   cada caja, con sus propios pasos entre partidas.
+- **El mapa de la campaña** muestra dónde están tus héroes ([cómo abrirlo](#el-mapa-de-la-campaña)).
 - **Las campañas expertas** siguen las reglas de campaña experta de cada caja.
 - **Los momentos de la historia** muestran la historia de la caja entre escenarios.
 - **Heroico y Escaramuza** se pueden elegir en cada escenario de una campaña (consulta [Modos de juego](/es/play/modes/)).
 - **Los héroes y mazos personalizados** de la Tienda de mods pueden unirse a una campaña.
+
+## El mapa de la campaña
+
+Cada campaña tiene su propio mapa, con un lugar para cada escenario. Muestra dónde están tus héroes y qué lugar es el
+siguiente. Elige un lugar en el que ya has estado y te dirá qué ganaste o perdiste allí. Los lugares a los que no has
+llegado siguen ocultos.
+
+Para abrirlo:
+
+1. En la pantalla de título, elige **Campaña**.
+2. Elige tu campaña y luego **Continuar ▸**.
+3. En la portada de la campaña, elige **El Mapa ▸**.
+
+![Los botones de la portada de una campaña: Leer el número 1, Expediente, El Mapa y Campaña Experto.](../../../../assets/campaign-cover-buttons-es.webp)
+
+- **Una campaña nueva** no tiene el botón del mapa hasta que eliges **Firmar la plantilla** y firmas con tus héroes.
+  Después, **El Mapa ▸** está en la portada. El botón **◂ Números**, arriba en el Informe, también lleva al mapa (en un
+  móvil es solo **◂**).
+- **Una campaña que empezaste antes de la v1.11.0** también tiene su mapa.
+- **Una campaña terminada:** elígela y luego **Releer la partida** para volver a ver su mapa.
+- **Una campaña sellada** todavía no se puede empezar. Elígela para ver cómo abrirla, o ábrela en **Opciones ▸
+  Desbloqueos**.
 
 ## Los escenarios se desbloquean uno a uno
 
