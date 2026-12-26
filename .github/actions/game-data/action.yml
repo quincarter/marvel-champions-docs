@@ -1,4 +1,4 @@
-# Checks out the game repository at its latest release tag (only the card data the docs read) into ./game, then
+# Checks out the game repository at its latest release tag (only the parts the docs read) into ./game, then
 # generates the hero dossiers, the card search data, the Rules Reference and the Settings page from it (scripts/generate-game-pages.ts). Run after pnpm install.
 name: Game data
 description: Generate the pages built from the game's card data, at its latest release.
@@ -23,6 +23,7 @@ runs:
         fetch-depth: 1
         sparse-checkout: |
           packages/content
+          packages/engine
           packages/client/src/content
           packages/client/src/i18n
           packages/client/src/art
@@ -31,6 +32,14 @@ runs:
           packages/client/src/progression
           docs/rules
         persist-credentials: false
+    # The game's packages import each other by name (the settings read the engine's), and the game's own dependencies are
+    # not installed here, so link each package that was checked out where Node looks for it.
+    - name: Link the game's packages
+      shell: bash
+      run: |
+        set -euo pipefail
+        mkdir -p game/node_modules/@mc
+        for package in content engine; do ln -s "../../packages/$package" "game/node_modules/@mc/$package"; done
     - name: Generate the hero dossiers and card data
       shell: bash
       env:
