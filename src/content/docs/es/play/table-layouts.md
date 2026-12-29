@@ -1,0 +1,109 @@
+---
+title: Disposiciones de la mesa
+description: Las mesas Clásica, Tapete y Cara a cara, cómo elegir una y todas las opciones sobre el aspecto de la mesa.
+sidebar:
+  order: 4
+---
+
+El juego puede colocar la mesa de tres maneras. En todas se juega a lo mismo y con las mismas reglas: solo cambian el
+sitio y el tamaño de las cartas. Puedes cambiar cuando quieras, incluso a mitad de una partida, sin perder nada.
+
+| Mesa | Cómo es | Va bien para |
+| --- | --- | --- |
+| **Clásica** | Tu héroe, el villano y cada carta en paneles claros. | Tener cada cosa siempre en su sitio. Es la mesa con la que empezó el juego. |
+| **Tapete** | Las cartas sobre dos tapetes, el del villano arriba y el tuyo abajo. | Jugar como en casa, con cartas enteras sobre la mesa. |
+| **Cara a cara** | Tu héroe y el villano frente a frente en grandes retratos, con las cartas entre los dos. | No perder de vista a los dos personajes mientras luchas. |
+
+Las partidas Épicas y Competitivas se juegan siempre en la mesa Clásica. Todas las demás usan la que elijas.
+
+## Elegir una mesa
+
+La primera vez que abres el juego con las mesas nuevas, te pregunta cuál quieres y te enseña una imagen de cada una.
+Para cambiarla después, abre **Vista de la mesa** desde cualquiera de estos sitios:
+
+- el botón **Vista de la mesa** de la propia mesa;
+- la **Pausa**;
+- **Opciones**, en la pestaña **Pantalla**;
+- el teclado: **Mayús + V**, o **Mayús + /** si el teclado está puesto para la mano derecha;
+- un mando: mantén **LT** y pulsa **View**.
+
+La Clásica está siempre disponible. Puede que la app necesite conexión la primera vez que uses otra mesa. Si no puede
+cargarla, te quedas en la Clásica y puedes volver a elegir la otra cuando tengas conexión.
+
+## Tapete
+
+En un ordenador o una tableta en horizontal, cada lado tiene su propio tapete. En Vista de la mesa tienes estas
+opciones:
+
+- **Planes principales y secundarios**: a la **izquierda** o a la **derecha** del tapete del villano.
+- **Tapetes**: el tuyo sigue al héroe que juegas y el del villano sigue al villano, salvo que elijas otros. Algunos
+  tapetes se desbloquean ganando partidas, y los bloqueados dicen qué hace falta. También puedes usar una imagen tuya.
+  Se queda en tu dispositivo y los demás jugadores no la ven.
+- **Intensidad de la imagen**: cuánto se marca la imagen en un tapete.
+- **Desplegar al empezar la partida**: si los tapetes se desenrollan al comenzar.
+
+## Cara a cara
+
+Tu héroe está a la izquierda y el villano a la derecha. La opción **Cartas de héroe y villano** dice cuánto ves de sus
+cartas junto a los retratos:
+
+- **A la vista** (por defecto): la carta entera.
+- **Asomando**: solo el borde de la carta. Sale cuando ese personaje ataca o interviene.
+- **Ocultas**: sin carta, solo el retrato.
+
+En una pantalla pequeña, o con la densidad de la mesa en Tableta, hay menos sitio, así que la carta asoma o no aparece,
+elijas lo que elijas.
+
+## Opciones de las dos mesas nuevas
+
+Funcionan en Tapete y en Cara a cara. La mesa Clásica tiene un solo aspecto, así que ahí no cambian nada.
+
+### Esbirros
+
+**Esbirros** dice cómo se colocan los esbirros enfrentados a un héroe: en una **pila**, una **fila** o una
+**cuadrícula**. **Automático**, el valor por defecto, muestra una fila de cartas enteras mientras caben y una cuadrícula
+cuando no.
+
+Cuando hay demasiadas cartas para ponerlas una al lado de otra, se agrupan. Pulsa el título del grupo para extender sus
+cartas y leerlas.
+
+### Densidad de la mesa
+
+**Densidad de la mesa** es para ordenadores y tabletas en horizontal:
+
+- **Escritorio** (por defecto) muestra las cartas enteras en filas.
+- **Tableta** muestra imágenes más grandes de las cartas en juego, una al lado de otra.
+
+Los teléfonos, las tabletas en vertical y las pantallas muy bajas usan siempre las imágenes.
+
+### Etiquetas en las cartas
+
+Con **Etiquetas en las cartas** activado, una carta vinculada lleva en el borde su nombre y cómo quitarla, y la carta de
+tu héroe dice tu forma y tus aspectos. Desactívalo para ver las cartas más limpias. Los contadores, el daño y las
+capacidades que puedes usar se siguen viendo, y Examinar lo sigue diciendo todo.
+
+### Resumen de la fase del villano
+
+Después de la fase del villano, el resumen muestra lo que ha pasado en ella. **Cuadrícula** (por defecto) muestra todos
+los pasos, uno junto a otro. **Lista** tiene una línea por cada cosa que ocurrió. Puedes cambiarlo en el propio resumen
+o en **Opciones**, junto a las demás opciones de la fase del villano.
+
+## Arrastrar para atacar, intervenir y jugar
+
+En Tapete y en Cara a cara, arrastra a tu héroe o a un aliado hasta un enemigo para atacarlo, o hasta un plan para
+intervenir en él. Una flecha sigue al puntero y dice qué va a pasar, o por qué no se puede. Funciona con ratón y en
+tabletas. En un teléfono, usa los botones.
+
+En las tres mesas también puedes arrastrar una carta hacia arriba desde tu mano para jugarla, con el ratón o con el
+dedo, también en teléfonos:
+
+- Suéltala sobre la mesa para jugarla. Si cuesta algo, pagas como siempre.
+- Suelta una mejora sobre la carta a la que va para elegir esa carta. Las cartas posibles se iluminan.
+- Una carta que no puedes jugar en ese momento dice por qué.
+- Suéltala otra vez en tu mano, o pulsa **Escape**, si cambias de idea.
+
+Los botones, los toques, el teclado y los mandos siguen funcionando, así que nunca hace falta arrastrar.
+
+## Todas las opciones en una lista
+
+La página de [Opciones](/es/play/settings/#pantalla) enumera cada opción con su valor por defecto.

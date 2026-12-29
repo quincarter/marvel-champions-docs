@@ -13,6 +13,8 @@ Un mismo cliente funciona en escritorio, tableta y teléfono, en el navegador y 
 - En los teléfonos, los controles quedan al alcance del pulgar. Un deslizamiento que termina sobre un botón nunca lo
   pulsa.
 - **Inspecciona** una carta para leerla ampliada con todo su texto.
+- **Arrastra** una carta desde tu mano para jugarla, o a tu héroe o un aliado hasta un objetivo:
+  [en qué mesas y dispositivos](/es/play/table-layouts/#arrastrar-para-atacar-intervenir-y-jugar).
 
 ## Teclado
 

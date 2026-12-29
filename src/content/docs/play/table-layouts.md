@@ -1,0 +1,107 @@
+---
+title: Table layouts
+description: The Classic, Playmat and Face-off tables, how to pick one, and every option for how the table looks.
+sidebar:
+  order: 4
+---
+
+The game can set out the table in three ways. They all play the same game with the same rules: only where the cards lie
+and how large they are changes. You can switch at any time, even in the middle of a game, and nothing in the game is
+lost.
+
+| Table | What it looks like | Good for |
+| --- | --- | --- |
+| **Classic** | Your hero, the villain and every card in clear panels. | Seeing everything in a fixed place. It's the table the game started with. |
+| **Playmat** | Cards laid out on two mats, the villain's above and yours below. | Playing the way you would at home, with whole cards on the table. |
+| **Face-off** | Your hero and the villain facing each other in big portraits, with the cards between them. | Keeping an eye on the two characters while you fight. |
+
+Epic and Competitive games are always played on the Classic table. Every other game uses the one you pick.
+
+## Choose a table
+
+The first time you open the game with the new tables, it asks which one you want and shows a picture of each. To change
+your mind later, open **Table view** from any of these:
+
+- the **Table view** button on the table;
+- **Pause**;
+- **Settings**, on the **Display** tab;
+- the keyboard: **Shift + V**, or **Shift + /** with the keyboard set for the right hand;
+- a controller: hold **LT** and press **View**.
+
+Classic is always there. The app may need a connection the first time you use another table. If it can't load it, you
+stay on Classic, and you can pick the other one again once you're connected.
+
+## Playmat
+
+On a computer or a tablet held sideways, each side has its own mat. Table view has these options for it:
+
+- **Main and side schemes**: on the **left** or the **right** of the villain's mat.
+- **Playmats**: your mat follows the hero you play and the villain's follows the villain, unless you choose others. Some
+  mats are unlocked by winning games, and a locked one says what it takes. You can also use a picture of your own. It
+  stays on your device, and other players don't see it.
+- **Picture strength**: how strongly the picture shows on a mat.
+- **Roll out at the start of a game**: whether the mats unroll as a game begins.
+
+## Face-off
+
+Your hero is on the left and the villain on the right. The **Hero and villain cards** option says how much of their own
+cards you see beside the portraits:
+
+- **Shown** (the default): the whole card.
+- **Tucked**: only the edge of the card. It slides out when that character attacks or thwarts.
+- **Hidden**: no card, only the portrait.
+
+On a small screen, or with the Tablet table density, there is less room, so the card is tucked or left out whatever you
+chose.
+
+## Options for both new tables
+
+These work on Playmat and Face-off. The Classic table has one look, so they change nothing there.
+
+### Minions
+
+**Minions** says how the minions engaged with a hero lie on the table: in a **stack**, a **row** or a **grid**.
+**Automatic**, the default, shows a row of whole cards while they fit and a grid when they don't.
+
+When there are too many cards to lie side by side, they are grouped. Press the group's heading to spread its cards out
+and read them.
+
+### Table density
+
+**Table density** is for computers and tablets held sideways:
+
+- **Desktop** (the default) shows whole cards in rows.
+- **Tablet** shows larger pictures of the cards in play, side by side.
+
+Phones, tablets held upright and very low screens always show the pictures.
+
+### Labels on cards
+
+With **Labels on cards** on, an attached card has its name and how to remove it written along its edge, and your hero's
+card says your form and aspects. Turn it off for cleaner cards. Counters, damage and abilities you can use still show,
+and Inspect still says everything.
+
+### Villain phase recap
+
+After the villain phase, the recap shows what happened in it. **Grid** (the default) shows every step side by side.
+**List** has one line for each thing that happened. Change it in the recap itself or in
+**Settings**, with the other villain phase options.
+
+## Drag to attack, thwart and play
+
+On Playmat and Face-off, drag your hero or an ally onto an enemy to attack it, or onto a scheme to thwart it. An arrow
+follows the pointer and says what will happen, or why it can't. This works with a mouse and on a tablet. On a phone, use
+the buttons.
+
+On all three tables you can also drag a card up out of your hand to play it, with a mouse or a finger, phones included:
+
+- Drop it over the table to play it. If it costs something, you pay as usual.
+- Drop an upgrade on the card it goes on to choose that card. The cards it can go on light up.
+- A card you can't play right now says why.
+- Drop it back on your hand, or press **Escape**, to change your mind.
+
+Buttons, taps, the keyboard and controllers all still work, so you never have to drag.
+
+## Every option in one list
+
+The [Settings](/play/settings/#display) page lists each option with its default.

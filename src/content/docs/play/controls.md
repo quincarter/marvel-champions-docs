@@ -12,6 +12,8 @@ One client runs on desktop, tablet and phone, in the browser and in every app.
 - On desktop, **hover** any card face to see it enlarged.
 - On phones the layout keeps the controls within reach of your thumb. A swipe that ends over a button never presses it.
 - **Inspect** a card to read it enlarged with its full text.
+- **Drag** a card out of your hand to play it, or your hero or an ally onto a target:
+  [which tables and devices](/play/table-layouts/#drag-to-attack-thwart-and-play).
 
 ## Keyboard
 
