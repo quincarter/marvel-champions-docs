@@ -44,7 +44,7 @@ opciones:
 
 ## Cara a cara
 
-Tu héroe está a la izquierda y el villano a la derecha. La opción **Cartas de héroe y villano** dice cuánto ves de sus
+Tu héroe está a la izquierda y el villano a la derecha, y las cartas de cada bando están junto a su propio retrato. La opción **Cartas de héroe y villano** dice cuánto ves de sus
 cartas junto a los retratos:
 
 - **A la vista** (por defecto): la carta entera.
@@ -82,6 +82,11 @@ Con **Etiquetas en las cartas** activado, una carta vinculada lleva en el borde 
 tu héroe dice tu forma y tus aspectos. Desactívalo para ver las cartas más limpias. Los contadores, el daño y las
 capacidades que puedes usar se siguen viendo, y Examinar lo sigue diciendo todo.
 
+### Formas
+
+Un héroe con varias formas, como Hombre Hormiga, Ángel o Spectrum, elige a cuál cambiar en un cuadro que muestra cada
+una. **Formas** dice cómo: **Paneles** (por defecto), las propias **Cartas** o **Botones**.
+
 ### Resumen de la fase del villano
 
 Después de la fase del villano, el resumen muestra lo que ha pasado en ella. **Cuadrícula** (por defecto) muestra todos
@@ -91,18 +96,27 @@ o en **Opciones**, junto a las demás opciones de la fase del villano.
 ## Arrastrar para atacar, intervenir y jugar
 
 En Tapete y en Cara a cara, arrastra a tu héroe o a un aliado hasta un enemigo para atacarlo, o hasta un plan para
-intervenir en él. Una flecha sigue al puntero y dice qué va a pasar, o por qué no se puede. Funciona con ratón y en
-tabletas. En un teléfono, usa los botones.
+intervenir en él. Una flecha sigue al puntero y dice qué va a pasar, o por qué no se puede. Si la mesa se desplaza con el
+dedo, empieza a arrastrar hacia un lado. Una carta de una fila que también se desplaza no se puede arrastrar.
 
 En las tres mesas también puedes arrastrar una carta hacia arriba desde tu mano para jugarla, con el ratón o con el
-dedo, también en teléfonos:
+dedo:
 
 - Suéltala sobre la mesa para jugarla. Si cuesta algo, pagas como siempre.
 - Suelta una mejora sobre la carta a la que va para elegir esa carta. Las cartas posibles se iluminan.
 - Una carta que no puedes jugar en ese momento dice por qué.
 - Suéltala otra vez en tu mano, o pulsa **Escape**, si cambias de idea.
 
+Cada forma de arrastrar tiene su propio interruptor en **Opciones**, en la pestaña **Cartas**:
+**Arrastrar cartas de la mano** y **Arrastrar para atacar e intervenir**. Las dos empiezan activadas, salvo en un
+teléfono, donde están desactivadas hasta que las actives.
+
 Los botones, los toques, el teclado y los mandos siguen funcionando, así que nunca hace falta arrastrar.
+
+## Pantallas muy anchas
+
+En una pantalla ultrapanorámica, Tapete y Cara a cara aprovechan el ancho de más: las cartas se ven más grandes y los
+planes secundarios están junto a un plan principal grande. No hay que activar nada.
 
 ## Todas las opciones en una lista
 

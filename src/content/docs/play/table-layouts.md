@@ -44,7 +44,7 @@ On a computer or a tablet held sideways, each side has its own mat. Table view h
 
 ## Face-off
 
-Your hero is on the left and the villain on the right. The **Hero and villain cards** option says how much of their own
+Your hero is on the left and the villain on the right, and each side's cards lie beside their own portrait. The **Hero and villain cards** option says how much of their own
 cards you see beside the portraits:
 
 - **Shown** (the default): the whole card.
@@ -81,6 +81,11 @@ With **Labels on cards** on, an attached card has its name and how to remove it 
 card says your form and aspects. Turn it off for cleaner cards. Counters, damage and abilities you can use still show,
 and Inspect still says everything.
 
+### Forms
+
+A hero with several forms, such as Ant-Man, Angel or Spectrum, chooses which one to change to in a box that shows each
+form. **Forms** says how: **Art panels** (the default), the **Cards** themselves or **Buttons**.
+
 ### Villain phase recap
 
 After the villain phase, the recap shows what happened in it. **Grid** (the default) shows every step side by side.
@@ -90,17 +95,25 @@ After the villain phase, the recap shows what happened in it. **Grid** (the defa
 ## Drag to attack, thwart and play
 
 On Playmat and Face-off, drag your hero or an ally onto an enemy to attack it, or onto a scheme to thwart it. An arrow
-follows the pointer and says what will happen, or why it can't. This works with a mouse and on a tablet. On a phone, use
-the buttons.
+follows the pointer and says what will happen, or why it can't. Where a finger scrolls the table, start the drag
+sideways. A card in a row that scrolls too can't be dragged.
 
-On all three tables you can also drag a card up out of your hand to play it, with a mouse or a finger, phones included:
+On all three tables you can also drag a card up out of your hand to play it, with a mouse or a finger:
 
 - Drop it over the table to play it. If it costs something, you pay as usual.
 - Drop an upgrade on the card it goes on to choose that card. The cards it can go on light up.
 - A card you can't play right now says why.
 - Drop it back on your hand, or press **Escape**, to change your mind.
 
+Each drag has its own switch in **Settings**, on the **Cards** tab: **Drag cards from your hand** and
+**Drag to attack and thwart**. Both start on, except on a phone, where they are off until you turn them on.
+
 Buttons, taps, the keyboard and controllers all still work, so you never have to drag.
+
+## Very wide screens
+
+On an ultrawide screen, Playmat and Face-off use the extra width: cards are drawn larger, and the side schemes stand
+beside a large main scheme. There is nothing to turn on.
 
 ## Every option in one list
 

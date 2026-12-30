@@ -68,6 +68,7 @@ const opts = (...list: [string, Words, Words?][]): Option[] =>
 const plain = (values: readonly string[]): Option[] => values.map((value) => ({ value, label: both(value, value) }));
 const OFF = "settings.optionOff";
 const ON = "settings.optionOn";
+const OFF_ON_PHONES = both("On, but Off on a phone.", "Sí, pero No en un teléfono.");
 
 // Where a row shows, when not everywhere.
 const W = {
@@ -310,6 +311,23 @@ export const CATALOG: readonly Tab[] = [
             ),
           },
           { id: "play-area-hint", kind: "switch", title: "settings.playAreaHint.title", detail: "settings.playAreaHint.detail", field: "playAreaHint" },
+          {
+            id: "drag-from-hand",
+            kind: "switch",
+            title: "settings.dragFromHand.title",
+            detail: "settings.dragFromHand.detail",
+            default: OFF_ON_PHONES,
+            link: both("/play/table-layouts/#drag-to-attack-thwart-and-play", "/es/play/table-layouts/#arrastrar-para-atacar-intervenir-y-jugar"),
+          },
+          {
+            id: "drag-to-target",
+            kind: "switch",
+            title: "settings.dragToTarget.title",
+            detail: "settings.dragToTarget.detail",
+            vars: { tables: both("Playmat and Face-off", "Tapete y Cara a cara") },
+            default: OFF_ON_PHONES,
+            link: both("/play/table-layouts/#drag-to-attack-thwart-and-play", "/es/play/table-layouts/#arrastrar-para-atacar-intervenir-y-jugar"),
+          },
           {
             id: "hero-art",
             kind: "choice",
