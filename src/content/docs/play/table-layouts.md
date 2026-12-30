@@ -102,8 +102,8 @@ and read them.
 - **Tablet** shows larger pictures of the cards in play, side by side.
 
 Phones, tablets held upright and very low screens, such as a 1080p TV with
-[Couch mode](/play/settings/#couch-mode) at 200%, always show the pictures. On a very low Playmat table, your hero and
-the villain are still whole cards.
+[Couch mode](/play/settings/#couch-mode) at 200%, always show the pictures. At that size, your hero and the
+villain on Playmat are still whole cards.
 
 ![The Playmat table with the Tablet density: the mats side by side, with larger pictures of the cards in play.](../../../assets/table-playmat-tablet-density-en.webp)
 
@@ -136,8 +136,8 @@ On Playmat and Face-off, the table keeps its full color while you pay for a card
   shows it from the start where there is room.
 - While you choose a target on the table, your hand fades.
 
-On these two tables, whole cards say **Guard** and **Tough** on plates just over their health. On Face-off, the
-villain's are by the name on the portrait.
+On these two tables, whole cards say **Guard** and **Tough** on plates just over their health. On Face-off,
+your hero's and the villain's **Tough** is by the name on the portrait.
 
 ## Drag to attack, thwart and play
 

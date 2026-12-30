@@ -101,8 +101,8 @@ cartas y leerlas.
 - **Tableta** muestra imágenes más grandes de las cartas en juego, una al lado de otra.
 
 Los teléfonos, las tabletas en vertical y las pantallas muy bajas, como un televisor de 1080p con
-el [modo sofá](/es/play/settings/#modo-sofá) al 200 %, usan siempre las imágenes. En una mesa Tapete muy baja, tu héroe
-y el villano siguen siendo cartas enteras.
+el [modo sofá](/es/play/settings/#modo-sofá) al 200 %, usan siempre las imágenes. Con ese tamaño, en Tapete tu héroe y
+el villano siguen siendo cartas enteras.
 
 ![La mesa Tapete con la densidad Tableta: los tapetes uno al lado del otro, con imágenes más grandes de las cartas en juego.](../../../../assets/table-playmat-tablet-density-es.webp)
 
@@ -137,7 +137,7 @@ En Tapete y en Cara a cara, la mesa conserva todo su color mientras pagas una ca
 - Mientras eliges un objetivo en la mesa, tu mano se atenúa.
 
 En estas dos mesas, las cartas enteras dicen **Guardia** y **Duro** en placas justo encima de su vida. En Cara a cara,
-las del villano están junto al nombre, en el retrato.
+el **Duro** de tu héroe y el del villano está junto al nombre, en el retrato.
 
 ## Arrastrar para atacar, intervenir y jugar
 
