@@ -15,7 +15,9 @@ lost.
 | **Playmat** | Cards laid out on two mats, the villain's above and yours below. | Playing the way you would at home, with whole cards on the table. |
 | **Face-off** | Your hero and the villain facing each other in big portraits, with the cards between them. | Keeping an eye on the two characters while you fight. |
 
-![The Classic table: the hero, the villain and every card in clear panels.](../../../assets/table-classic-en.webp)
+![The Classic table: the hero, the villain and every card in clear panels.](../../../assets/table-classic-desktop-en.webp)
+
+![The Classic table on a phone, with a tab for each part of the table.](../../../assets/table-classic-phone-en.webp)
 
 Epic and Competitive games are always played on the Classic table. Every other game uses the one you pick.
 
@@ -35,32 +37,35 @@ stay on Classic, and you can pick the other one again once you're connected.
 
 ## Playmat
 
-On a computer or a tablet held sideways, each side has its own mat. Table view has these options for it:
+Each side has its own mat, on every screen. Table view has these options for it:
 
-- **Main and side schemes**: on the **left** or the **right** of the villain's mat.
+- **Main and side schemes**: on the **left** (the default) or the **right** of the villain's mat.
 - **Playmats**: your mat follows the hero you play and the villain's follows the villain, unless you choose others. Some
-  mats are unlocked by winning games, and a locked one says what it takes. You can also use a picture of your own. It
-  stays on your device, and other players don't see it.
+  mats are unlocked by winning games, and a locked one says what it takes. You can also put a picture of your own on
+  your mat. It stays on your device, and other players don't see it.
 - **Picture strength**: how strongly the picture shows on a mat.
-- **Roll out at the start of a game**: whether the mats unroll as a game begins.
+- **Roll out at the start of a game**: whether the mats unroll as a game begins. On by default.
 
-![The Playmat table on a computer: the villain's green mat above, Spider-Man's red mat below.](../../../assets/table-playmat-en.webp)
+![The Playmat table on a computer: the villain's green mat above, Spider-Man's red mat below.](../../../assets/table-playmat-desktop-en.webp)
 
 ![The Playmat table on a phone, with a picture and the stats of each card.](../../../assets/table-playmat-phone-en.webp)
 
+![The Playmat table on a tablet held sideways.](../../../assets/table-playmat-tablet-en.webp)
+
 ## Face-off
 
-Your hero is on the left and the villain on the right, and each side's cards lie beside their own portrait. The **Hero and villain cards** option says how much of their own
-cards you see beside the portraits:
+Your hero is on the left and the villain on the right, and each side's cards lie beside their own portrait. The
+**Hero and villain cards** option says how much of their own cards you see beside the portraits:
 
 - **Shown** (the default): the whole card.
-- **Tucked**: only the edge of the card. It slides out when that character attacks or thwarts.
+- **Tucked**: only the edge of the card. It slides out when your hero attacks or thwarts, or the
+  villain attacks or schemes.
 - **Hidden**: no card, only the portrait.
 
 On a small screen, or with the Tablet table density, there is less room, so the card is tucked or left out whatever you
 chose.
 
-![The Face-off table on a computer: Spider-Man on the left, Zola on the right, with their own cards shown.](../../../assets/table-face-off-en.webp)
+![The Face-off table on a computer: Spider-Man on the left, Zola on the right, with their own cards shown.](../../../assets/table-face-off-desktop-en.webp)
 
 ![The Face-off table with both characters' cards tucked: only their edges show.](../../../assets/table-face-off-tucked-en.webp)
 
@@ -68,14 +73,19 @@ chose.
 
 ![The Face-off table on a phone held sideways.](../../../assets/table-face-off-sideways-en.webp)
 
+![The Face-off table on a tablet held sideways.](../../../assets/table-face-off-tablet-en.webp)
+
 ## Options for both new tables
 
-These work on Playmat and Face-off. The Classic table has one look, so they change nothing there.
+These work on Playmat and Face-off. The Classic table has one look, so they change nothing there. **Minions** and
+**Forms** are in Table view. **Table density** and **Labels on cards** are in **Settings**, on the **Display** tab, which
+**All display settings** in Table view opens.
 
 ### Minions
 
 **Minions** says how the minions engaged with a hero lie on the table: in a **stack**, a **row** or a **grid**.
-**Automatic**, the default, shows a row of whole cards while they fit and a grid when they don't.
+**Automatic**, the default, picks what fits your screen best: whole cards while there is room to read them, and a stack
+or smaller pictures when there isn't.
 
 When there are too many cards to lie side by side, they are grouped. Press the group's heading to spread its cards out
 and read them.
@@ -89,7 +99,7 @@ and read them.
 
 Phones, tablets held upright and very low screens always show the pictures.
 
-![The Playmat table on a tablet held sideways.](../../../assets/table-playmat-tablet-en.webp)
+![The Playmat table with the Tablet density: larger pictures of the cards in play.](../../../assets/table-playmat-tablet-density-en.webp)
 
 ### Labels on cards
 
@@ -102,7 +112,7 @@ and Inspect still says everything.
 A hero with several forms, such as Ant-Man, Angel or Spectrum, chooses which one to change to in a box that shows each
 form. **Forms** says how: **Art panels** (the default), the **Cards** themselves or **Buttons**.
 
-![Which form? Ant-Man's Tiny and Giant forms as art panels.](../../../assets/table-forms-en.webp)
+![Which form? Ant-Man's Tiny and Giant forms as art panels.](../../../assets/table-playmat-forms-en.webp)
 
 ### Villain phase recap
 
@@ -116,7 +126,7 @@ On Playmat and Face-off, drag your hero or an ally onto an enemy to attack it, o
 follows the pointer and says what will happen, or why it can't. Where a finger scrolls the table, start the drag
 sideways. A card in a row that scrolls too can't be dragged.
 
-![Dragging Captain Marvel onto Rhino: an arrow points at him and a label says what the attack will do.](../../../assets/table-drag-en.webp)
+![Dragging Captain Marvel onto Rhino: an arrow points at him and a label says what the attack will do.](../../../assets/table-face-off-drag-en.webp)
 
 On all three tables you can also drag a card up out of your hand to play it, with a mouse or a finger:
 
@@ -132,11 +142,14 @@ Buttons, taps, the keyboard and controllers all still work, so you never have to
 
 ## Very wide screens
 
-On an ultrawide screen, Playmat and Face-off use the extra width: cards are drawn larger, and the side schemes stand
-beside a large main scheme. There is nothing to turn on.
+On an ultrawide screen, Playmat and Face-off use the extra width to draw the cards larger. On Playmat, the side
+schemes stand in one row beside the main scheme. There is nothing to turn on.
+
+![The Playmat table on an ultrawide screen.](../../../assets/table-playmat-ultrawide-en.webp)
 
 ![The Face-off table on an ultrawide screen.](../../../assets/table-face-off-ultrawide-en.webp)
 
-## Every option in one list
+## In the list of settings
 
-The [Settings](/play/settings/#display) page lists each option with its default.
+The [Settings](/play/settings/#display) page lists the options the tables share, each with its default. What belongs to
+one table, such as the mats, is on this page.

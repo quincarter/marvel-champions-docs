@@ -405,7 +405,7 @@ export const CATALOG: readonly Tab[] = [
             detail: "settings.tableDensity.detail",
             field: "tableDensity",
             options: opts(["desktop", "settings.tableDensity.desktop"], ["tablet", "settings.tableDensity.tablet"]),
-            where: W.newTables,
+            note: both("It changes nothing on the Classic table.", "No cambia nada en la mesa Clásica."),
           },
           {
             id: "minion-layout",

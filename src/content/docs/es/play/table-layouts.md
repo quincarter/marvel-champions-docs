@@ -14,7 +14,9 @@ sitio y el tamaño de las cartas. Puedes cambiar cuando quieras, incluso a mitad
 | **Tapete** | Las cartas sobre dos tapetes, el del villano arriba y el tuyo abajo. | Jugar como en casa, con cartas enteras sobre la mesa. |
 | **Cara a cara** | Tu héroe y el villano frente a frente en grandes retratos, con las cartas entre los dos. | No perder de vista a los dos personajes mientras luchas. |
 
-![La mesa Clásica: el héroe, el villano y cada carta en paneles claros.](../../../../assets/table-classic-es.webp)
+![La mesa Clásica: el héroe, el villano y cada carta en paneles claros.](../../../../assets/table-classic-desktop-es.webp)
+
+![La mesa Clásica en un teléfono, con una pestaña para cada parte de la mesa.](../../../../assets/table-classic-phone-es.webp)
 
 Las partidas Épicas y Competitivas se juegan siempre en la mesa Clásica. Todas las demás usan la que elijas.
 
@@ -34,33 +36,35 @@ cargarla, te quedas en la Clásica y puedes volver a elegir la otra cuando tenga
 
 ## Tapete
 
-En un ordenador o una tableta en horizontal, cada lado tiene su propio tapete. En Vista de la mesa tienes estas
-opciones:
+Cada lado tiene su propio tapete, en cualquier pantalla. En Vista de la mesa tienes estas opciones:
 
-- **Planes principales y secundarios**: a la **izquierda** o a la **derecha** del tapete del villano.
+- **Planes principales y secundarios**: a la **izquierda** (por defecto) o a la **derecha** del tapete del villano.
 - **Tapetes**: el tuyo sigue al héroe que juegas y el del villano sigue al villano, salvo que elijas otros. Algunos
-  tapetes se desbloquean ganando partidas, y los bloqueados dicen qué hace falta. También puedes usar una imagen tuya.
-  Se queda en tu dispositivo y los demás jugadores no la ven.
+  tapetes se desbloquean ganando partidas, y los bloqueados dicen qué hace falta. También puedes poner una
+  imagen tuya en tu tapete. Se queda en tu dispositivo y los demás jugadores no la ven.
 - **Intensidad de la imagen**: cuánto se marca la imagen en un tapete.
-- **Desplegar al empezar la partida**: si los tapetes se desenrollan al comenzar.
+- **Desplegar al empezar la partida**: si los tapetes se desenrollan al comenzar. Activado por defecto.
 
-![La mesa Tapete en un ordenador: arriba el tapete verde del villano y abajo el rojo de Spider-Man.](../../../../assets/table-playmat-es.webp)
+![La mesa Tapete en un ordenador: arriba el tapete verde del villano y abajo el rojo de Spider-Man.](../../../../assets/table-playmat-desktop-es.webp)
 
 ![La mesa Tapete en un teléfono, con una imagen y los valores de cada carta.](../../../../assets/table-playmat-phone-es.webp)
 
+![La mesa Tapete en una tableta en horizontal.](../../../../assets/table-playmat-tablet-es.webp)
+
 ## Cara a cara
 
-Tu héroe está a la izquierda y el villano a la derecha, y las cartas de cada bando están junto a su propio retrato. La opción **Cartas de héroe y villano** dice cuánto ves de sus
-cartas junto a los retratos:
+Tu héroe está a la izquierda y el villano a la derecha, y las cartas de cada bando están junto a su propio retrato. La
+opción **Cartas de héroe y villano** dice cuánto ves de sus cartas junto a los retratos:
 
 - **A la vista** (por defecto): la carta entera.
-- **Asomando**: solo el borde de la carta. Sale cuando ese personaje ataca o interviene.
+- **Asomando**: solo el borde de la carta. Sale cuando tu héroe ataca o interviene, o cuando el villano ataca
+  o actúa en el plan.
 - **Ocultas**: sin carta, solo el retrato.
 
 En una pantalla pequeña, o con la densidad de la mesa en Tableta, hay menos sitio, así que la carta asoma o no aparece,
 elijas lo que elijas.
 
-![La mesa Cara a cara en un ordenador: Spider-Man a la izquierda y Zola a la derecha, con sus cartas a la vista.](../../../../assets/table-face-off-es.webp)
+![La mesa Cara a cara en un ordenador: Spider-Man a la izquierda y Zola a la derecha, con sus cartas a la vista.](../../../../assets/table-face-off-desktop-es.webp)
 
 ![La mesa Cara a cara con las cartas de los dos personajes asomando: solo se ve el borde.](../../../../assets/table-face-off-tucked-es.webp)
 
@@ -68,15 +72,19 @@ elijas lo que elijas.
 
 ![La mesa Cara a cara en un teléfono en horizontal.](../../../../assets/table-face-off-sideways-es.webp)
 
+![La mesa Cara a cara en una tableta en horizontal.](../../../../assets/table-face-off-tablet-es.webp)
+
 ## Opciones de las dos mesas nuevas
 
-Funcionan en Tapete y en Cara a cara. La mesa Clásica tiene un solo aspecto, así que ahí no cambian nada.
+Funcionan en Tapete y en Cara a cara. La mesa Clásica tiene un solo aspecto, así que ahí no cambian nada. **Esbirros** y
+**Formas** están en Vista de la mesa. **Densidad de la mesa** y **Etiquetas en las cartas** están en **Opciones**, en la
+pestaña **Pantalla**, que se abre con **Todos los ajustes de pantalla** en Vista de la mesa.
 
 ### Esbirros
 
 **Esbirros** dice cómo se colocan los esbirros enfrentados a un héroe: en una **pila**, una **fila** o una
-**cuadrícula**. **Automático**, el valor por defecto, muestra una fila de cartas enteras mientras caben y una cuadrícula
-cuando no.
+**cuadrícula**. **Automático**, el valor por defecto, elige lo que mejor cabe en tu pantalla: cartas enteras mientras
+hay sitio para leerlas, y una pila o imágenes más pequeñas cuando no.
 
 Cuando hay demasiadas cartas para ponerlas una al lado de otra, se agrupan. Pulsa el título del grupo para extender sus
 cartas y leerlas.
@@ -90,7 +98,7 @@ cartas y leerlas.
 
 Los teléfonos, las tabletas en vertical y las pantallas muy bajas usan siempre las imágenes.
 
-![La mesa Tapete en una tableta en horizontal.](../../../../assets/table-playmat-tablet-es.webp)
+![La mesa Tapete con la densidad Tableta: imágenes más grandes de las cartas en juego.](../../../../assets/table-playmat-tablet-density-es.webp)
 
 ### Etiquetas en las cartas
 
@@ -103,7 +111,7 @@ capacidades que puedes usar se siguen viendo, y Examinar lo sigue diciendo todo.
 Un héroe con varias formas, como Hombre Hormiga, Ángel o Spectrum, elige a cuál cambiar en un cuadro que muestra cada
 una. **Formas** dice cómo: **Paneles** (por defecto), las propias **Cartas** o **Botones**.
 
-![¿Qué forma? Las formas de Hombre Hormiga en paneles.](../../../../assets/table-forms-es.webp)
+![¿Qué forma? Las formas de Hombre Hormiga en paneles.](../../../../assets/table-playmat-forms-es.webp)
 
 ### Resumen de la fase del villano
 
@@ -117,7 +125,7 @@ En Tapete y en Cara a cara, arrastra a tu héroe o a un aliado hasta un enemigo 
 intervenir en él. Una flecha sigue al puntero y dice qué va a pasar, o por qué no se puede. Si la mesa se desplaza con el
 dedo, empieza a arrastrar hacia un lado. Una carta de una fila que también se desplaza no se puede arrastrar.
 
-![Capitana Marvel arrastrada hasta Rino: una flecha lo señala y un letrero dice qué hará el ataque.](../../../../assets/table-drag-es.webp)
+![Capitana Marvel arrastrada hasta Rino: una flecha lo señala y un letrero dice qué hará el ataque.](../../../../assets/table-face-off-drag-es.webp)
 
 En las tres mesas también puedes arrastrar una carta hacia arriba desde tu mano para jugarla, con el ratón o con el
 dedo:
@@ -135,11 +143,14 @@ Los botones, los toques, el teclado y los mandos siguen funcionando, así que nu
 
 ## Pantallas muy anchas
 
-En una pantalla ultrapanorámica, Tapete y Cara a cara aprovechan el ancho de más: las cartas se ven más grandes y los
-planes secundarios están junto a un plan principal grande. No hay que activar nada.
+En una pantalla ultrapanorámica, Tapete y Cara a cara aprovechan el ancho de más para mostrar las cartas más grandes.
+En Tapete, los planes secundarios están en una sola fila junto al plan principal. No hay que activar nada.
+
+![La mesa Tapete en una pantalla ultrapanorámica.](../../../../assets/table-playmat-ultrawide-es.webp)
 
 ![La mesa Cara a cara en una pantalla ultrapanorámica.](../../../../assets/table-face-off-ultrawide-es.webp)
 
-## Todas las opciones en una lista
+## En la lista de opciones
 
-La página de [Opciones](/es/play/settings/#pantalla) enumera cada opción con su valor por defecto.
+La página de [Opciones](/es/play/settings/#pantalla) enumera las opciones que comparten las mesas, cada una con su valor
+por defecto. Lo propio de una mesa, como los tapetes, está en esta página.
