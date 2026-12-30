@@ -137,7 +137,7 @@ En Tapete y en Cara a cara, la mesa conserva todo su color mientras pagas una ca
 - Mientras eliges un objetivo en la mesa, tu mano se atenúa.
 
 En estas dos mesas, las cartas enteras dicen **Guardia** y **Duro** en placas justo encima de su vida. En Cara a cara,
-el **Duro** de tu héroe y el del villano está junto al nombre, en el retrato.
+el **Duro** de tu héroe y el del villano están junto al nombre, en el retrato.
 
 ## Arrastrar para atacar, intervenir y jugar
 
