@@ -32,11 +32,13 @@ Para cambiarla después, abre **Vista de la mesa** desde cualquiera de estos sit
 - un mando: mantén **LT** y pulsa **View**.
 
 La Clásica está siempre disponible. Puede que la app necesite conexión la primera vez que uses otra mesa. Si no puede
-cargarla, te quedas en la Clásica y puedes volver a elegir la otra cuando tengas conexión.
+cargarla, te quedas en la mesa que estabas usando y puedes volver a elegir la otra cuando tengas conexión.
 
 ## Tapete
 
-Cada lado tiene su propio tapete, en cualquier pantalla. En Vista de la mesa tienes estas opciones:
+Cada lado tiene su propio tapete, en cualquier pantalla. En un teléfono en horizontal, y con la
+densidad Tableta en una pantalla ancha, los dos tapetes están uno al lado del otro, con el del villano a la izquierda.
+En Vista de la mesa tienes estas opciones:
 
 - **Planes principales y secundarios**: a la **izquierda** (por defecto) o a la **derecha** del tapete del villano.
 - **Tapetes**: el tuyo sigue al héroe que juegas y el del villano sigue al villano, salvo que elijas otros. Algunos
@@ -98,7 +100,7 @@ cartas y leerlas.
 
 Los teléfonos, las tabletas en vertical y las pantallas muy bajas usan siempre las imágenes.
 
-![La mesa Tapete con la densidad Tableta: imágenes más grandes de las cartas en juego.](../../../../assets/table-playmat-tablet-density-es.webp)
+![La mesa Tapete con la densidad Tableta: los tapetes uno al lado del otro, con imágenes más grandes de las cartas en juego.](../../../../assets/table-playmat-tablet-density-es.webp)
 
 ### Etiquetas en las cartas
 

@@ -33,11 +33,12 @@ your mind later, open **Table view** from any of these:
 - a controller: hold **LT** and press **View**.
 
 Classic is always there. The app may need a connection the first time you use another table. If it can't load it, you
-stay on Classic, and you can pick the other one again once you're connected.
+stay on the table you were using, and you can pick the other one again once you're connected.
 
 ## Playmat
 
-Each side has its own mat, on every screen. Table view has these options for it:
+Each side has its own mat, on every screen. On a phone held sideways, and with the Tablet density on
+a wide screen, the two mats lie side by side, the villain's on the left. Table view has these options:
 
 - **Main and side schemes**: on the **left** (the default) or the **right** of the villain's mat.
 - **Playmats**: your mat follows the hero you play and the villain's follows the villain, unless you choose others. Some
@@ -99,7 +100,7 @@ and read them.
 
 Phones, tablets held upright and very low screens always show the pictures.
 
-![The Playmat table with the Tablet density: larger pictures of the cards in play.](../../../assets/table-playmat-tablet-density-en.webp)
+![The Playmat table with the Tablet density: the mats side by side, with larger pictures of the cards in play.](../../../assets/table-playmat-tablet-density-en.webp)
 
 ### Labels on cards
 
