@@ -100,7 +100,8 @@ cartas y leerlas.
 - **Escritorio** (por defecto) muestra las cartas enteras en filas.
 - **Tableta** muestra imágenes más grandes de las cartas en juego, una al lado de otra.
 
-Los teléfonos, las tabletas en vertical y las pantallas muy bajas usan siempre las imágenes.
+Los teléfonos, las tabletas en vertical y las pantallas muy bajas, como un televisor con el
+[modo sofá](/es/play/settings/#modo-sofá) al 200 %, usan siempre las imágenes.
 
 ![La mesa Tapete con la densidad Tableta: los tapetes uno al lado del otro, con imágenes más grandes de las cartas en juego.](../../../../assets/table-playmat-tablet-density-es.webp)
 
@@ -123,11 +124,23 @@ Después de la fase del villano, el resumen muestra lo que ha pasado en ella. **
 los pasos, uno junto a otro. **Lista** tiene una línea por cada cosa que ocurrió. Puedes cambiarlo en el propio resumen
 o en **Opciones**, junto a las demás opciones de la fase del villano.
 
+## Pagar y elegir un objetivo
+
+En Tapete y en Cara a cara, la mesa conserva todo su color mientras pagas una carta o eliges un objetivo:
+
+- Las cartas con las que puedes pagar brillan en dorado, también las de tu mano.
+- Un enemigo al que no puedes atacar se oscurece. Si un esbirro con Guardia lo protege, una placa de **Protegido** sobre
+  el enemigo lo dice.
+- En un ordenador, el objetivo al que apuntas muestra en un estallido rojo el daño que recibiría.
+
+Las cartas enteras dicen **Guardia** y **Duro** en placas justo encima de su vida.
+
 ## Arrastrar para atacar, intervenir y jugar
 
 En Tapete y en Cara a cara, arrastra a tu héroe o a un aliado hasta un enemigo para atacarlo, o hasta un plan para
-intervenir en él. Una flecha sigue al puntero y dice qué va a pasar, o por qué no se puede. Si la mesa se desplaza con el
-dedo, empieza a arrastrar hacia un lado. Una carta de una fila que también se desplaza no se puede arrastrar.
+intervenir en él. Una flecha sigue al puntero y dice qué va a pasar, o por qué no se puede. Mientras arrastras,
+solo siguen iluminadas las cartas donde puedes soltar. Si la mesa se desplaza con el dedo, empieza a arrastrar hacia un
+lado. Una carta de una fila que también se desplaza no se puede arrastrar.
 
 ![Capitana Marvel arrastrada hasta Rino: una flecha lo señala y un letrero dice qué hará el ataque.](../../../../assets/table-face-off-drag-es.webp)
 

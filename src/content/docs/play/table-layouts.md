@@ -101,7 +101,8 @@ and read them.
 - **Desktop** (the default) shows whole cards in rows.
 - **Tablet** shows larger pictures of the cards in play, side by side.
 
-Phones, tablets held upright and very low screens always show the pictures.
+Phones, tablets held upright and very low screens, such as a TV with [Couch mode](/play/settings/#couch-mode) at 200%,
+always show the pictures.
 
 ![The Playmat table with the Tablet density: the mats side by side, with larger pictures of the cards in play.](../../../assets/table-playmat-tablet-density-en.webp)
 
@@ -124,11 +125,21 @@ After the villain phase, the recap shows what happened in it. **Grid** (the defa
 **List** has one line for each thing that happened. Change it in the recap itself or in
 **Settings**, with the other villain phase options.
 
+## Paying and choosing a target
+
+On Playmat and Face-off, the table keeps its full color while you pay for a card or choose a target:
+
+- The cards that can pay glow gold, in your hand too.
+- An enemy you can't attack goes dark. If a minion with Guard is in the way, a **Guarded** plate on the enemy says so.
+- On a computer, the target you point at shows the damage it would take in a red burst.
+
+Whole cards say **Guard** and **Tough** on plates just over their health.
+
 ## Drag to attack, thwart and play
 
 On Playmat and Face-off, drag your hero or an ally onto an enemy to attack it, or onto a scheme to thwart it. An arrow
-follows the pointer and says what will happen, or why it can't. Where a finger scrolls the table, start the drag
-sideways. A card in a row that scrolls too can't be dragged.
+follows the pointer and says what will happen, or why it can't. While you drag, only the cards you can drop on stay
+bright. Where a finger scrolls the table, start the drag sideways. A card in a row that scrolls too can't be dragged.
 
 ![Dragging Captain Marvel onto Rhino: an arrow points at him and a label says what the attack will do.](../../../assets/table-face-off-drag-en.webp)
 
