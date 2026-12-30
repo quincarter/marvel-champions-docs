@@ -14,6 +14,8 @@ sitio y el tamaño de las cartas. Puedes cambiar cuando quieras, incluso a mitad
 | **Tapete** | Las cartas sobre dos tapetes, el del villano arriba y el tuyo abajo. | Jugar como en casa, con cartas enteras sobre la mesa. |
 | **Cara a cara** | Tu héroe y el villano frente a frente en grandes retratos, con las cartas entre los dos. | No perder de vista a los dos personajes mientras luchas. |
 
+![La mesa Clásica: el héroe, el villano y cada carta en paneles claros.](../../../../assets/table-classic-es.webp)
+
 Las partidas Épicas y Competitivas se juegan siempre en la mesa Clásica. Todas las demás usan la que elijas.
 
 ## Elegir una mesa
@@ -42,6 +44,10 @@ opciones:
 - **Intensidad de la imagen**: cuánto se marca la imagen en un tapete.
 - **Desplegar al empezar la partida**: si los tapetes se desenrollan al comenzar.
 
+![La mesa Tapete en un ordenador: arriba el tapete verde del villano y abajo el rojo de Spider-Man.](../../../../assets/table-playmat-es.webp)
+
+![La mesa Tapete en un teléfono, con una imagen y los valores de cada carta.](../../../../assets/table-playmat-phone-es.webp)
+
 ## Cara a cara
 
 Tu héroe está a la izquierda y el villano a la derecha, y las cartas de cada bando están junto a su propio retrato. La opción **Cartas de héroe y villano** dice cuánto ves de sus
@@ -53,6 +59,14 @@ cartas junto a los retratos:
 
 En una pantalla pequeña, o con la densidad de la mesa en Tableta, hay menos sitio, así que la carta asoma o no aparece,
 elijas lo que elijas.
+
+![La mesa Cara a cara en un ordenador: Spider-Man a la izquierda y Zola a la derecha, con sus cartas a la vista.](../../../../assets/table-face-off-es.webp)
+
+![La mesa Cara a cara con las cartas de los dos personajes asomando: solo se ve el borde.](../../../../assets/table-face-off-tucked-es.webp)
+
+![La mesa Cara a cara en un teléfono.](../../../../assets/table-face-off-phone-es.webp)
+
+![La mesa Cara a cara en un teléfono en horizontal.](../../../../assets/table-face-off-sideways-es.webp)
 
 ## Opciones de las dos mesas nuevas
 
@@ -76,6 +90,8 @@ cartas y leerlas.
 
 Los teléfonos, las tabletas en vertical y las pantallas muy bajas usan siempre las imágenes.
 
+![La mesa Tapete en una tableta en horizontal.](../../../../assets/table-playmat-tablet-es.webp)
+
 ### Etiquetas en las cartas
 
 Con **Etiquetas en las cartas** activado, una carta vinculada lleva en el borde su nombre y cómo quitarla, y la carta de
@@ -86,6 +102,8 @@ capacidades que puedes usar se siguen viendo, y Examinar lo sigue diciendo todo.
 
 Un héroe con varias formas, como Hombre Hormiga, Ángel o Spectrum, elige a cuál cambiar en un cuadro que muestra cada
 una. **Formas** dice cómo: **Paneles** (por defecto), las propias **Cartas** o **Botones**.
+
+![¿Qué forma? Las formas de Hombre Hormiga en paneles.](../../../../assets/table-forms-es.webp)
 
 ### Resumen de la fase del villano
 
@@ -98,6 +116,8 @@ o en **Opciones**, junto a las demás opciones de la fase del villano.
 En Tapete y en Cara a cara, arrastra a tu héroe o a un aliado hasta un enemigo para atacarlo, o hasta un plan para
 intervenir en él. Una flecha sigue al puntero y dice qué va a pasar, o por qué no se puede. Si la mesa se desplaza con el
 dedo, empieza a arrastrar hacia un lado. Una carta de una fila que también se desplaza no se puede arrastrar.
+
+![Capitana Marvel arrastrada hasta Rino: una flecha lo señala y un letrero dice qué hará el ataque.](../../../../assets/table-drag-es.webp)
 
 En las tres mesas también puedes arrastrar una carta hacia arriba desde tu mano para jugarla, con el ratón o con el
 dedo:
@@ -117,6 +137,8 @@ Los botones, los toques, el teclado y los mandos siguen funcionando, así que nu
 
 En una pantalla ultrapanorámica, Tapete y Cara a cara aprovechan el ancho de más: las cartas se ven más grandes y los
 planes secundarios están junto a un plan principal grande. No hay que activar nada.
+
+![La mesa Cara a cara en una pantalla ultrapanorámica.](../../../../assets/table-face-off-ultrawide-es.webp)
 
 ## Todas las opciones en una lista
 
