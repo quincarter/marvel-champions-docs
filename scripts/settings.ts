@@ -68,6 +68,7 @@ const opts = (...list: [string, Words, Words?][]): Option[] =>
 const plain = (values: readonly string[]): Option[] => values.map((value) => ({ value, label: both(value, value) }));
 const OFF = "settings.optionOff";
 const ON = "settings.optionOn";
+const OFF_ON_PHONES = both("On, but Off on a phone.", "Sí, pero No en un teléfono.");
 
 // Where a row shows, when not everywhere.
 const W = {
@@ -78,6 +79,7 @@ const W = {
   ),
   windowsApp: both("The Windows desktop app.", "La app de escritorio de Windows."),
   mouse: both("Desktop, with a mouse. Phones and tablets use long press instead.", "Escritorio, con ratón. Los teléfonos y tabletas usan la pulsación larga."),
+  newTables: both("The Playmat and Face-off tables.", "Las mesas Tapete y Cara a cara."),
   phone: both("Phones.", "Teléfonos."),
   touch: both("Touch screens: phones, tablets and touch laptops.", "Pantallas táctiles: teléfonos, tabletas y portátiles táctiles."),
   web: both(
@@ -241,6 +243,16 @@ export const CATALOG: readonly Tab[] = [
             field: "villainBeatSpeed",
             options: opts(["slow", "settings.slow", "settings.beatSpeed.slowDetail"], ["normal", "settings.normal"], ["fast", "settings.fast", "settings.beatSpeed.fastDetail"]),
           },
+          {
+            id: "villain-recap-view",
+            kind: "choice",
+            title: "settings.recapView.title",
+            detail: "settings.recapView.detail",
+            field: "villainRecapView",
+            options: opts(["grid", "villainRecap.view.grid", "settings.recapView.gridDetail"], ["list", "villainRecap.view.list", "settings.recapView.listDetail"]),
+            where: W.newTables,
+            link: both("/play/table-layouts/#villain-phase-recap", "/es/play/table-layouts/#resumen-de-la-fase-del-villano"),
+          },
           { id: "villain-dock", kind: "switch", title: "settings.villainDock.title", detail: "settings.villainDock.detail", field: "villainDockTable" },
           { id: "villain-peril", kind: "switch", title: "settings.villainPeril.title", detail: "settings.villainPeril.detail", field: "perilHidesHands" },
         ],
@@ -298,6 +310,24 @@ export const CATALOG: readonly Tab[] = [
               ["name", "settings.playAreaOrder.name"],
             ),
           },
+          { id: "play-area-hint", kind: "switch", title: "settings.playAreaHint.title", detail: "settings.playAreaHint.detail", field: "playAreaHint" },
+          {
+            id: "drag-from-hand",
+            kind: "switch",
+            title: "settings.dragFromHand.title",
+            detail: "settings.dragFromHand.detail",
+            default: OFF_ON_PHONES,
+            link: both("/play/table-layouts/#drag-to-attack-thwart-and-play", "/es/play/table-layouts/#arrastrar-para-atacar-intervenir-y-jugar"),
+          },
+          {
+            id: "drag-to-target",
+            kind: "switch",
+            title: "settings.dragToTarget.title",
+            detail: "settings.dragToTarget.detail",
+            vars: { tables: both("Playmat and Face-off", "Tapete y Cara a cara") },
+            default: OFF_ON_PHONES,
+            link: both("/play/table-layouts/#drag-to-attack-thwart-and-play", "/es/play/table-layouts/#arrastrar-para-atacar-intervenir-y-jugar"),
+          },
           {
             id: "hero-art",
             kind: "choice",
@@ -354,6 +384,50 @@ export const CATALOG: readonly Tab[] = [
     id: "display",
     label: "settings.tab.display",
     sections: [
+      {
+        id: "table-view",
+        title: "tableView.title",
+        rows: [
+          {
+            id: "table-layout",
+            kind: "choice",
+            title: "tableView.layout",
+            detail: "tableView.detail",
+            options: opts(["classic", both("Classic", "Clásica")], ["playmat", both("Playmat", "Tapete")], ["face-off", both("Face-off", "Cara a cara")]),
+            default: "classic",
+            note: "tableView.classicOnly",
+            link: both("/play/table-layouts/", "/es/play/table-layouts/"),
+          },
+          {
+            id: "table-density",
+            kind: "choice",
+            title: "settings.tableDensity.title",
+            detail: "settings.tableDensity.detail",
+            field: "tableDensity",
+            options: opts(["desktop", "settings.tableDensity.desktop"], ["tablet", "settings.tableDensity.tablet"]),
+            note: both("It changes nothing on the Classic table.", "No cambia nada en la mesa Clásica."),
+          },
+          {
+            id: "minion-layout",
+            kind: "choice",
+            title: "tableView.minions",
+            detail: "tableView.minions.detail",
+            field: "minionLayout",
+            options: opts(["auto", "tableView.minions.auto"], ["stack", "tableView.minions.stack"], ["row", "tableView.minions.row"], ["grid", "tableView.minions.grid"]),
+            where: W.newTables,
+          },
+          {
+            id: "form-picker",
+            kind: "choice",
+            title: "tableView.forms",
+            detail: "tableView.forms.detail",
+            field: "formPicker",
+            options: opts(["panels", "tableView.forms.panels"], ["cards", "tableView.forms.cards"], ["buttons", "tableView.forms.buttons"]),
+            where: W.newTables,
+          },
+          { id: "card-labels", kind: "switch", title: "settings.cardLabels.title", detail: "settings.cardLabels.detail", field: "cardLabels" },
+        ],
+      },
       {
         id: "window",
         title: "settings.section.window",
