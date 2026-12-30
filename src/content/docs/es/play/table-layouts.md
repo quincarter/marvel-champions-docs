@@ -31,13 +31,15 @@ Para cambiarla después, abre **Vista de la mesa** desde cualquiera de estos sit
 - el teclado: **Mayús + V**, o **Mayús + /** si el teclado está puesto para la mano derecha;
 - un mando: mantén **LT** y pulsa **View**.
 
-La Clásica está siempre disponible. Puede que la app necesite conexión la primera vez que uses otra mesa. Si no puede
-cargarla, te quedas en la mesa que estabas usando y puedes volver a elegir la otra cuando tengas conexión.
+Las apps instaladas tienen todas las mesas desde el principio. En un navegador, puede que el juego necesite conexión la
+primera vez que uses Tapete o Cara a cara. Si la que eliges no se puede cargar, te quedas en la mesa que estabas usando y
+puedes volver a elegirla cuando tengas conexión. Si tu mesa guardada no se puede cargar al abrir una partida, juegas en
+la Clásica y el juego vuelve a intentarlo con la tuya la próxima vez.
 
 ## Tapete
 
-Cada lado tiene su propio tapete, en cualquier pantalla. En un teléfono en horizontal, y con la
-densidad Tableta en una pantalla ancha, los dos tapetes están uno al lado del otro, con el del villano a la izquierda.
+Cada lado tiene su propio tapete, en cualquier pantalla. En una pantalla baja, como un teléfono en
+horizontal, y con la densidad Tableta en una pantalla ancha, los dos tapetes están uno al lado del otro, con el del villano a la izquierda.
 En Vista de la mesa tienes estas opciones:
 
 - **Planes principales y secundarios**: a la **izquierda** (por defecto) o a la **derecha** del tapete del villano.
@@ -63,7 +65,7 @@ opción **Cartas de héroe y villano** dice cuánto ves de sus cartas junto a lo
   o actúa en el plan.
 - **Ocultas**: sin carta, solo el retrato.
 
-En una pantalla pequeña, o con la densidad de la mesa en Tableta, hay menos sitio, así que la carta asoma o no aparece,
+En una pantalla pequeña, en una tableta en vertical o con la densidad de la mesa en Tableta, hay menos sitio, así que la carta asoma o no aparece,
 elijas lo que elijas.
 
 ![La mesa Cara a cara en un ordenador: Spider-Man a la izquierda y Zola a la derecha, con sus cartas a la vista.](../../../../assets/table-face-off-desktop-es.webp)
@@ -146,7 +148,7 @@ Los botones, los toques, el teclado y los mandos siguen funcionando, así que nu
 ## Pantallas muy anchas
 
 En una pantalla ultrapanorámica, Tapete y Cara a cara aprovechan el ancho de más para mostrar las cartas más grandes.
-En Tapete, los planes secundarios están en una sola fila junto al plan principal. No hay que activar nada.
+En Tapete, los planes secundarios están junto al plan principal. No hay que activar nada.
 
 ![La mesa Tapete en una pantalla ultrapanorámica.](../../../../assets/table-playmat-ultrawide-es.webp)
 

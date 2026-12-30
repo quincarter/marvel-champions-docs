@@ -32,13 +32,16 @@ your mind later, open **Table view** from any of these:
 - the keyboard: **Shift + V**, or **Shift + /** with the keyboard set for the right hand;
 - a controller: hold **LT** and press **View**.
 
-Classic is always there. The app may need a connection the first time you use another table. If it can't load it, you
-stay on the table you were using, and you can pick the other one again once you're connected.
+The installed apps have every table from the start. In a browser, the game may need a connection the first time you use
+Playmat or Face-off. If the one you pick can't load, you stay on the table you were using, and you can pick it again once
+you're connected. If your saved table can't load as a game opens, you play on Classic, and the game tries yours again
+the next time.
 
 ## Playmat
 
-Each side has its own mat, on every screen. On a phone held sideways, and with the Tablet density on
-a wide screen, the two mats lie side by side, the villain's on the left. Table view has these options:
+Each side has its own mat, on every screen. On a low screen, such as a phone held sideways, and with
+the Tablet density on a wide screen, the two mats lie side by side, the villain's on the left. Table view has these
+options:
 
 - **Main and side schemes**: on the **left** (the default) or the **right** of the villain's mat.
 - **Playmats**: your mat follows the hero you play and the villain's follows the villain, unless you choose others. Some
@@ -63,7 +66,7 @@ Your hero is on the left and the villain on the right, and each side's cards lie
   villain attacks or schemes.
 - **Hidden**: no card, only the portrait.
 
-On a small screen, or with the Tablet table density, there is less room, so the card is tucked or left out whatever you
+On a small screen, on a tablet held upright, or with the Tablet table density, there is less room, so the card is tucked or left out whatever you
 chose.
 
 ![The Face-off table on a computer: Spider-Man on the left, Zola on the right, with their own cards shown.](../../../assets/table-face-off-desktop-en.webp)
@@ -144,7 +147,7 @@ Buttons, taps, the keyboard and controllers all still work, so you never have to
 ## Very wide screens
 
 On an ultrawide screen, Playmat and Face-off use the extra width to draw the cards larger. On Playmat, the side
-schemes stand in one row beside the main scheme. There is nothing to turn on.
+schemes stand beside the main scheme. There is nothing to turn on.
 
 ![The Playmat table on an ultrawide screen.](../../../assets/table-playmat-ultrawide-en.webp)
 
